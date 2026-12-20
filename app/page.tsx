@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -34,7 +34,7 @@ const FORMULES = [
     title: "1. LUXE",
     badge: "Tout inclus",
     featured: true,
-    image: "/Demenagement%20maison.jpg",
+    image: "/Demenagement maison.jpg",
     alt: "Formule Luxe MOVINDEM",
     items: [
       "Livraison des cartons standards et spéciaux (penderies, verres, tableaux).",
@@ -161,7 +161,6 @@ export default function Home() {
             <a href="#specialites" className="hover:text-[#0038A8]">
               Pianos
             </a>
-            
             <Link href="/bourse" className="hover:text-[#0038A8]">
               Espace Déménageurs
             </Link>
@@ -176,7 +175,7 @@ export default function Home() {
         </div>
       </header>
 
-      {/* HAUT DE PAGE : FORMULAIRE À GAUCHE / FAMILLE À DROITE */}
+      {/* HAUT DE PAGE : FORMULAIRE À GAUCHE / VISUEL À DROITE */}
       <section className="bg-slate-50 py-10">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 lg:grid-cols-12">
           <div className="rounded-2xl bg-white p-6 shadow-lg lg:col-span-7">
@@ -358,7 +357,9 @@ export default function Home() {
                 />
               </div>
 
-              <button type="submit" disabled={sending}
+              <button
+                type="submit"
+                disabled={sending}
                 className="w-full rounded-xl bg-[#FF5500] px-5 py-3.5 text-sm font-extrabold uppercase tracking-wide text-white transition hover:bg-[#E11D2E]"
               >
                 {sending ? "Envoi en cours..." : "Demander mon devis gratuit"}
@@ -368,9 +369,9 @@ export default function Home() {
 
           <div className="relative overflow-hidden rounded-2xl shadow-lg lg:col-span-5">
             <img
-              src="/Demenagement%20maison.jpg"
-              alt="Famille préparant son déménagement avec MOVINDEM"
-              className="h-[460px] w-full object-cover"
+              src="/movindem-demenagement.jpg"
+              alt="Équipe MOVINDEM en intervention de déménagement"
+              className="h-[620px] w-full object-cover object-top"
             />
             <div className="absolute bottom-4 left-4 rounded-lg bg-[#0038A8]/95 px-4 py-2 text-xs font-bold text-white">
               Accompagnement famille &amp; entreprises
@@ -479,7 +480,7 @@ export default function Home() {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="relative h-60">
               <img
-                src="/Demenagemnt%20piano.jpg"
+                src="/Demenagemnt piano.jpg"
                 alt="Déménagement de piano MOVINDEM"
                 className="h-full w-full object-cover"
               />
@@ -595,7 +596,9 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-5">
-            <Link href="/demenagement-paris-ile-de-france" className="text-xs font-extrabold hover:text-white">Déménagement Paris &amp; Île-de-France</Link>
+            <Link href="/demenagement-paris-ile-de-france" className="text-xs font-extrabold hover:text-white">
+              Déménagement Paris &amp; Île-de-France
+            </Link>
             <Link href="/bourse" className="text-xs font-extrabold hover:text-white">
               Espace Déménageurs
             </Link>
