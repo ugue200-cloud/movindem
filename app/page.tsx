@@ -145,7 +145,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/nos-partenaires.png"
+              src="/logo-movindem.png"
               alt="Logo MOVINDEM"
               className="h-11 w-auto object-contain"
             />
