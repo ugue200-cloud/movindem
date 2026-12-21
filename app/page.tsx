@@ -34,7 +34,7 @@ const FORMULES = [
     title: "1. LUXE",
     badge: "Tout inclus",
     featured: true,
-    image: "/Demenagement maison.jpg",
+    image: "/movindem-demenagement.jpg",
     alt: "Formule Luxe MOVINDEM",
     items: [
       "Livraison des cartons standards et spéciaux (penderies, verres, tableaux).",
@@ -48,7 +48,7 @@ const FORMULES = [
     title: "2. STANDARD",
     badge: null,
     featured: false,
-    image: "/demenageures.jpg",
+    image: "/step-loading.jpg",
     alt: "Formule Standard MOVINDEM",
     items: [
       "Livraison des cartons standards selon le volume estimé.",
@@ -62,7 +62,7 @@ const FORMULES = [
     title: "3. ÉCONOMIQUE",
     badge: null,
     featured: false,
-    image: "/hero-bg.jpg",
+    image: "/step-delivery.jpg",
     alt: "Formule Économique MOVINDEM",
     items: [
       "Livraison des cartons à domicile.",
@@ -145,7 +145,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/Logosite.png"
+              src="/nos-partenaires.png"
               alt="Logo MOVINDEM"
               className="h-11 w-auto object-contain"
             />
@@ -464,7 +464,7 @@ export default function Home() {
                 className="h-full w-full object-cover"
               />
               <img
-                src="/Logogeneral.png"
+                src="/paiement-securise.png"
                 alt="MOVINDEM"
                 className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain"
               />
@@ -480,12 +480,12 @@ export default function Home() {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="relative h-60">
               <img
-                src="/Demenagemnt piano.jpg"
+                src="/step-delivery.jpg"
                 alt="Déménagement de piano MOVINDEM"
                 className="h-full w-full object-cover"
               />
               <img
-                src="/Logogeneral.png"
+                src="/paiement-securise.png"
                 alt="MOVINDEM"
                 className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain"
               />
