@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { VILLES_IDF } from "../data/villes-idf";
+import { VILLES_IDF } from "../../data/villes-idf";
 
 type Props = {
   params: Promise<{ ville: string }>;
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `Déménagement à ${data.nom} (${data.departement}) | MOVINDEM`,
     description: `Devis déménagement à ${data.nom} (${data.codesPostaux.slice(0, 3).join(", ")}) avec MOVINDEM : particuliers, bureaux et objets lourds depuis Paris / Île-de-France.`,
     alternates: {
-      canonical: `/demenagement-${data.slug}`,
+      canonical: `/demenagement/${data.slug}`,
     },
   };
 }
@@ -96,7 +96,7 @@ export default async function VillePage({ params }: Props) {
           </p>
         </div>
         <Link
-          href="/demenagement-paris-ile-de-de-france"
+          href="/demenagement-paris-ile-de-france"
           className="rounded-md bg-black px-5 py-3 text-sm font-medium text-white"
         >
           Demander un devis
@@ -112,7 +112,7 @@ export default async function VillePage({ params }: Props) {
             return (
               <Link
                 key={slug}
-                href={`/demenagement-${voisin.slug}`}
+                href={`/demenagement/${voisin.slug}`}
                 className="rounded border px-3 py-1.5 text-sm hover:bg-neutral-50"
               >
                 {voisin.nom}
