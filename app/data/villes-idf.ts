@@ -76,4 +76,14 @@ export const VILLES_IDF: VilleIdf[] = [
     volumesIndicatifs: "Appartements 20-50 m³, maisons sur estimation.",
     voisins: ["paris", "puteaux-la-defense"],
   },
+  {
+    slug: "versailles",
+    nom: "Versailles",
+    departement: "78",
+    codesPostaux: ["78000"],
+    contraintesAcces: "Quartiers historiques, rues étroites et accès réglementés autour du château.",
+    stationnement: "Autorisation de stationnement à anticiper auprès de la mairie.",
+    volumesIndicatifs: "Studio 15-20 m³, T2/T3 30-45 m³, maison 60-110 m³+.",
+    voisins: ["boulogne-billancourt", "puteaux-la-defense", "neuilly-sur-seine"],
+  },
 ];
