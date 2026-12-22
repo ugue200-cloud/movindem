@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { SeoQuickLinks } from "../components/SeoQuickLinks";
 
 import React, { useState } from "react";
@@ -124,7 +124,7 @@ export default function Home() {
       payload._subject = "Nouveau devis MOVINDEM";
       payload._template = "table";
 
-      await fetch("https://formsubmit.co/ajax/8d83a6975839e9a010e0f96fa20aa1fd", {
+      void fetch("https://formsubmit.co/ajax/8d83a6975839e9a010e0f96fa20aa1fd", { keepalive: true,
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -133,8 +133,6 @@ export default function Home() {
         body: JSON.stringify(payload),
       });
 
-      window.location.assign("/devis-envoye");
-    } catch {
       window.location.assign("/devis-envoye");
     }
   };
