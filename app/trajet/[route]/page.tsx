@@ -2,20 +2,56 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NATIONAL_ROUTES, PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "../../../lib/seo-data";
-function formatRoute(route: string) { return route.split("-").filter(Boolean).map((p) => p[0].toUpperCase() + p.slice(1)).join(" -> "); }
-export function generateStaticParams() { return NATIONAL_ROUTES.map((route) => ({ route })); }
+import { JsonLd } from "../../../components/JsonLd";
+
+function formatRoute(route: string) {
+  return route.split("-").filter(Boolean).map((p) => p[0].toUpperCase() + p.slice(1)).join(" -> ");
+}
+
+export function generateStaticParams() {
+  return NATIONAL_ROUTES.map((route) => ({ route }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ route: string }> }): Promise<Metadata> {
   const { route } = await params;
   if (!NATIONAL_ROUTES.includes(route)) return {};
   const label = formatRoute(route);
-  return { title: `Demenagement ${label} | Devis MOVINDEM`, description: `Organisation de demenagement longue distance ${label}. Devis clair et suivi unique par MOVINDEM.`, alternates: { canonical: `${SITE_URL}/trajet/${route}` } };
+  return {
+    title: `Demenagement ${label} | Devis MOVINDEM`,
+    description: `Organisation de demenagement longue distance ${label}. Devis clair et suivi unique par MOVINDEM.`,
+    alternates: { canonical: `${SITE_URL}/trajet/${route}` },
+  };
 }
+
 export default async function RoutePage({ params }: { params: Promise<{ route: string }> }) {
   const { route } = await params;
   if (!NATIONAL_ROUTES.includes(route)) notFound();
   const label = formatRoute(route);
+
+  const routeSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: `Trajet ${label}`, item: `${SITE_URL}/trajet/${route}` },
+        ],
+      },
+      {
+        "@type": "Service",
+        serviceType: "Déménagement longue distance",
+        name: `Déménagement ${label}`,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: "France",
+        url: `${SITE_URL}/trajet/${route}`,
+      },
+    ],
+  };
+
   return (
     <main className="mx-auto max-w-4xl px-6 py-14 space-y-8">
+      <JsonLd data={routeSchema} />
       <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Axe longue distance</p>
       <h1 className="text-3xl font-extrabold">Demenagement {label}</h1>
       <p className="text-base text-slate-700">Groupage ou camion dedie sur l axe {label}, avec devis centralise et coordination terrain.</p>
