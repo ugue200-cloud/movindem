@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,56 +26,67 @@ export const metadata: Metadata = {
   },
 };
 
+const movindemGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MovingCompany",
+      "@id": "https://movindem.fr/#organization",
+      name: "MOVINDEM",
+      url: "https://movindem.fr",
+      logo: "https://movindem.fr/logo.png",
+      email: "contactmovindem.fr@gmail.com",
+      telephone: "+33186760764",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1 Parvis de la Défense",
+        postalCode: "92800",
+        addressLocality: "Puteaux",
+        addressCountry: "FR",
+      },
+      areaServed: [
+        { "@type": "City", name: "Paris" },
+        { "@type": "City", name: "Puteaux" },
+        { "@type": "AdministrativeArea", name: "Hauts-de-Seine" },
+        { "@type": "AdministrativeArea", name: "Seine-Saint-Denis" },
+        { "@type": "AdministrativeArea", name: "Val-de-Marne" },
+        { "@type": "AdministrativeArea", name: "Seine-et-Marne" },
+        { "@type": "AdministrativeArea", name: "Yvelines" },
+        { "@type": "AdministrativeArea", name: "Essonne" },
+        { "@type": "AdministrativeArea", name: "Val-d'Oise" },
+        { "@type": "AdministrativeArea", name: "Île-de-France" },
+        { "@type": "Country", name: "France" },
+      ],
+      serviceType: [
+        "Déménagement particuliers",
+        "Déménagement professionnels",
+        "Estimation et visite technique",
+        "Transport d'objets lourds",
+        "Garde-meubles",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://movindem.fr/#website",
+      url: "https://movindem.fr",
+      name: "MOVINDEM",
+      inLanguage: "fr-FR",
+      publisher: { "@id": "https://movindem.fr/#organization" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MovingCompany",
-    name: "MOVINDEM",
-    url: "https://movindem.fr",
-    logo: "https://movindem.fr/logo.png", // Remplace par le vrai nom de ton fichier logo dans /public si besoin
-    email: "contactmovindem.fr@gmail.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "1 Parvis de la Défense",
-      postalCode: "92800",
-      addressLocality: "Puteaux",
-      addressCountry: "FR",
-    },
-    areaServed: [
-      { "@type": "City", name: "Paris" },
-      { "@type": "City", name: "Puteaux" },
-      { "@type": "AdministrativeArea", name: "Hauts-de-Seine" },
-      { "@type": "AdministrativeArea", name: "Seine-Saint-Denis" },
-      { "@type": "AdministrativeArea", name: "Val-de-Marne" },
-      { "@type": "AdministrativeArea", name: "Seine-et-Marne" },
-      { "@type": "AdministrativeArea", name: "Yvelines" },
-      { "@type": "AdministrativeArea", name: "Essonne" },
-      { "@type": "AdministrativeArea", name: "Val-d'Oise" },
-      { "@type": "AdministrativeArea", name: "Île-de-France" },
-      { "@type": "Country", name: "France" },
-    ],
-    serviceType: [
-      "Déménagement particuliers",
-      "Déménagement professionnels",
-      "Estimation et visite technique",
-      "Transport d'objets lourds",
-      "Garde-meubles",
-    ],
-  };
-
   return (
     <html lang="fr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-full flex flex-col antialiased`}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={movindemGraph} />
         {children}
       </body>
     </html>
