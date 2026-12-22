@@ -1,0 +1,15 @@
+﻿export const SITE_URL = "https://movindem.fr";
+export const PHONE_DISPLAY = "01 86 76 07 64";
+export const PHONE_HREF = "tel:+33186760764";
+export const CORE_SERVICES = [
+  { slug: "piano", label: "Transport de piano" },
+  { slug: "transfert-administratif", label: "Transfert administratif" },
+  { slug: "longue-distance", label: "Demenagement longue distance" },
+  { slug: "emballage", label: "Emballage et garde-meubles" },
+];
+export const NATIONAL_ROUTES = ["paris-lyon","paris-marseille","paris-bordeaux","paris-toulouse","paris-nantes","paris-lille","paris-strasbourg","paris-nice","lyon-marseille","bordeaux-toulouse"];
+export const PRIORITY_CITIES = [
+  { dept: "60", city: "senlis" }, { dept: "60", city: "compiegne" }, { dept: "60", city: "creil" },
+  { dept: "75", city: "paris" }, { dept: "69", city: "lyon" }, { dept: "13", city: "marseille" },
+  { dept: "33", city: "bordeaux" }, { dept: "31", city: "toulouse" }, { dept: "44", city: "nantes" }, { dept: "59", city: "lille" },
+];

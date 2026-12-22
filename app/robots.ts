@@ -1,11 +1,5 @@
-import type { MetadataRoute } from "next";
-
+﻿import type { MetadataRoute } from "next";
+import { SITE_URL } from "../lib/seo-data";
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
-    sitemap: "https://movindem.fr/sitemap.xml",
-  };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/devis-envoye", "/api/"] }], sitemap: `${SITE_URL}/sitemap.xml` };
 }

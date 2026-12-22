@@ -1,4 +1,5 @@
 ﻿"use client";
+import { SeoQuickLinks } from "../components/SeoQuickLinks";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -608,6 +609,8 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <SeoQuickLinks />
     </main>
   );
 }
+
