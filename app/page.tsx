@@ -465,8 +465,7 @@ export default function Home() {
               <img
                 src="/paiement-securise.png"
                 alt="MOVINDEM"
-                className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain"
-              />
+                className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain" loading="lazy" decoding="async" />
             </div>
             <div className="p-5">
               <h3 className="text-lg font-black text-slate-900">Transfert administratif</h3>
@@ -481,13 +480,11 @@ export default function Home() {
               <img
                 src="/step-delivery.jpg"
                 alt="Déménagement de piano MOVINDEM"
-                className="h-full w-full object-cover"
-              />
+                className="h-full w-full object-cover" loading="lazy" decoding="async" />
               <img
                 src="/paiement-securise.png"
                 alt="MOVINDEM"
-                className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain"
-              />
+                className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain" loading="lazy" decoding="async" />
             </div>
             <div className="p-5">
               <h3 className="text-lg font-black text-slate-900">Déménagement de piano</h3>
