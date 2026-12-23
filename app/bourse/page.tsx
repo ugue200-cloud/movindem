@@ -20,7 +20,7 @@ export default function BoursePage() {
             <div className="space-y-4">
               <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase text-amber-800">Espace Déménageurs</span>
               <h1 className="text-3xl font-extrabold text-[#0038A8]">Rejoignez la bourse Movinhome &amp; Movindem</h1>
-              <p className="text-sm leading-relaxed text-slate-600">Accédez à des déménagements déjà prêts à réaliser sur tout le territoire national — Marseille, Lille, Belfort, Normandie ou ailleurs. Ouvert à tout artisan déménageur en règle.</p>
+              <p className="text-sm leading-relaxed text-slate-600">Vous êtes déménageur, accédez à des déménagements déjà prêts à réaliser sur tout le territoire national.</p>
             </div>
             <img src="/devenir partenaire demenageur.jpg" alt="Devenir partenaire déménageur Movindem" className="h-56 w-full rounded-xl object-cover" />
           </div>
@@ -49,3 +49,4 @@ export default function BoursePage() {
     </main>
   );
 }
+
