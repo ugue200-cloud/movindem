@@ -146,8 +146,8 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/images/demenagement-piano-accueil.png"
-              alt="Logo MOVINDEM"
+              src="/logo.png"
+          alt="Logo MOVINDEM"
               className="h-11 w-auto object-contain"
             />
           </Link>
@@ -465,7 +465,7 @@ export default function Home() {
                 className="h-full w-full object-cover"
               />
               <img
-                src="/paiement-securise.png"
+                src="/images/demenagement-piano-accueil.png"
                 alt="MOVINDEM"
                 className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain" loading="lazy" decoding="async" />
             </div>
@@ -480,11 +480,11 @@ export default function Home() {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="relative h-60">
               <img
-                src="/step-delivery.jpg"
+                src="/images/transfert-administratif-accueil.png"
                 alt="Déménagement de piano MOVINDEM"
                 className="h-full w-full object-cover" loading="lazy" decoding="async" />
               <img
-                src="/paiement-securise.png"
+                src="/images/demenagement-piano-accueil.png"
                 alt="MOVINDEM"
                 className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain" loading="lazy" decoding="async" />
             </div>
