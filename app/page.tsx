@@ -478,7 +478,7 @@ export default function Home() {
               <img
                 src="/D%C3%A9m%C3%A9nagement%20de%20piano%20aceuil.png"
                 alt="Déménagement de piano MOVINDEM"
-                className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                className="h-full w-full object-cover object-left" loading="lazy" decoding="async" />
               </div>
             <div className="p-5">
               <h3 className="text-lg font-black text-slate-900">Déménagement de piano</h3>
