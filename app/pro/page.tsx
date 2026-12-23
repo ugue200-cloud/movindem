@@ -1,5 +1,5 @@
-import { JsonLd } from "../../components/JsonLd";
 'use client';
+import { JsonLd } from "../../components/JsonLd";
 
 import React, { useState } from 'react';
 
