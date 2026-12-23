@@ -53,15 +53,10 @@ export default function PianosPage() {
   const [form, setForm] = useState({
     pianoType: "Piano droit standard",
     brandModel: "",
-    quantity: "1",
     departureAddress: "",
     departureFloor: "",
-    departureElevator: "Non",
-    departureAccess: "",
     arrivalAddress: "",
     arrivalFloor: "",
-    arrivalElevator: "Non",
-    arrivalAccess: "",
     preferredMethod: "Par escalier",
     date: "",
     otherItems: "",
@@ -105,7 +100,7 @@ export default function PianosPage() {
           </a>
         </div>
         <img
-          src="/demenagement de piano.jpg"
+          src="/images/demenagement-de-piano.jpg"
           alt="Déménagement de piano Movindem"
           className="h-72 w-full rounded-xl object-cover"
         />

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://movindem.fr"),
   title: {
-    default: "MOVINDEM | Déménagement sur-mesure en France & Île-de-France",
+    default: "MOVINDEM | DÃ©mÃ©nagement sur-mesure en France & ÃŽle-de-France",
     template: "%s | MOVINDEM",
   },
   description:
-    "Demandez votre devis de déménagement gratuit avec MOVINDEM : particuliers, transfert administratif et pianos. Estimation rapide en visioconférence.",
+    "Demandez votre devis de dÃ©mÃ©nagement gratuit avec MOVINDEM : particuliers, transfert administratif et pianos. Estimation rapide en visioconfÃ©rence.",
   alternates: {
     canonical: "/",
   },
@@ -39,7 +39,7 @@ const movindemGraph = {
       telephone: "+33186760764",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "1 Parvis de la Défense",
+        streetAddress: "1 Parvis de la DÃ©fense",
         postalCode: "92800",
         addressLocality: "Puteaux",
         addressCountry: "FR",
@@ -54,12 +54,12 @@ const movindemGraph = {
         { "@type": "AdministrativeArea", name: "Yvelines" },
         { "@type": "AdministrativeArea", name: "Essonne" },
         { "@type": "AdministrativeArea", name: "Val-d'Oise" },
-        { "@type": "AdministrativeArea", name: "Île-de-France" },
+        { "@type": "AdministrativeArea", name: "ÃŽle-de-France" },
         { "@type": "Country", name: "France" },
       ],
       serviceType: [
-        "Déménagement particuliers",
-        "Déménagement professionnels",
+        "DÃ©mÃ©nagement particuliers",
+        "DÃ©mÃ©nagement professionnels",
         "Estimation et visite technique",
         "Transport d'objets lourds",
         "Garde-meubles",
