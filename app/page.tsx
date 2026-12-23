@@ -61,11 +61,11 @@ const FORMULES = [
     ],
   },
   {
-    title: "3. Ã‰CONOMIQUE",
+    title: "3. ÉCONOMIQUE",
     badge: null,
     featured: false,
     image: "/step-delivery.jpg",
-    alt: "Formule Ã‰conomique MOVINDEM",
+    alt: "Formule Économique MOVINDEM",
     items: [
       "Livraison des cartons à domicile.",
       "Le client remplit ses cartons, démonte et protège lui-même ses meubles.",
@@ -75,39 +75,39 @@ const FORMULES = [
     ],
   },
   {
-    title: "4. SERVICES SUPPLÃ‰MENTAIRES",
-    badge: "ì la demande",
+    title: "4. SERVICES SUPPLÉMENTAIRES",
+    badge: "À la demande",
     featured: false,
     image: "/step-delivery.jpg",
     alt: "Services supplémentaires MOVINDEM",
     items: [
       "Récupération des encombrants à la demande.",
       "Enlèvement des cartons vides après installation.",
-      "Ã‰vacuation et gestion des déchets en filière adaptée.",
+      "Évacuation et gestion des déchets en filière adaptée.",
     ],
   },
 ];
 
 const REVIEWS = [
   {
-    name: "Ã‰velyne Martin",
-    text: "Â« Ã‰quipe sérieuse, ponctuelle et soigneuse. Devis clair et aucune casse. Â»",
+    name: "Évelyne Martin",
+    text: "« Équipe sérieuse, ponctuelle et soigneuse. Devis clair et aucune casse. »",
   },
   {
     name: "Karim Benali",
-    text: "Â« Visio pour le volume très pratique, planning respecté du début à la fin. Â»",
+    text: "« Visio pour le volume très pratique, planning respecté du début à la fin. »",
   },
   {
     name: "Sophie Laurent",
-    text: "Â« Déménagement de piano parfaitement maÃ®trisé, matériel adapté. Â»",
+    text: "« Déménagement de piano parfaitement maîtrisé, matériel adapté. »",
   },
   {
     name: "Thomas Lefèvre",
-    text: "Â« Formule Luxe très confortable, tout était prêt pour notre installation. Â»",
+    text: "« Formule Luxe très confortable, tout était prêt pour notre installation. »",
   },
   {
     name: "Nadia Cherif",
-    text: "Â« Transfert de nos bureaux organisé sans coupure d'activité. Â»",
+    text: "« Transfert de nos bureaux organisé sans coupure d'activité. »",
   },
 ];
 
@@ -140,7 +140,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-white text-slate-800">
-      {/* EN-TÃŠTE */}
+      {/* EN-TÊTE */}
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://movindem.fr/" }] }} />
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
@@ -240,7 +240,7 @@ export default function Home() {
                     type="number"
                     name="depart_etages"
                     min={0}
-                    placeholder="Ã‰tages (0 = RDC)"
+                    placeholder="Étages (0 = RDC)"
                     className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                   <select
@@ -303,7 +303,7 @@ export default function Home() {
                     type="number"
                     name="arrivee_etages"
                     min={0}
-                    placeholder="Ã‰tages (0 = RDC)"
+                    placeholder="Étages (0 = RDC)"
                     className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                   <select
@@ -371,7 +371,7 @@ export default function Home() {
           <div className="relative overflow-hidden rounded-2xl shadow-lg lg:col-span-5">
             <img
               src="/movindem-demenagement.jpg"
-              alt="Ã‰quipe MOVINDEM en intervention de déménagement"
+              alt="Équipe MOVINDEM en intervention de déménagement"
               className="h-[620px] w-full object-cover object-top"
             />
             <div className="absolute bottom-4 left-4 rounded-lg bg-[#0038A8]/95 px-4 py-2 text-xs font-bold text-white">
@@ -403,7 +403,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3 ICÃ”NES PILIERS */}
+      {/* 3 ICÔNES PILIERS */}
       <section className="bg-slate-50 py-14">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 md:grid-cols-3">
           {PILLARS.map((p) => (
@@ -416,7 +416,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CATÃ‰GORIES */}
+      {/* CATÉGORIES */}
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-center text-3xl font-black text-slate-900">
@@ -454,7 +454,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MODÃˆLES SPÃ‰CIAUX AVEC LOGO MOVINDEM */}
+      {/* MODÈLES SPÉCIAUX AVEC LOGO MOVINDEM */}
       <section id="specialites" className="bg-slate-50 py-14">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 md:grid-cols-2">
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
@@ -498,7 +498,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ATOUTS & CHIFFRES CLÃ‰S */}
+      {/* ATOUTS & CHIFFRES CLÉS */}
       <section className="py-16">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
@@ -525,7 +525,7 @@ export default function Home() {
               Bien plus qu&apos;une simple entreprise de déménagement
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-700">
-              MOVINDEM est à la pointe de la modernité et de la technologie â³. Estimation à distance
+              MOVINDEM est à la pointe de la modernité et de la technologie . Estimation à distance
               par visioconférence, optimisation des tournées, suivi clair et outils digitaux
               réduisent les délais et les trajets inutiles tout en gardant la rigueur du terrain.
             </p>
@@ -540,7 +540,7 @@ export default function Home() {
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {REVIEWS.map((r) => (
               <div key={r.name} className="rounded-xl bg-white p-4 shadow-sm">
-                <p className="text-sm text-amber-500">â˜…â˜…â˜…â˜…â˜…</p>
+                <p className="text-sm text-amber-500">★★★★★</p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-700">{r.text}</p>
                 <p className="mt-3 text-xs font-bold text-[#0038A8]">{r.name}</p>
               </div>
@@ -549,12 +549,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BANDEAU BLEU FRANÃ‡AIS RÃ‰SERVATION & CONTACTS */}
+      {/* BANDEAU BLEU FRANÇAIS RÉSERVATION & CONTACTS */}
       <section className="bg-[#0038A8] py-14 text-white">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <h2 className="text-3xl font-black">Réservez dès maintenant votre déménagement</h2>
           <p className="mt-2 text-sm text-blue-100">
-            Paiement en ligne â€¢ Paiement par carte â€¢ contact@movindem.fr
+            Paiement en ligne • Paiement par carte • contact@movindem.fr
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -586,16 +586,16 @@ export default function Home() {
               Partenaires &amp; affiliations
             </p>
             <p className="mt-1 text-sm font-semibold text-white">
-              MMA â€¢ Generali â€¢ M6 â€¢ Fédération Française du Déménagement â€¢ Crédit Agricole â€¢ Visa
+              MMA • Generali • M6 • Fédération Française du Déménagement • Crédit Agricole • Visa
             </p>
             <p className="mt-1 text-xs text-slate-400">
-              Â© 2026 MOVINDEM â€” Tous droits réservés.
+              © 2026 MOVINDEM — Tous droits réservés.
             </p>
           </div>
 
           <div className="flex items-center gap-5">
             <Link href="/demenagement-paris-ile-de-france" className="text-xs font-extrabold hover:text-white">
-              Déménagement Paris &amp; ÃŽle-de-France
+              Déménagement Paris &amp; Île-de-France
             </Link>
             <Link href="/bourse" className="text-xs font-extrabold hover:text-white">
               Espace Déménageurs
