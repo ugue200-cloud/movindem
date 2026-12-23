@@ -460,9 +460,9 @@ export default function Home() {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="relative h-60">
               <img
-                src="/step-loading.jpg"
+                src="/Transfert%20administratif%20aceuil.png"
                 alt="Transfert administratif MOVINDEM"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-left"
               />
               </div>
             <div className="p-5">
