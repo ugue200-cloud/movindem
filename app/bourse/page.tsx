@@ -7,7 +7,7 @@ export default function BoursePage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault(); setStatus("sending");
     try {
-      const res = await fetch("/api/bourse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ _subject: "Nouvelle demande partenaire - Espace Déménageurs", ...form }) });
+      const res = await fetch("https://formspree.io/f/mgayppqa", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ _subject: "Nouvelle demande partenaire - Espace Déménageurs", ...form }) });
       setStatus(res.ok ? "sent" : "error");
     } catch { setStatus("error"); }
   };
@@ -49,5 +49,6 @@ export default function BoursePage() {
     </main>
   );
 }
+
 
 
