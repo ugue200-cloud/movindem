@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
@@ -101,7 +101,7 @@ export default function PianosPage() {
           </a>
         </div>
         <img
-          src="/images/demenagement-de-piano.jpg"
+          src="/demenagement%20piano.jpeg"
           alt="Déménagement de piano Movindem"
           className="h-72 w-full rounded-xl object-cover"
         />
@@ -201,3 +201,4 @@ export default function PianosPage() {
     </main>
   );
 }
+
