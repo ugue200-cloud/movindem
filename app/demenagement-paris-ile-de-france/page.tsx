@@ -1,3 +1,4 @@
+import { JsonLd } from "../../components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -31,8 +32,10 @@ const FAQ = [
 ];
 
 export default function DemenagementParisIleDeFrancePage() {
+  const parisSchema = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://movindem.fr/" }, { "@type": "ListItem", "position": 2, "name": "Déménagement Paris & Île-de-France", "item": "https://movindem.fr/demenagement-paris-ile-de-france" }] }, { "@type": "Service", "serviceType": "Déménagement Paris et Île-de-France", "name": "Déménagement Paris & Île-de-France", "provider": { "@id": "https://movindem.fr/#organization" }, "areaServed": "Île-de-France", "url": "https://movindem.fr/demenagement-paris-ile-de-france" }] };
   return (
     <main className="min-h-screen bg-white text-slate-800">
+      <JsonLd data={parisSchema} />
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-3">
