@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://movindem.fr"),
   title: {
-    default: "MOVINDEM | DÃ©mÃ©nagement sur-mesure en France & ÃŽle-de-France",
+    default: "MOVINDEM | Déménagement sur-mesure en France & ÃŽle-de-France",
     template: "%s | MOVINDEM",
   },
   description:
-    "Demandez votre devis de dÃ©mÃ©nagement gratuit avec MOVINDEM : particuliers, transfert administratif et pianos. Estimation rapide en visioconfÃ©rence.",
+    "Demandez votre devis de déménagement gratuit avec MOVINDEM : particuliers, transfert administratif et pianos. Estimation rapide en visioconférence.",
   alternates: {
     canonical: "/",
   },
@@ -39,7 +39,7 @@ const movindemGraph = {
       telephone: "+33186760764",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "1 Parvis de la DÃ©fense",
+        streetAddress: "1 Parvis de la Défense",
         postalCode: "92800",
         addressLocality: "Puteaux",
         addressCountry: "FR",
@@ -58,8 +58,8 @@ const movindemGraph = {
         { "@type": "Country", name: "France" },
       ],
       serviceType: [
-        "DÃ©mÃ©nagement particuliers",
-        "DÃ©mÃ©nagement professionnels",
+        "Déménagement particuliers",
+        "Déménagement professionnels",
         "Estimation et visite technique",
         "Transport d'objets lourds",
         "Garde-meubles",
