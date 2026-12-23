@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -81,6 +81,7 @@ export default function PianosPage() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-12 px-4 py-12 text-slate-900">
+      <div className="mb-6"><a href="/" className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">← Retour à l'accueil</a></div>
       <section className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2">
         <div className="space-y-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">
