@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { JsonLd } from "../components/JsonLd";
 import { SeoQuickLinks } from "../components/SeoQuickLinks";
 
