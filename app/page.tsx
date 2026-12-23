@@ -480,7 +480,7 @@ export default function Home() {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="relative h-60">
               <img
-                src="/images/transfert-administratif-accueil.png"
+                src="/D%C3%A9m%C3%A9nagement%20de%20piano%20aceuil.png"
                 alt="Déménagement de piano MOVINDEM"
                 className="h-full w-full object-cover" loading="lazy" decoding="async" />
               <img
