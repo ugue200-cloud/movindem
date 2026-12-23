@@ -1,4 +1,5 @@
 "use client";
+import { JsonLd } from "../components/JsonLd";
 import { SeoQuickLinks } from "../components/SeoQuickLinks";
 
 import React, { useState } from "react";
@@ -140,6 +141,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
       {/* EN-TÊTE */}
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://movindem.fr/" }] }} />
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-3">
