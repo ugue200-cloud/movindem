@@ -64,7 +64,7 @@ const FORMULES = [
     title: "3. ÉCONOMIQUE",
     badge: null,
     featured: false,
-    image: "/step-delivery.jpg",
+    image: "/hero-bg.jpg",
     alt: "Formule Économique MOVINDEM",
     items: [
       "Livraison des cartons à domicile.",
