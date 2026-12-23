@@ -1,3 +1,4 @@
+import { JsonLd } from "../../components/JsonLd";
 'use client';
 
 import React, { useState } from 'react';
@@ -104,8 +105,10 @@ export default function Home() {
 
   const urlGoogleMaps = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(adresseDepartComplete || 'Senlis')}&destination=${encodeURIComponent(adresseArriveeComplete || 'Paris')}`;
 
+  const proSchema = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://movindem.fr/" }, { "@type": "ListItem", "position": 2, "name": "Espace Pro & Déménageurs", "item": "https://movindem.fr/pro" }] }, { "@type": "Service", "serviceType": "Mise en relation déménageurs et transfert professionnel", "name": "MOVINDEM Pro", "provider": { "@id": "https://movindem.fr/#organization" }, "areaServed": "France", "url": "https://movindem.fr/pro" }] };
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-blue-600 selection:text-white">
+      <JsonLd data={proSchema} />
       
       {/* TOP BAR */}
       <div className="bg-slate-900 text-slate-300 text-xs py-2 px-6 border-b border-slate-800 hidden md:block">
