@@ -1,23 +1,12 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
-      return NextResponse.json(
-        { ok: false, error: "RESEND_API_KEY manquante sur le serveur" },
-        { status: 500 }
-      );
+      return NextResponse.json({ ok: false, error: "RESEND_API_KEY manquante" }, { status: 500 });
     }
-
     const body = await req.json().catch(() => ({}));
-    const typeDemande = body.type || body.formType || "Demande Movindem";
-
-    const lignes = Object.entries(body)
-      .filter(([k]) => !["type", "formType", "_subject", "_template", "_captcha"].includes(k))
-      .map(([k, v]) => `<li><strong>${k} :</strong> ${String(v ?? "")}</li>`)
-      .join("");
-
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -27,24 +16,16 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         from: "Movindem <onboarding@resend.dev>",
         to: ["velinobab@gmail.com"],
-        subject: `[Movindem] ${typeDemande}`,
-        html: `<h2>Nouvelle demande (${typeDemande})</h2><ul>${lignes}</ul>`,
+        subject: `[Movindem] ${body.typeDemande || "Demande"}`,
+        html: `<pre>${JSON.stringify(body, null, 2)}</pre>`,
       }),
     });
-
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      return NextResponse.json(
-        { ok: false, error: data?.message || "Erreur Resend", data },
-        { status: res.status }
-      );
+      return NextResponse.json({ ok: false, resendStatus: res.status, error: data }, { status: res.status });
     }
-
     return NextResponse.json({ ok: true, id: data.id || null }, { status: 200 });
-  } catch {
-    return NextResponse.json(
-      { ok: false, error: "Erreur interne du serveur" },
-      { status: 500 }
-    );
+  } catch (err) {
+    return NextResponse.json({ ok: false, error: String(err) }, { status: 500 });
   }
 }
