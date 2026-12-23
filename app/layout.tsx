@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://movindem.fr"),
   title: {
-    default: "MOVINDEM | Déménagement sur-mesure en France & ÃŽle-de-France",
+    default: "MOVINDEM | Déménagement sur-mesure en France & Île-de-France",
     template: "%s | MOVINDEM",
   },
   description:
@@ -54,7 +54,7 @@ const movindemGraph = {
         { "@type": "AdministrativeArea", name: "Yvelines" },
         { "@type": "AdministrativeArea", name: "Essonne" },
         { "@type": "AdministrativeArea", name: "Val-d'Oise" },
-        { "@type": "AdministrativeArea", name: "ÃŽle-de-France" },
+        { "@type": "AdministrativeArea", name: "Île-de-France" },
         { "@type": "Country", name: "France" },
       ],
       serviceType: [
