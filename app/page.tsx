@@ -36,7 +36,7 @@ const FORMULES = [
     title: "1. LUXE",
     badge: "Tout inclus",
     featured: true,
-    image: "/movindem-demenagement.jpg",
+    image: "/luxe.jpg",
     alt: "Formule Luxe MOVINDEM",
     items: [
       "Livraison des cartons standards et spéciaux (penderies, verres, tableaux).",
@@ -370,7 +370,7 @@ export default function Home() {
 
           <div className="relative overflow-hidden rounded-2xl shadow-lg lg:col-span-5">
             <img
-              src="/movindem-demenagement.jpg"
+              src="/luxe.jpg"
               alt="Équipe MOVINDEM en intervention de déménagement"
               className="h-[620px] w-full object-cover object-top"
             />
