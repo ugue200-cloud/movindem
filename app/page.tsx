@@ -464,11 +464,7 @@ export default function Home() {
                 alt="Transfert administratif MOVINDEM"
                 className="h-full w-full object-cover"
               />
-              <img
-                src="/images/demenagement-piano-accueil.png"
-                alt="MOVINDEM"
-                className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain" loading="lazy" decoding="async" />
-            </div>
+              </div>
             <div className="p-5">
               <h3 className="text-lg font-black text-slate-900">Transfert administratif</h3>
               <p className="mt-1 text-sm text-slate-600">
@@ -483,11 +479,7 @@ export default function Home() {
                 src="/D%C3%A9m%C3%A9nagement%20de%20piano%20aceuil.png"
                 alt="Déménagement de piano MOVINDEM"
                 className="h-full w-full object-cover" loading="lazy" decoding="async" />
-              <img
-                src="/images/demenagement-piano-accueil.png"
-                alt="MOVINDEM"
-                className="absolute bottom-3 right-3 h-10 rounded bg-white/90 px-2 py-1 object-contain" loading="lazy" decoding="async" />
-            </div>
+              </div>
             <div className="p-5">
               <h3 className="text-lg font-black text-slate-900">Déménagement de piano</h3>
               <p className="mt-1 text-sm text-slate-600">
