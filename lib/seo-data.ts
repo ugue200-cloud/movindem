@@ -1,4 +1,4 @@
-﻿export const SITE_URL = "https://movindem.fr";
+export const SITE_URL = "https://movindem.fr";
 export const PHONE_DISPLAY = "01 86 76 07 64";
 export const PHONE_HREF = "tel:+33186760764";
 export const CORE_SERVICES = [
@@ -11,5 +11,5 @@ export const NATIONAL_ROUTES = ["paris-lyon","paris-marseille","paris-bordeaux",
 export const PRIORITY_CITIES = [
   { dept: "60", city: "senlis" }, { dept: "60", city: "compiegne" }, { dept: "60", city: "creil" },
   { dept: "75", city: "paris" }, { dept: "69", city: "lyon" }, { dept: "13", city: "marseille" },
-  { dept: "33", city: "bordeaux" }, { dept: "31", city: "toulouse" }, { dept: "44", city: "nantes" }, { dept: "59", city: "lille" },
+  { dept: "33", city: "bordeaux" }, { dept: "31", city: "toulouse" }, { dept: "44", city: "nantes" }, { dept: "59", city: "lille" }, { dept: "78", city: "versailles" },
 ];
