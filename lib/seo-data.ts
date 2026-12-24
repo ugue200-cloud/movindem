@@ -11,5 +11,5 @@ export const NATIONAL_ROUTES = ["paris-lyon","paris-marseille","paris-bordeaux",
 export const PRIORITY_CITIES = [
   { dept: "60", city: "senlis" }, { dept: "60", city: "compiegne" }, { dept: "60", city: "creil" },
   { dept: "75", city: "paris" }, { dept: "69", city: "lyon" }, { dept: "13", city: "marseille" },
-  { dept: "33", city: "bordeaux" }, { dept: "31", city: "toulouse" }, { dept: "44", city: "nantes" }, { dept: "59", city: "lille" }, { dept: "78", city: "versailles" },
+  { dept: "33", city: "bordeaux" }, { dept: "31", city: "toulouse" }, { dept: "44", city: "nantes" }, { dept: "59", city: "lille" }, { dept: "78", city: "versailles" }, { dept: "67", city: "strasbourg" }, { dept: "06", city: "nice" },
 ];
