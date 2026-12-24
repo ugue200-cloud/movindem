@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/demenagement/versailles",
+        destination: "/demenagement/78/versailles",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
