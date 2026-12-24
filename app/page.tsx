@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { JsonLd } from "../components/JsonLd";
 import { SeoQuickLinks } from "../components/SeoQuickLinks";
 
@@ -546,7 +546,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 text-center">
           <h2 className="text-3xl font-black">Réservez dès maintenant votre déménagement</h2>
           <p className="mt-2 text-sm text-blue-100">
-            Paiement en ligne • Paiement par carte • contact@movindem.fr
+            Paiement en ligne • Paiement par carte • contactmovindem.fr@gmail.com
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
