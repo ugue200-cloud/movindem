@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PRIORITY_CITIES, PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "../../../../lib/seo-data";
