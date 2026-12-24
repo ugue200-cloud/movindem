@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
@@ -63,6 +63,10 @@ const movindemGraph = {
         "Estimation et visite technique",
         "Transport d'objets lourds",
         "Garde-meubles",
+      ],
+      sameAs: [
+        "https://www.tiktok.com/@movindemessagerie",
+        "https://www.facebook.com/share/1aqQ9JLKjB/"
       ],
     },
     {
