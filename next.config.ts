@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/services/piano", destination: "/pianos", permanent: true },
+      { source: "/pro", destination: "/", permanent: false },
       {
         source: "/demenagement/versailles",
         destination: "/demenagement/78/versailles",
