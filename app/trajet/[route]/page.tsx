@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ route: st
   if (!NATIONAL_ROUTES.includes(route)) return {};
   const label = formatRoute(route);
   return {
-    title: `Déménagement ${label} | Devis MOVINDEM`,
-    description: `Organisation de demenagement longue distance ${label}. Devis clair et suivi unique par MOVINDEM.`,
+    title: `Déménagement ${label} : devis gratuit`,
+    description: `Organisation de déménagement longue distance ${label}. Devis clair et suivi unique par MOVINDEM.`,
     alternates: { canonical: `${SITE_URL}/trajet/${route}` },
   };
 }
@@ -54,7 +54,7 @@ export default async function RoutePage({ params }: { params: Promise<{ route: s
       <JsonLd data={routeSchema} />
       <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Axe longue distance</p>
       <h1 className="text-3xl font-extrabold">Déménagement {label}</h1>
-      <p className="text-base text-slate-700">Groupage ou camion dedie sur l axe {label}, avec devis centralise et coordination terrain.</p>
+      <p className="text-base text-slate-700">Groupage ou camion dédié sur l&apos;axe {label}, avec devis centralisé et coordination terrain.</p>
       <div className="flex flex-wrap gap-4">
         <Link href="/#devis" className="rounded-lg bg-amber-500 px-5 py-3 font-bold text-white">Estimer mon trajet</Link>
         <a href={PHONE_HREF} className="rounded-lg border border-slate-300 px-5 py-3 font-bold">{PHONE_DISPLAY}</a>

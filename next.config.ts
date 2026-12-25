@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.movindem.fr" }],
+        destination: "https://movindem.fr/:path*",
+        permanent: true,
+      },
+      { source: "/services/piano", destination: "/pianos", permanent: true },
+      {
         source: "/demenagement/versailles",
         destination: "/demenagement/78/versailles",
         permanent: true,

@@ -101,7 +101,7 @@ export default function PianosPage() {
           </a>
         </div>
         <img
-          src="/images/demenagement-piano.jpeg"
+          src="/web/piano.webp"
           alt="Déménagement de piano Movindem"
           className="h-72 w-full rounded-xl object-cover"
         />

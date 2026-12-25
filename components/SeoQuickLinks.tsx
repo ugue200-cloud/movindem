@@ -1,7 +1,6 @@
 ﻿import Link from "next/link";
-import { CORE_SERVICES, NATIONAL_ROUTES, PRIORITY_CITIES, PHONE_DISPLAY, PHONE_HREF } from "../lib/seo-data";
+import { CORE_SERVICES, NATIONAL_ROUTES, PRIORITY_CITIES, PHONE_DISPLAY, PHONE_HREF, cityName } from "../lib/seo-data";
 function fmtRoute(r: string) { return r.split("-").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(" → "); }
-function cap(s: string) { return s.charAt(0).toUpperCase() + s.slice(1); }
 export function SeoQuickLinks() {
   return (
     <section aria-label="Accès rapides MOVINDEM" className="border-t border-slate-200 bg-slate-50 py-12 px-6">
@@ -17,19 +16,19 @@ export function SeoQuickLinks() {
           <div>
             <h3 className="font-bold text-slate-900 mb-2">Services spécialisés</h3>
             <ul className="space-y-1.5">
-              {CORE_SERVICES.map((s) => (<li key={s.slug}><Link href={`/services/${s.slug}`} className="text-slate-700 hover:text-amber-600 underline-offset-2 hover:underline">{s.label}</Link></li>))}
+              {CORE_SERVICES.map((s) => (<li key={s.href}><Link href={s.href} className="text-slate-700 hover:text-amber-600 underline-offset-2 hover:underline">{s.label}</Link></li>))}
             </ul>
           </div>
           <div>
             <h3 className="font-bold text-slate-900 mb-2">Axes longue distance</h3>
             <ul className="space-y-1.5">
-              {NATIONAL_ROUTES.slice(0, 6).map((r) => (<li key={r}><Link href={`/trajet/${r}`} className="text-slate-700 hover:text-amber-600 underline-offset-2 hover:underline">Déménagement {fmtRoute(r)}</Link></li>))}
+              {NATIONAL_ROUTES.map((r) => (<li key={r}><Link href={`/trajet/${r}`} className="text-slate-700 hover:text-amber-600 underline-offset-2 hover:underline">Déménagement {fmtRoute(r)}</Link></li>))}
             </ul>
           </div>
           <div>
             <h3 className="font-bold text-slate-900 mb-2">Villes prioritaires</h3>
             <ul className="space-y-1.5">
-              {PRIORITY_CITIES.slice(0, 6).map((c) => (<li key={`${c.dept}-${c.city}`}><Link href={`/demenagement/${c.dept}/${c.city}`} className="text-slate-700 hover:text-amber-600 underline-offset-2 hover:underline">{cap(c.city)} ({c.dept})</Link></li>))}
+              {PRIORITY_CITIES.map((c) => (<li key={`${c.dept}-${c.city}`}><Link href={`/demenagement/${c.dept}/${c.city}`} className="text-slate-700 hover:text-amber-600 underline-offset-2 hover:underline">{cityName(c.city)} ({c.dept})</Link></li>))}
             </ul>
           </div>
         </div>

@@ -36,7 +36,7 @@ const FORMULES = [
     title: "1. LUXE",
     badge: "Tout inclus",
     featured: true,
-    image: "/luxe.jpg",
+    image: "/web/luxe.webp",
     alt: "Formule Luxe MOVINDEM",
     items: [
       "Livraison des cartons standards et spéciaux (penderies, verres, tableaux).",
@@ -50,7 +50,7 @@ const FORMULES = [
     title: "2. STANDARD",
     badge: null,
     featured: false,
-    image: "/step-loading.jpg",
+    image: "/web/step-loading.webp",
     alt: "Formule Standard MOVINDEM",
     items: [
       "Livraison des cartons standards selon le volume estimé.",
@@ -64,7 +64,7 @@ const FORMULES = [
     title: "3. ÉCONOMIQUE",
     badge: null,
     featured: false,
-    image: "/hero-bg.jpg",
+    image: "/web/hero-bg.webp",
     alt: "Formule Économique MOVINDEM",
     items: [
       "Livraison des cartons à domicile.",
@@ -78,7 +78,7 @@ const FORMULES = [
     title: "4. SERVICES SUPPLÉMENTAIRES",
     badge: "À la demande",
     featured: false,
-    image: "/step-delivery.jpg",
+    image: "/web/step-delivery.webp",
     alt: "Services supplémentaires MOVINDEM",
     items: [
       "Récupération des encombrants à la demande.",
@@ -113,11 +113,13 @@ const REVIEWS = [
 
 export default function Home() {
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sending) return;
     setSending(true);
+    setFailed(false);
 
     try {
       const formData = new FormData(e.currentTarget);
@@ -125,7 +127,7 @@ export default function Home() {
       payload._subject = "Nouveau devis MOVINDEM";
       payload._template = "table";
 
-      void fetch("https://formsubmit.co/ajax/8d83a6975839e9a010e0f96fa20aa1fd", { keepalive: true,
+      const res = await fetch("https://formsubmit.co/ajax/8d83a6975839e9a010e0f96fa20aa1fd", { keepalive: true,
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -134,8 +136,14 @@ export default function Home() {
         body: JSON.stringify(payload),
       });
 
+      const result = await res.json().catch(() => null);
+      if (!res.ok || String(result?.success) !== "true") throw new Error("Envoi refusé");
+
       window.location.assign("/devis-envoye");
-    } catch {}
+    } catch {
+      setFailed(true);
+      setSending(false);
+    }
   };
 
   return (
@@ -146,7 +154,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/Logosite.png"
+              src="/web/logo.webp"
           alt="Logo MOVINDEM"
               className="h-11 w-auto object-contain"
             />
@@ -365,12 +373,19 @@ export default function Home() {
               >
                 {sending ? "Envoi en cours..." : "Demander mon devis gratuit"}
               </button>
+              {failed && (
+                <p role="alert" className="text-sm font-semibold text-red-700">
+                  Votre demande n&apos;est pas partie. Réessayez dans un instant ou écrivez à
+                  contactmovindem.fr@gmail.com.
+                </p>
+              )}
             </form>
           </div>
 
           <div className="relative overflow-hidden rounded-2xl shadow-lg lg:col-span-5">
             <img
-              src="/luxe.jpg"
+              src="/web/luxe.webp"
+              fetchPriority="high"
               alt="Équipe MOVINDEM en intervention de déménagement"
               className="h-[620px] w-full object-cover object-top"
             />
@@ -433,7 +448,7 @@ export default function Home() {
                 }`}
               >
                 <div className="relative h-44 w-full">
-                  <img src={f.image} alt={f.alt} className="h-full w-full object-cover" />
+                  <img src={f.image} alt={f.alt} loading="lazy" className="h-full w-full object-cover" />
                   {f.badge && (
                     <span className="absolute right-3 top-3 rounded-full bg-[#FF5500] px-3 py-1 text-xs font-bold text-white">
                       {f.badge}
@@ -460,7 +475,8 @@ export default function Home() {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="relative h-60">
               <img
-                src="/Transfert%20administratif%20aceuil.png"
+                src="/web/transfert-administratif.webp"
+                loading="lazy"
                 alt="Transfert administratif MOVINDEM"
                 className="h-full w-full object-cover object-left"
               />
@@ -476,7 +492,7 @@ export default function Home() {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="relative h-60">
               <img
-                src="/D%C3%A9m%C3%A9nagement%20de%20piano%20aceuil.png"
+                src="/web/piano-accueil.webp"
                 alt="Déménagement de piano MOVINDEM"
                 className="h-full w-full object-cover object-left" loading="lazy" decoding="async" />
               </div>

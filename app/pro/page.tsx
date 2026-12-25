@@ -1,5 +1,6 @@
 'use client';
 import { JsonLd } from "../../components/JsonLd";
+import { PHONE_DISPLAY, PHONE_HREF } from "../../lib/seo-data";
 
 import React, { useState } from 'react';
 
@@ -120,7 +121,7 @@ export default function Home() {
           </div>
           <div className="flex space-x-4">
             <a href="/pro" className="text-emerald-400 hover:underline font-bold">Espace Déménageur Pro (5 devis offerts)</a>
-            <a href="tel:0102030405" className="font-semibold text-blue-400">📞 01 02 03 04 05</a>
+            <a href={PHONE_HREF} className="font-semibold text-blue-400">📞 {PHONE_DISPLAY}</a>
           </div>
         </div>
       </div>

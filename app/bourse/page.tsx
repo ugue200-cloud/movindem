@@ -22,7 +22,7 @@ export default function BoursePage() {
               <h1 className="text-3xl font-extrabold text-[#0038A8]">Rejoignez la bourse Movinhome &amp; Movindem</h1>
               <p className="text-sm leading-relaxed text-slate-600">Vous êtes déménageur, accédez à des déménagements déjà prêts à réaliser sur tout le territoire national.</p>
             </div>
-            <img src="/devenir partenaire demenageur.jpg" alt="Devenir partenaire déménageur Movindem" className="h-56 w-full rounded-xl object-cover" />
+            <img src="/web/devenir-partenaire.webp" alt="Devenir partenaire déménageur Movindem" className="h-56 w-full rounded-xl object-cover" />
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
             {status === "sent" ? (

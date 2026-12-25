@@ -5,7 +5,7 @@ export default function DevisEnvoyePage() {
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12 text-slate-800">
       <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg">
         <img
-          src="/Logosite.png"
+          src="/web/logo.webp"
           alt="Logo MOVINDEM"
           className="mx-auto h-14 w-auto object-contain"
         />

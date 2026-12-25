@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Déménagement à Paris & Île-de-France — Devis gratuit & visio | MOVINDEM",
+  title: "Déménagement à Paris et en Île-de-France : devis gratuit",
   description:
-    "Entreprise de déménagement à Paris et en Île-de-France. Estimation de volume en visioconférence, formules Luxe, Standard et Économique, transfert administratif et pianos.",
+    "Entreprise de déménagement à Paris et en Île-de-France. Volume estimé en visioconférence, trois formules, bureaux et pianos.",
+  alternates: { canonical: "/demenagement-paris-ile-de-france" },
 };
 
 const ZONES = [
@@ -40,7 +41,7 @@ export default function DemenagementParisIleDeFrancePage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="flex items-center gap-3">
             <img
-              src="/Logosite.png"
+              src="/web/logo.webp"
               alt="Logo MOVINDEM"
               className="h-11 w-auto object-contain"
             />
@@ -97,7 +98,7 @@ export default function DemenagementParisIleDeFrancePage() {
 
           <div className="overflow-hidden rounded-2xl shadow-lg lg:col-span-5">
             <img
-              src="/Demenagement%20maison.jpg"
+              src="/web/demenagement-maison.webp"
               alt="Déménagement à Paris et en Île-de-France avec MOVINDEM"
               className="h-80 w-full object-cover"
             />
