@@ -21,6 +21,22 @@ export function Choix({ label, name, options, required }: { label: string; name:
   );
 }
 
+/** Envoie la demande ; renvoie false si le service refuse ou ne répond pas en 12 secondes. */
+async function envoyer(url: string, donnees: Record<string, unknown>) {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(donnees),
+      signal: AbortSignal.timeout(12000),
+    });
+    const r = await res.json().catch(() => null);
+    return res.ok && (r?.ok === true || String(r?.success) === "true");
+  } catch {
+    return false;
+  }
+}
+
 export function FormulaireDevis() {
   const [etape, setEtape] = useState(0);
   const [sending, setSending] = useState(false);
@@ -45,14 +61,8 @@ export function FormulaireDevis() {
     try {
       const payload = Object.fromEntries(new FormData(form.current!).entries());
       payload._subject = "Nouveau devis MOVINDEM";
-      payload._template = "table";
-      const res = await fetch("https://formsubmit.co/ajax/8d83a6975839e9a010e0f96fa20aa1fd", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const result = await res.json().catch(() => null);
-      if (!res.ok || String(result?.success) !== "true") throw new Error("Envoi refusé");
+      if (!(await envoyer("https://formspree.io/f/mgayppqa", payload)) &&
+          !(await envoyer("https://formsubmit.co/ajax/8d83a6975839e9a010e0f96fa20aa1fd", { ...payload, _template: "table" }))) throw new Error("Envoi refusé");
       window.location.assign("/devis-envoye");
     } catch {
       setFailed(true);
