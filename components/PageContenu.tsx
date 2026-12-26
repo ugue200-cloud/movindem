@@ -84,6 +84,7 @@ export function PageContenu({ surtitre, titre, intro, fil, service, zone, childr
         <div className="mx-auto flex max-w-5xl flex-wrap gap-x-6 text-sm">
           <Link href="/demenagement" className="py-2 hover:text-white">Déménagement en France</Link>
           {CORE_SERVICES.map((s) => <Link key={s.href} href={s.href} className="py-2 hover:text-white">{s.label}</Link>)}
+          <Link href="/conseils" className="py-2 hover:text-white">Conseils</Link>
           <p className="w-full pt-3 text-xs text-slate-400">© 2026 MOVINDEM, entreprise de déménagement</p>
         </div>
       </footer>

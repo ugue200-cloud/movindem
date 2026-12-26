@@ -37,6 +37,7 @@ export function BandeauBas() {
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 border-t border-white/25 pt-4 text-sm">
           <Link href="/demenagement-paris-ile-de-france" className="py-2 hover:underline">Déménagement Paris &amp; Île-de-France</Link>
+          <Link href="/conseils" className="py-2 hover:underline">Conseils</Link>
           <Link href="/bourse" className="py-2 hover:underline">Espace Déménageurs</Link>
           <a href={PHONE_HREF} className="py-2 font-bold hover:underline">{PHONE_DISPLAY}</a>
           <p className="py-2 md:ml-auto">© 2026 MOVINDEM. Tous droits réservés.</p>
