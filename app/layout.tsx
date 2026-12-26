@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -8,8 +8,8 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const titres = Bricolage_Grotesque({
+  variable: "--font-titres",
   subsets: ["latin"],
 });
 
@@ -37,13 +37,8 @@ const movindemGraph = {
       logo: "https://movindem.fr/logo.png",
       email: "contactmovindem.fr@gmail.com",
       telephone: "+33186760764",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1 Parvis de la Défense",
-        postalCode: "92800",
-        addressLocality: "Puteaux",
-        addressCountry: "FR",
-      },
+      description: "MOVINDEM est une entreprise française de déménagement pour particuliers et entreprises.",
+      disambiguatingDescription: "Entreprise de déménagement (movindem.fr), sans lien avec les sites ou sociétés au nom proche comme Movidem.",
       areaServed: [
         { "@type": "City", name: "Paris" },
         { "@type": "City", name: "Puteaux" },
@@ -88,7 +83,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-full flex flex-col antialiased`}
+        className={`${geistSans.variable} ${titres.variable} min-h-full flex flex-col antialiased`}
       >
         <JsonLd data={movindemGraph} />
         {children}

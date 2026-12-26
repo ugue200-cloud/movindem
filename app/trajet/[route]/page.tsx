@@ -1,64 +1,50 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NATIONAL_ROUTES, PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "../../../lib/seo-data";
-import { JsonLd } from "../../../components/JsonLd";
+import { Bloc, Liens, PageContenu } from "../../../components/PageContenu";
+import { TRAJETS, trajet, ville, villeHref } from "../../../lib/seo-data";
 
-function formatRoute(route: string) {
-  return route.split("-").filter(Boolean).map((p) => p[0].toUpperCase() + p.slice(1)).join(" → ");
+type Props = { params: Promise<{ route: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() { return TRAJETS.map((t) => ({ route: t.slug })); }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const t = trajet((await params).route);
+  if (!t) return {};
+  return { title: `Déménagement ${ville(t.de)!.nom} – ${ville(t.vers)!.nom} : ${t.km} km, devis gratuit`, description: t.description, alternates: { canonical: `/trajet/${t.slug}` } };
 }
-
-export function generateStaticParams() {
-  return NATIONAL_ROUTES.map((route) => ({ route }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ route: string }> }): Promise<Metadata> {
-  const { route } = await params;
-  if (!NATIONAL_ROUTES.includes(route)) return {};
-  const label = formatRoute(route);
-  return {
-    title: `Déménagement ${label} : devis gratuit`,
-    description: `Organisation de déménagement longue distance ${label}. Devis clair et suivi unique par MOVINDEM.`,
-    alternates: { canonical: `${SITE_URL}/trajet/${route}` },
-  };
-}
-
-export default async function RoutePage({ params }: { params: Promise<{ route: string }> }) {
-  const { route } = await params;
-  if (!NATIONAL_ROUTES.includes(route)) notFound();
-  const label = formatRoute(route);
-
-  const routeSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: `Trajet ${label}`, item: `${SITE_URL}/trajet/${route}` },
-        ],
-      },
-      {
-        "@type": "Service",
-        serviceType: "Déménagement longue distance",
-        name: `Déménagement ${label}`,
-        provider: { "@id": `${SITE_URL}/#organization` },
-        areaServed: "France",
-        url: `${SITE_URL}/trajet/${route}`,
-      },
-    ],
-  };
-
+export default async function RoutePage({ params }: Props) {
+  const t = trajet((await params).route);
+  if (!t) notFound();
+  const de = ville(t.de)!, vers = ville(t.vers)!;
+  const nom = `${de.nom} – ${vers.nom}`;
+  const autres = TRAJETS.filter((x) => x.slug !== t.slug && [x.de, x.vers].some((c) => c === t.vers || c === t.de)).slice(0, 5);
   return (
-    <main className="mx-auto max-w-4xl px-6 py-14 space-y-8">
-      <JsonLd data={routeSchema} />
-      <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Axe longue distance</p>
-      <h1 className="text-3xl font-extrabold">Déménagement {label}</h1>
-      <p className="text-base text-slate-700">Groupage ou camion dédié sur l&apos;axe {label}, avec devis centralisé et coordination terrain.</p>
-      <div className="flex flex-wrap gap-4">
-        <Link href="/#devis" className="rounded-lg bg-amber-500 px-5 py-3 font-bold text-white">Estimer mon trajet</Link>
-        <a href={PHONE_HREF} className="rounded-lg border border-slate-300 px-5 py-3 font-bold">{PHONE_DISPLAY}</a>
-      </div>
-    </main>
+    <PageContenu surtitre="Déménagement longue distance" titre={`Déménagement ${nom}`} intro={t.texte} service="Déménagement longue distance" zone="France"
+      fil={[{ nom: "Longue distance", href: "/services/longue-distance" }, { nom, href: `/trajet/${t.slug}` }]}>
+      <Bloc titre="Le trajet en bref">
+        <dl className="grid gap-5 sm:grid-cols-3">
+          {[["Distance", `Environ ${t.km} km`], ["Route principale", t.route], ["Durée en voiture", `Environ ${t.duree}, sans trafic`]].map(([a, b]) => (
+            <div key={a} className="rounded-2xl border border-slate-200 p-5"><dt className="text-sm text-slate-600">{a}</dt><dd className="mt-1 text-lg font-extrabold text-slate-900">{b}</dd></div>
+          ))}
+        </dl>
+        <p className="mt-4 text-sm text-slate-600">Un camion roule moins vite et le conducteur doit faire des pauses : la durée réelle est plus longue.</p>
+      </Bloc>
+      <Bloc titre="Stationnement au départ et à l'arrivée" gris>
+        <div className="grid gap-5 md:grid-cols-2">
+          {[["Départ", de] as const, ["Arrivée", vers] as const].map(([r, v]) => (
+            <div key={r} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-extrabold text-[#0038A8]">{r} : {v.nom}</h3>
+              <p className="mt-2 text-sm">Délai pour réserver la place : <strong>{v.delai.charAt(0).toLowerCase() + v.delai.slice(1)}</strong>.</p>
+              <div className="mt-2"><Liens items={[{ href: villeHref(v), label: `Règles et conseils ${v.a}` }]} /></div>
+            </div>
+          ))}
+        </div>
+      </Bloc>
+      <Bloc titre={t.question.q}>
+        <p>{t.question.r}</p>
+        <p className="mt-3"><Link href="/services/longue-distance" className="font-semibold text-[#0038A8] underline">Camion dédié ou groupage : comment choisir</Link></p>
+      </Bloc>
+      <Bloc titre="Autres trajets" gris><Liens items={autres.map((x) => ({ href: `/trajet/${x.slug}`, label: `${ville(x.de)!.nom} – ${ville(x.vers)!.nom}` }))} /></Bloc>
+    </PageContenu>
   );
 }

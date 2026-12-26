@@ -1,6 +1,9 @@
-﻿"use client";
-
-import { useState } from "react";
+import Link from "next/link";
+import { BandeauBas } from "../../components/BandeauBas";
+import { EnTete } from "../../components/EnTete";
+import { FormulairePiano } from "../../components/FormulairePiano";
+import { JsonLd } from "../../components/JsonLd";
+import { SITE_URL } from "../../lib/seo-data";
 
 const PIANO_CATEGORIES = [
   { name: "Piano droit compact", specs: "100–180 kg · H 100–115 · L 140–150 · P 50–60 cm", examples: "Yamaha B1, Kawai K-15" },
@@ -32,12 +35,12 @@ const EQUIPMENT = [
 ];
 
 const PROCESS_STEPS = [
-  { step: "1", title: "Identification du piano", detail: "Type, marque, dimensions" },
-  { step: "2", title: "Étude des accès", detail: "Escaliers, ascenseur, monte-meuble" },
-  { step: "3", title: "Préparation et protection", detail: "Housses, sangles" },
-  { step: "4", title: "Manutention spécialisée", detail: "Équipe dédiée" },
-  { step: "5", title: "Transport sécurisé", detail: "Partout en France" },
-  { step: "6", title: "Installation à destination", detail: "Mise en place contrôlée" },
+  { title: "Identification du piano", detail: "Type, marque, dimensions" },
+  { title: "Étude des accès", detail: "Escaliers, ascenseur, monte-meuble" },
+  { title: "Préparation et protection", detail: "Housses, sangles" },
+  { title: "Manutention spécialisée", detail: "Équipe dédiée" },
+  { title: "Transport sécurisé", detail: "Partout en France" },
+  { title: "Installation à destination", detail: "Mise en place contrôlée" },
 ];
 
 const COMMITMENTS = [
@@ -48,157 +51,111 @@ const COMMITMENTS = [
   "Devis gratuit et sans engagement",
 ];
 
+const titre = "text-3xl font-extrabold text-[#0A1F4D] sm:text-4xl";
+
 export default function PianosPage() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [form, setForm] = useState({
-    pianoType: "Piano droit standard",
-    brandModel: "",
-    departureAddress: "",
-    departureFloor: "",
-    arrivalAddress: "",
-    arrivalFloor: "",
-    preferredMethod: "Par escalier",
-    date: "",
-    otherItems: "",
-    email: "",
-    phone: "",
-  });
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setStatus("sending");
-    try {
-      const res = await fetch("https://formspree.io/f/mgayppqa", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ _subject: "Nouvelle demande devis Piano - Movindem", ...form }),
-      });
-      setStatus(res.ok ? "sent" : "error");
-    } catch {
-      setStatus("error");
-    }
-  }
-
   return (
-    <main className="mx-auto max-w-6xl space-y-12 px-4 py-12 text-slate-900">
-      <div className="mb-6"><a href="/" className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">← Retour à l'accueil</a></div>
-      <section className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2">
-        <div className="space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">
-            Movindem · Spécialiste pianos
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-950">
-            Déménagement et transport de pianos
-          </h1>
-          <p className="text-slate-600">
-            Notre expertise à votre service : votre piano entre de bonnes mains, avec un matériel adapté et une prise en charge sur mesure.
-          </p>
-          <a
-            href="#devis-piano"
-            className="inline-block rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
-          >
-            Demander votre devis gratuit dès maintenant
-          </a>
-        </div>
-        <img
-          src="/web/piano.webp"
-          alt="Déménagement de piano Movindem"
-          className="h-72 w-full rounded-xl object-cover"
-        />
-      </section>
+    <main className="min-h-screen bg-white text-slate-800">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Déménagement de piano", item: `${SITE_URL}/pianos` }] },
+          { "@type": "Service", name: "Déménagement de piano", serviceType: "Transport de piano", provider: { "@id": `${SITE_URL}/#organization` }, areaServed: "France", url: `${SITE_URL}/pianos` },
+        ],
+      }} />
+      <EnTete />
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-bold">1. Les différentes catégories de pianos</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {PIANO_CATEGORIES.map((item) => (
-            <div key={item.name} className="rounded-xl border border-slate-200 bg-white p-4">
-              <h3 className="font-semibold text-slate-950">{item.name}</h3>
-              <p className="mt-1 text-sm text-slate-700">{item.specs}</p>
-              <p className="mt-2 text-xs text-slate-500">Ex. : {item.examples}</p>
-            </div>
-          ))}
+      <section className="relative isolate overflow-hidden bg-[#0A1F4D] text-white">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/web/piano-perron-mobile.webp" />
+          <img src="/web/piano-perron.webp" alt="Deux déménageurs MOVINDEM portent un piano droit sur les marches d'un immeuble" fetchPriority="high" className="ouverture absolute inset-x-0 top-0 -z-10 h-72 w-full object-cover object-[40%_60%] md:h-full md:w-[68%] md:object-[50%_40%]" />
+        </picture>
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-[#0A1F4D]/10 to-[#0A1F4D] md:h-full md:w-[68%] md:bg-gradient-to-t md:from-[#0A1F4D] md:via-[#0A1F4D]/35 md:to-transparent" />
+        <div aria-hidden="true" className="absolute inset-y-0 left-[48%] -z-10 hidden w-[20.2%] bg-gradient-to-r from-transparent to-[#0A1F4D] md:block" />
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-12 pt-52 md:grid-cols-[minmax(0,1fr)_22rem] lg:grid-cols-[minmax(0,1fr)_26rem] md:min-h-[40rem] md:items-end md:py-14">
+          <div className="md:pb-4">
+            <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline-offset-2 hover:underline">Accueil</Link> › Pianos</nav>
+            <h1 className="mt-3 max-w-xl text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-4xl lg:text-[3.3rem]">Déménagement et transport de <span className="text-[#FF8A4C]">pianos</span></h1>
+            <p className="mt-5 max-w-md text-lg leading-relaxed">Droit ou à queue, au rez-de-chaussée ou au sixième étage : une équipe et un matériel adaptés à votre instrument.</p>
+          </div>
+          <FormulairePiano pianos={PIANO_CATEGORIES.map((p) => p.name)} methodes={ACCESS_METHODS} />
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-xl font-bold">2. Les différentes méthodes de déménagement</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
-            {ACCESS_METHODS.map((m) => <li key={m}>{m}</li>)}
-          </ul>
-          <p className="mt-4 text-xs text-slate-600">
-            Une équipe spécialisée, un matériel adapté à chaque configuration et des solutions sur mesure en toute sécurité.
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-xl font-bold">3. Un matériel professionnel complet</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
-            {EQUIPMENT.map((eq) => <li key={eq}>{eq}</li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-2xl font-bold">4. Notre processus d&apos;intervention</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          {PROCESS_STEPS.map((s) => (
-            <div key={s.step} className="rounded-xl border border-slate-200 bg-white p-4">
-              <div className="text-sm font-bold text-amber-600">Étape {s.step}</div>
-              <div className="mt-1 font-semibold text-slate-950">{s.title}</div>
-              <div className="mt-1 text-xs text-slate-600">{s.detail}</div>
-            </div>
-          ))}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className={titre}>Quel est votre piano ?</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed">Le poids et la taille décident du nombre de porteurs et du matériel. Voici des repères par catégorie.</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PIANO_CATEGORIES.map((p) => {
+              const [poids, ...dims] = p.specs.split(" · ");
+              return (
+                <article key={p.name} className="rounded-2xl bg-[#EAF0FC] p-6">
+                  <h3 className="text-xl font-extrabold text-[#0A1F4D]">{p.name}</h3>
+                  <p className="mt-3 text-3xl font-extrabold text-[#0038A8]">{poids}</p>
+                  <p className="mt-2 text-slate-700">{dims.join(", ")}</p>
+                  <p className="mt-3 text-sm text-slate-700">Exemples : {p.examples}</p>
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-4 text-sm text-slate-600">H : hauteur, L ou Larg. : largeur, P : profondeur, Long. : longueur.</p>
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-xl font-bold">5. Informations indispensables pour votre devis</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
-            <li><strong>Sur le piano :</strong> type (droit, à queue...), format, marque et modèle, nombre.</li>
-            <li><strong>Lieu de départ :</strong> adresse, étage, ascenseur ou non, escaliers et accès.</li>
-            <li><strong>Lieu d&apos;arrivée :</strong> adresse, étage, ascenseur ou non, accès.</li>
-            <li><strong>Moyen souhaité :</strong> escalier, ascenseur, monte-meuble.</li>
-            <li><strong>Compléments :</strong> date, autres meubles, photos.</li>
-          </ul>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-xl font-bold">6. Nos engagements</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
-            {COMMITMENTS.map((c) => <li key={c}>{c}</li>)}
-          </ul>
-          <p className="mt-4 rounded-lg bg-slate-100 p-3 text-xs text-slate-700">
-            <strong>À savoir :</strong> un piano peut nécessiter un accordage après un déménagement en raison des variations de température et d&apos;humidité.
-          </p>
+      <section className="bg-[#FFF1E8] py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2 md:items-center">
+          <img src="/web/piano.webp" alt="Piano à queue protégé, monté sur une rampe par trois déménageurs MOVINDEM" loading="lazy" className="aspect-[3/2] w-full rounded-3xl object-cover" />
+          <div>
+            <h2 className={titre}>Par où passera-t-il ?</h2>
+            <ul className="mt-5 flex flex-wrap gap-2">{ACCESS_METHODS.map((m) => <li key={m} className="rounded-full bg-white px-4 py-2 font-bold text-[#0A1F4D]">{m}</li>)}</ul>
+            <h3 className="mt-8 text-xl font-extrabold text-[#0A1F4D]">Le matériel utilisé</h3>
+            <ul className="mt-3 grid list-disc gap-x-8 gap-y-2 pl-5 marker:text-[#FF5500] sm:grid-cols-2">{EQUIPMENT.map((e) => <li key={e}>{e}</li>)}</ul>
+          </div>
         </div>
       </section>
 
-      <section id="devis-piano" className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-2xl font-bold">Formulaire intelligent — Devis piano</h2>
-        <form onSubmit={handleSubmit} className="mt-4 grid gap-4 md:grid-cols-2">
-          <select className="rounded-lg border p-3" value={form.pianoType} onChange={(e) => setForm({ ...form, pianoType: e.target.value })}>
-            {PIANO_CATEGORIES.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
-          </select>
-          <input className="rounded-lg border p-3" placeholder="Marque et modèle (ex. Yamaha U1)" value={form.brandModel} onChange={(e) => setForm({ ...form, brandModel: e.target.value })} required />
-          <input className="rounded-lg border p-3" placeholder="Adresse de départ" value={form.departureAddress} onChange={(e) => setForm({ ...form, departureAddress: e.target.value })} required />
-          <input className="rounded-lg border p-3" placeholder="Étage / ascenseur départ" value={form.departureFloor} onChange={(e) => setForm({ ...form, departureFloor: e.target.value })} />
-          <input className="rounded-lg border p-3" placeholder="Adresse d'arrivée" value={form.arrivalAddress} onChange={(e) => setForm({ ...form, arrivalAddress: e.target.value })} required />
-          <input className="rounded-lg border p-3" placeholder="Étage / ascenseur arrivée" value={form.arrivalFloor} onChange={(e) => setForm({ ...form, arrivalFloor: e.target.value })} />
-          <select className="rounded-lg border p-3" value={form.preferredMethod} onChange={(e) => setForm({ ...form, preferredMethod: e.target.value })}>
-            {ACCESS_METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
-          </select>
-          <input type="date" className="rounded-lg border p-3" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
-          <input type="email" className="rounded-lg border p-3" placeholder="Votre e-mail" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-          <input type="tel" className="rounded-lg border p-3" placeholder="Votre téléphone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required />
-          <textarea className="rounded-lg border p-3 md:col-span-2" rows={3} placeholder="Autres meubles, contraintes d'accès, lien photos..." value={form.otherItems} onChange={(e) => setForm({ ...form, otherItems: e.target.value })} />
-          <button type="submit" disabled={status === "sending"} className="rounded-lg bg-slate-950 px-5 py-3 font-semibold text-white md:col-span-2">
-            {status === "sending" ? "Envoi..." : "Envoyer ma demande de devis piano"}
-          </button>
-        </form>
-        {status === "sent" && <p className="mt-3 text-sm font-medium text-emerald-700">Demande envoyée avec succès.</p>}
-        {status === "error" && <p className="mt-3 text-sm font-medium text-red-600">Erreur lors de l&apos;envoi, réessayez.</p>}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className={titre}>Du salon de départ au salon d&apos;arrivée</h2>
+          <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {PROCESS_STEPS.map((s, i) => (
+              <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-4">
+                <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FF5500] text-xl font-extrabold text-[#0A1F4D]">{i + 1}</span>
+                <div><h3 className="text-lg font-extrabold text-[#0A1F4D]">{s.title}</h3><p className="mt-1 text-slate-700">{s.detail}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
+
+      <section className="bg-[#0A1F4D] py-16 text-white sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-extrabold">À préparer pour votre devis</h2>
+            <dl className="mt-6 space-y-4">
+              {[["Le piano", "type, format, marque, modèle et nombre"], ["Le départ", "adresse, étage, ascenseur, escaliers et accès"], ["L'arrivée", "adresse, étage, ascenseur et accès"], ["Le passage", "escalier, ascenseur ou monte-meuble"], ["En plus", "date, autres meubles et photos"]].map(([a, b]) => (
+                <div key={a} className="grid grid-cols-[6.5rem_1fr] gap-3"><dt className="font-extrabold text-[#FF8A4C]">{a}</dt><dd>{b}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h2 className="text-3xl font-extrabold">Nos engagements</h2>
+            <ul className="mt-6 list-disc space-y-3 pl-5 marker:text-[#FF8A4C]">{COMMITMENTS.map((c) => <li key={c}>{c}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-extrabold text-[#0A1F4D]">Faut-il accorder le piano après ?</h2>
+            <p className="mt-2 leading-relaxed">C&apos;est parfois nécessaire : un changement de température ou d&apos;humidité peut modifier l&apos;accord. Laissez d&apos;abord l&apos;instrument s&apos;habituer à la pièce.</p>
+          </div>
+          <a href="#devis-piano" className="rounded-xl bg-[#FF5500] px-6 py-3.5 text-lg font-extrabold text-[#0A1F4D] hover:bg-[#FF7A33]">Demander mon devis piano</a>
+        </div>
+      </section>
+      <BandeauBas />
     </main>
   );
 }
-

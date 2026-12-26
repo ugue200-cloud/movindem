@@ -1,29 +1,48 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PRIORITY_CITIES, PHONE_DISPLAY, PHONE_HREF, SITE_URL, cityName } from "../../../../lib/seo-data";
-export function generateStaticParams() { return PRIORITY_CITIES.map((c) => ({ dept: c.dept, city: c.city })); }
-export async function generateMetadata({ params }: { params: Promise<{ dept: string; city: string }> }): Promise<Metadata> {
+import { Bloc, Cartes, Liens, PageContenu } from "../../../../components/PageContenu";
+import { CORE_SERVICES, TRAJETS, VILLES, ville, villeHref } from "../../../../lib/seo-data";
+
+type Props = { params: Promise<{ dept: string; city: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() { return VILLES.map(({ dept, city }) => ({ dept, city })); }
+async function trouver({ params }: Props) {
   const { dept, city } = await params;
-  const item = PRIORITY_CITIES.find((c) => c.dept === dept && c.city === city);
-  if (!item) return {};
-  const label = `${cityName(city)} (${dept})`;
-  return { title: `Déménagement ${label} : devis gratuit`, description: `Déménagement à ${label} et partout en France. Un interlocuteur unique et un devis gratuit.`, alternates: { canonical: `${SITE_URL}/demenagement/${dept}/${city}` } };
+  const v = ville(city);
+  return v?.dept === dept ? v : undefined;
 }
-export default async function CityPage({ params }: { params: Promise<{ dept: string; city: string }> }) {
-  const { dept, city } = await params;
-  const item = PRIORITY_CITIES.find((c) => c.dept === dept && c.city === city);
-  if (!item) notFound();
-  const label = `${cityName(city)} (${dept})`;
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const v = await trouver(props);
+  if (!v) return {};
+  return { title: `Déménagement ${v.a} (${v.dept}) : devis gratuit`, description: v.description, alternates: { canonical: villeHref(v) } };
+}
+export default async function CityPage(props: Props) {
+  const v = await trouver(props);
+  if (!v) notFound();
+  const trajets = TRAJETS.filter((t) => t.de === v.city || t.vers === v.city);
+  const voisines = v.voisines.map((c) => ville(c)!);
   return (
-    <main className="mx-auto max-w-4xl px-6 py-14 space-y-8">
-      <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Maillage national MOVINDEM</p>
-      <h1 className="text-3xl font-extrabold">Déménagement {label}</h1>
-      <p className="text-base text-slate-700">Coordination de déménagements locaux et longue distance au départ ou à destination de {label}.</p>
-      <div className="flex flex-wrap gap-4">
-        <Link href="/#devis" className="rounded-lg bg-amber-500 px-5 py-3 font-bold text-white">Demander un devis</Link>
-        <a href={PHONE_HREF} className="rounded-lg border border-slate-300 px-5 py-3 font-bold">{PHONE_DISPLAY}</a>
-      </div>
-    </main>
+    <PageContenu surtitre={`${v.region} · ${v.dept}`} titre={`Déménagement ${v.a}`} intro={v.intro} service="Déménagement" zone={v.nom}
+      fil={[{ nom: "Déménagement en France", href: "/demenagement" }, { nom: v.nom, href: villeHref(v) }]}>
+      <Bloc titre={`Réserver la place du camion ${v.a}`}>
+        <p className="text-lg font-extrabold text-slate-900">Délai : {v.delai}</p>
+        <ul className="mt-3 list-disc space-y-2 pl-5">{v.regles.map((r) => <li key={r}>{r}</li>)}</ul>
+        <p className="mt-4 text-sm text-slate-600">
+          Source : <a href={v.source.url} className="font-semibold text-[#0038A8] underline">{v.source.label}</a>, consultée en décembre 2026. Vérifiez les règles avant votre demande, car elles peuvent changer.
+        </p>
+      </Bloc>
+      <Bloc titre="À vérifier avant le jour J" gris><Cartes items={v.conseils} /></Bloc>
+      <Bloc titre={`Questions fréquentes sur un déménagement ${v.a}`}>
+        <div className="space-y-6">{v.faq.map((f) => <div key={f.q}><h3 className="font-extrabold text-slate-900">{f.q}</h3><p className="mt-1">{f.r}</p></div>)}</div>
+      </Bloc>
+      <Bloc titre="Pour aller plus loin" gris>
+        <Liens items={[
+          ...(v.city === "paris" || v.city === "versailles" ? [{ href: "/demenagement-paris-ile-de-france", label: "Paris et Île-de-France" }] : []),
+          ...trajets.map((t) => ({ href: `/trajet/${t.slug}`, label: `Déménagement ${ville(t.de)!.nom} – ${ville(t.vers)!.nom}` })),
+          ...voisines.map((x) => ({ href: villeHref(x), label: `Déménagement ${x.a}` })),
+          ...CORE_SERVICES,
+        ]} />
+      </Bloc>
+    </PageContenu>
   );
 }
