@@ -1,5 +1,8 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+
+const lireVolume = () => { try { return sessionStorage.getItem("movindem-volume"); } catch { return null; } };
+const sansSuivi = () => () => {};
 
 const ETAPES = ["Votre trajet", "Vos logements", "Date et volume", "Vos coordonnées"];
 export const champ = "mt-1 w-full rounded-lg border border-slate-400 bg-white px-3 py-3 text-base text-slate-900 focus:border-[#0038A8] focus:outline-2 focus:outline-[#0038A8]";
@@ -23,6 +26,8 @@ export function FormulaireDevis() {
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  const garde = useSyncExternalStore(sansSuivi, lireVolume, () => null);
+  const calcul: { volume: number; liste: string } | null = garde ? JSON.parse(garde) : null;
   const titre = useRef<HTMLHeadingElement>(null);
 
   const aller = (n: number) => { setEtape(n); requestAnimationFrame(() => titre.current?.focus()); };
@@ -96,8 +101,9 @@ export function FormulaireDevis() {
       <fieldset {...cadre(2)}>
         <legend className="sr-only">Date et volume</legend>
         <Champ label="Date souhaitée" name="date_souhaitee" type="date" />
-        <Champ label="Volume estimé en m³" name="volume_estime_m3" type="number" min={1} />
-        <p className="text-sm text-slate-600">Vous ne connaissez pas le volume ? Passez à la suite : un conseiller le calcule avec vous en visio.</p>
+        <Champ key={garde} label="Volume estimé en m³" name="volume_estime_m3" type="number" min={1} defaultValue={calcul?.volume} />
+        {calcul && <input type="hidden" name="inventaire" value={calcul.liste} />}
+        <p className="text-sm text-slate-600">{calcul ? "Volume repris du calculateur. Votre liste de meubles sera jointe à la demande." : "Vous ne connaissez pas le volume ? Passez à la suite : un conseiller le calcule avec vous en visio."}</p>
       </fieldset>
 
       <fieldset {...cadre(3)}>

@@ -8,4 +8,5 @@ export const CORE_SERVICES = [
   { href: "/services/transfert-administratif", label: "Transfert de bureaux" },
   { href: "/services/emballage", label: "Emballage et formules" },
   { href: "/pianos", label: "Transport de piano" },
+  { href: "/calculateur-volume", label: "Calculateur de volume" },
 ];
