@@ -37,7 +37,7 @@ export default async function CityPage(props: Props) {
       </Bloc>
       <Bloc titre="Pour aller plus loin" gris>
         <Liens items={[
-          ...(v.city === "paris" || v.city === "versailles" ? [{ href: "/demenagement-paris-ile-de-france", label: "Paris et Île-de-France" }] : []),
+          ...(v.region === "Île-de-France" ? [{ href: "/demenagement-paris-ile-de-france", label: "Paris et Île-de-France" }] : []),
           ...trajets.map((t) => ({ href: `/trajet/${t.slug}`, label: `Déménagement ${ville(t.de)!.nom} – ${ville(t.vers)!.nom}` })),
           ...voisines.map((x) => ({ href: villeHref(x), label: `Déménagement ${x.a}` })),
           ...CORE_SERVICES,
