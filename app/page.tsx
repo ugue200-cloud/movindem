@@ -196,7 +196,6 @@ export default function Home() {
             <span className="max-w-sm text-lg text-slate-700">dédiés au déménagement et aux transferts administratifs</span>
           </p>
           <h2 className="mt-10 border-t border-slate-200 pt-10 text-3xl font-extrabold text-[#0A1F4D]">Avis clients</h2>
-          <p className="mt-2 text-sm text-slate-600">Avis de proches, donnés après des déménagements réalisés pendant la formation de nos équipes.</p>
           <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {REVIEWS.map((r) => (
               <figure key={r.name}>
