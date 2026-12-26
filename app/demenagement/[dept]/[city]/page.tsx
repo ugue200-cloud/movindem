@@ -28,7 +28,7 @@ export default async function CityPage(props: Props) {
         <p className="text-lg font-extrabold text-slate-900">Délai : {v.delai}</p>
         <ul className="mt-3 list-disc space-y-2 pl-5">{v.regles.map((r) => <li key={r}>{r}</li>)}</ul>
         <p className="mt-4 text-sm text-slate-600">
-          Source : <a href={v.source.url} className="font-semibold text-[#0038A8] underline">{v.source.label}</a>, consultée en décembre 2026. Vérifiez les règles avant votre demande, car elles peuvent changer.
+{v.note ? <>{v.note} <a href={v.source.url} className="font-semibold text-[#0038A8] underline">{v.source.label}</a></> : <>Source : <a href={v.source.url} className="font-semibold text-[#0038A8] underline">{v.source.label}</a>, consultée en décembre 2026. Vérifiez les règles avant votre demande, car elles peuvent changer.</>}
         </p>
       </Bloc>
       <Bloc titre="À vérifier avant le jour J" gris><Cartes items={v.conseils} /></Bloc>
