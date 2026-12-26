@@ -6,7 +6,7 @@ import { CONSEILS } from "../../lib/conseils";
 
 export const metadata: Metadata = {
   title: "Conseils pour préparer son déménagement",
-  description: "Nos conseils pour préparer un déménagement : nombre de cartons, liste des démarches semaine par semaine et calcul du volume en m³.",
+  description: "Nos conseils pour préparer un déménagement : prix moyens, nombre de cartons, liste des démarches et calcul du volume en m³.",
   alternates: { canonical: "/conseils" },
 };
 
@@ -28,7 +28,7 @@ export default function ConseilsPage() {
             <div className="p-6"><h2 className="text-2xl font-extrabold text-[#0A1F4D] group-hover:text-[#0038A8]">{c.titre}</h2><p className="mt-2 text-slate-700">{c.resume}</p></div>
           </Link>
         ))}
-        <Link href="/calculateur-volume" className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#FFF1E8] p-6 md:col-span-2">
+        <Link href="/calculateur-volume" className="flex flex-col items-start justify-center gap-4 rounded-3xl bg-[#FFF1E8] p-6">
           <span><strong className="block text-2xl font-extrabold text-[#0A1F4D]">Calculer son volume en m³</strong><span className="mt-1 block text-slate-700">Choisissez vos meubles en images, le total s&apos;affiche tout seul.</span></span>
           <span className="font-bold text-[#0038A8] underline underline-offset-4">Ouvrir le calculateur</span>
         </Link>

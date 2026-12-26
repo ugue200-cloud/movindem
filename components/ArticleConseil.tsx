@@ -43,7 +43,10 @@ export function ArticleConseil({ href, intro, children }: { href: (typeof CONSEI
             <p className="mt-2 text-lg">Un conseiller regarde votre logement en visio et prépare votre devis gratuit.</p>
           </div>
           <Link href="/#devis" className="rounded-xl bg-[#FF5500] px-6 py-3.5 text-lg font-extrabold text-[#0A1F4D] transition hover:bg-[#FF7A33]">Demander mon devis gratuit</Link>
-          <p className="w-full border-t border-[#0A1F4D]/15 pt-5">À lire aussi : {autres.map((c) => <Link key={c.href} href={c.href} className="font-bold text-[#0038A8] underline underline-offset-4">{c.titre}</Link>)}</p>
+          <div className="w-full border-t border-[#0A1F4D]/15 pt-5">
+            <p>À lire aussi :</p>
+            <ul className="mt-2 space-y-2">{autres.map((c) => <li key={c.href}><Link href={c.href} className="font-bold text-[#0038A8] underline underline-offset-4">{c.titre}</Link></li>)}</ul>
+          </div>
         </div>
       </section>
       <BandeauBas />
