@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { EnTete } from "./EnTete";
 import { JsonLd } from "./JsonLd";
-import { CORE_SERVICES, PHONE_DISPLAY, PHONE_HREF, SITE_URL } from "../lib/seo-data";
+import { CORE_SERVICES, SITE_URL } from "../lib/seo-data";
 
 export type Etape = { nom: string; href: string };
 
@@ -54,18 +55,7 @@ export function PageContenu({ surtitre, titre, intro, fil, service, zone, childr
           { "@type": "Service", name: titre, serviceType: service, provider: { "@id": `${SITE_URL}/#organization` }, areaServed: zone, url },
         ],
       }} />
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-3">
-          <Link href="/"><img src="/web/logo.webp" alt="MOVINDEM, déménagement et transport" className="h-11 w-auto object-contain" /></Link>
-          <nav aria-label="Navigation principale" className="order-3 flex w-full flex-wrap gap-x-5 text-sm font-semibold text-slate-700 lg:order-none lg:w-auto">
-            <Link href="/demenagement" className="py-2 hover:text-[#0038A8]">Villes et trajets</Link>
-            <Link href="/services/longue-distance" className="py-2 hover:text-[#0038A8]">Longue distance</Link>
-            <Link href="/pianos" className="py-2 hover:text-[#0038A8]">Pianos</Link>
-            <Link href="/calculateur-volume" className="py-2 hover:text-[#0038A8]">Calculer mon volume</Link>
-          </nav>
-          <a href={PHONE_HREF} className="order-2 rounded-lg border-2 border-[#E11D2E] lg:order-last px-4 py-2 text-sm font-extrabold text-[#C81324]">{PHONE_DISPLAY}</a>
-        </div>
-      </header>
+      <EnTete />
       <section className="bg-slate-50 py-12">
         <div className="mx-auto max-w-5xl px-4">
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600">

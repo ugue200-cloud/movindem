@@ -1,3 +1,4 @@
+import { EnTete } from "../../components/EnTete";
 import { JsonLd } from "../../components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -37,33 +38,7 @@ export default function DemenagementParisIleDeFrancePage() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
       <JsonLd data={parisSchema} />
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
-            <img
-              src="/web/logo.webp"
-              alt="Logo MOVINDEM"
-              className="h-11 w-auto object-contain"
-            />
-          </Link>
-
-          <nav className="flex flex-wrap items-center gap-5 text-sm font-semibold text-slate-700">
-            <Link href="/" className="hover:text-[#0038A8]">
-              Accueil &amp; Devis
-            </Link>
-            <Link href="/bourse" className="hover:text-[#0038A8]">
-              Espace Déménageurs
-            </Link>
-          </nav>
-
-          <a
-            href="tel:+33186760764"
-            className="rounded-lg border-2 border-[#E11D2E] px-4 py-2 text-sm font-extrabold text-[#E11D2E] transition hover:bg-[#E11D2E] hover:text-white"
-          >
-            01 86 76 07 64
-          </a>
-        </div>
-      </header>
+      <EnTete />
 
       <section className="bg-slate-50 py-14">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 lg:grid-cols-12">
