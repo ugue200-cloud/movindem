@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState, useSyncExternalStore } from "react";
+import { envoyerDemande } from "../lib/envoi";
 
 const lireVolume = () => { try { return sessionStorage.getItem("movindem-volume"); } catch { return null; } };
 const sansSuivi = () => () => {};
@@ -19,22 +20,6 @@ export function Choix({ label, name, options, required }: { label: string; name:
       </select>
     </label>
   );
-}
-
-/** Envoie la demande ; renvoie false si le service refuse ou ne répond pas en 12 secondes. */
-async function envoyer(url: string, donnees: Record<string, unknown>) {
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(donnees),
-      signal: AbortSignal.timeout(12000),
-    });
-    const r = await res.json().catch(() => null);
-    return res.ok && (r?.ok === true || String(r?.success) === "true");
-  } catch {
-    return false;
-  }
 }
 
 export function FormulaireDevis() {
@@ -59,10 +44,7 @@ export function FormulaireDevis() {
     setSending(true);
     setFailed(false);
     try {
-      const payload = Object.fromEntries(new FormData(form.current!).entries());
-      payload._subject = "Nouveau devis MOVINDEM";
-      if (!(await envoyer("https://formspree.io/f/mgayppqa", payload)) &&
-          !(await envoyer("https://formsubmit.co/ajax/8d83a6975839e9a010e0f96fa20aa1fd", { ...payload, _template: "table" }))) throw new Error("Envoi refusé");
+      await envoyerDemande("Nouveau devis MOVINDEM", form.current!);
       window.location.assign("/devis-envoye");
     } catch {
       setFailed(true);

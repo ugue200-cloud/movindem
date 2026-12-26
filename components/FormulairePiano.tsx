@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Champ, Choix, champ } from "./FormulaireDevis";
+import { envoyerDemande } from "../lib/envoi";
 
 const ETAPES = ["Votre piano", "Le trajet", "Vos coordonnées"];
 
@@ -20,12 +21,8 @@ export function FormulairePiano({ pianos, methodes }: { pianos: string[]; method
     if (etape < ETAPES.length - 1) { aller(etape + 1); return; }
     setStatus("sending");
     try {
-      const res = await fetch("https://formspree.io/f/mgayppqa", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ _subject: "Nouvelle demande devis Piano - Movindem", ...Object.fromEntries(new FormData(form.current!).entries()) }),
-      });
-      setStatus(res.ok ? "sent" : "error");
+      await envoyerDemande("Nouvelle demande devis Piano - Movindem", form.current!);
+      setStatus("sent");
     } catch {
       setStatus("error");
     }

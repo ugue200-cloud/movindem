@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Champ } from "./FormulaireDevis";
+import { envoyerDemande } from "../lib/envoi";
 
 export function FormulairePartenaire() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -8,15 +9,11 @@ export function FormulairePartenaire() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
-    const donnees = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const formulaire = e.currentTarget;
     setStatus("sending");
     try {
-      const res = await fetch("https://formspree.io/f/mgayppqa", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ _subject: "Nouvelle demande partenaire - Espace Déménageurs", ...donnees }),
-      });
-      setStatus(res.ok ? "sent" : "error");
+      await envoyerDemande("Nouvelle demande partenaire - Espace Déménageurs", formulaire);
+      setStatus("sent");
     } catch {
       setStatus("error");
     }
