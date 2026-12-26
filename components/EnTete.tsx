@@ -11,6 +11,7 @@ export function EnTete() {
           <a href={PHONE_HREF} className="whitespace-nowrap rounded-full bg-[#0A1F4D] px-3.5 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#0038A8] sm:px-5">{PHONE_DISPLAY}</a>
         </div>
         <nav aria-label="Navigation principale" className="flex w-full flex-wrap gap-x-5 text-sm font-semibold text-slate-800 lg:w-auto">
+          <a href="https://pro.movindem.fr/devenir-partenaire" className="py-2 hover:text-[#0038A8]">Espace Déménageurs</a>
           <Link href="/services/transfert-administratif" className="py-2 hover:text-[#0038A8]">Bureaux</Link>
           <Link href="/pianos" className="py-2 hover:text-[#0038A8]">Pianos</Link>
           <Link href="/calculateur-volume" className="py-2 hover:text-[#0038A8]">Calculer mon volume</Link>
