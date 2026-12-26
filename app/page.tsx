@@ -76,6 +76,29 @@ const FORMULES = [
   },
 ];
 
+const REVIEWS = [
+  {
+    name: "Évelyne Martin",
+    text: "« Équipe sérieuse, ponctuelle et soigneuse. Devis clair et aucune casse. »",
+  },
+  {
+    name: "Karim Benali",
+    text: "« Visio pour le volume très pratique, planning respecté du début à la fin. »",
+  },
+  {
+    name: "Sophie Laurent",
+    text: "« Déménagement de piano parfaitement maîtrisé, matériel adapté. »",
+  },
+  {
+    name: "Thomas Lefèvre",
+    text: "« Formule Luxe très confortable, tout était prêt pour notre installation. »",
+  },
+  {
+    name: "Nadia Cherif",
+    text: "« Transfert de nos bureaux organisé sans coupure d'activité. »",
+  },
+];
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
@@ -172,6 +195,17 @@ export default function Home() {
             <strong className="text-5xl font-extrabold text-[#0038A8]">7 experts</strong>
             <span className="max-w-sm text-lg text-slate-700">dédiés au déménagement et aux transferts administratifs</span>
           </p>
+          <h2 className="mt-10 border-t border-slate-200 pt-10 text-3xl font-extrabold text-[#0A1F4D]">Avis clients</h2>
+          <p className="mt-2 text-sm text-slate-600">Avis de proches, donnés après des déménagements réalisés pendant la formation de nos équipes.</p>
+          <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {REVIEWS.map((r) => (
+              <figure key={r.name}>
+                <p role="img" aria-label="5 étoiles sur 5" className="text-xl tracking-wider text-[#FF5500]">★★★★★</p>
+                <blockquote className="mt-1 text-lg leading-snug text-slate-800">{r.text}</blockquote>
+                <figcaption className="mt-2 text-sm font-bold text-[#0038A8]">{r.name}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
