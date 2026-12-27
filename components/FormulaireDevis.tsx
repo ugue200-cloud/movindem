@@ -22,6 +22,44 @@ export function Choix({ label, name, options, required }: { label: string; name:
   );
 }
 
+const communes = new Map<string, Promise<Record<string, string[]>>>();
+/** Communes d'un code postal français. Liste vide si le code est inconnu ou la lecture impossible : la ville se tape alors à la main. */
+function villesDe(cp: string): Promise<string[]> {
+  const d = cp.slice(0, 2);
+  if (!communes.has(d)) communes.set(d, fetch(`/codes-postaux/${d}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => { communes.delete(d); return {}; }));
+  return communes.get(d)!.then((liste) => liste[cp] ?? []);
+}
+
+function CodePostalVille({ cle }: { cle: "depart" | "arrivee" }) {
+  const [ville, setVille] = useState("");
+  const [choix, setChoix] = useState<string[]>([]);
+  const dernier = useRef("");
+
+  const chercher = async (cp: string) => {
+    dernier.current = cp;
+    const trouvees = /^\d{5}$/.test(cp) ? await villesDe(cp) : [];
+    if (dernier.current !== cp) return; // le client a déjà changé le code
+    setChoix(trouvees.length > 1 ? trouvees : []);
+    if (trouvees.length === 1) setVille(trouvees[0]);
+    else if (trouvees.length > 1) setVille((v) => (trouvees.includes(v) ? v : ""));
+  };
+
+  return (
+    <div className="mt-1 grid grid-cols-[7rem_1fr] gap-3">
+      <Champ label="Code postal" name={`${cle}_cp`} required inputMode="numeric" maxLength={10} onChange={(e) => chercher(e.target.value.trim())} />
+      {choix.length > 1 ? (
+        <label className="block text-sm font-semibold text-slate-800">Ville
+          <select name={`${cle}_ville`} required value={ville} className={champ} onChange={(e) => { if (e.target.value === "autre") { setChoix([]); setVille(""); } else setVille(e.target.value); }}>
+            <option value="" disabled>Choisir la commune</option>
+            {choix.map((v) => <option key={v} value={v}>{v}</option>)}
+            <option value="autre">Autre ville</option>
+          </select>
+        </label>
+      ) : <Champ label="Ville" name={`${cle}_ville`} required value={ville} onChange={(e) => setVille(e.target.value)} />}
+    </div>
+  );
+}
+
 export function FormulaireDevis() {
   const [etape, setEtape] = useState(0);
   const [sending, setSending] = useState(false);
@@ -66,10 +104,7 @@ export function FormulaireDevis() {
         {([["depart", "Départ"], ["arrivee", "Arrivée"]] as const).map(([k, t]) => (
           <div key={k}>
             <p className="font-extrabold text-[#0038A8]">{t}</p>
-            <div className="mt-1 grid grid-cols-[7rem_1fr] gap-3">
-              <Champ label="Code postal" name={`${k}_cp`} required inputMode="numeric" maxLength={10} />
-              <Champ label="Ville" name={`${k}_ville`} required />
-            </div>
+            <CodePostalVille cle={k} />
           </div>
         ))}
       </fieldset>
