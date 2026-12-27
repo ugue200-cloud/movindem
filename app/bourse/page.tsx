@@ -19,7 +19,7 @@ export default function BoursePage() {
           <div>
             <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline-offset-2 hover:underline">Accueil</Link> › Espace Déménageurs</nav>
             <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] lg:text-[3.3rem]">Rejoignez la bourse Movindem</h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed">Vous êtes déménageur, accédez à des déménagements déjà prêts à réaliser sur tout le territoire national.</p>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed">Vous êtes déménageur ? Présentez votre entreprise. Une fois partenaire, vous accédez aux déménagements proposés par Movindem, partout en France.</p>
             <div className="mt-7 overflow-hidden rounded-3xl">
               <img src="/web/reseau-demenageurs.webp" alt="Une équipe de déménageurs réunie devant deux camions MOVINDEM" fetchPriority="high" className="ouverture aspect-[4/3] w-full object-cover object-[50%_35%] lg:aspect-[3/2]" />
             </div>
