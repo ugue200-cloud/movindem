@@ -44,7 +44,7 @@ export function FormulaireDevis() {
     setSending(true);
     setFailed(false);
     try {
-      await envoyerDemande("Nouveau devis MOVINDEM", form.current!);
+      await envoyerDemande("Nouveau devis MOVINDEM", form.current!, "demenagement");
       window.location.assign("/devis-envoye");
     } catch {
       setFailed(true);

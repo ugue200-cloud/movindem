@@ -21,7 +21,7 @@ export function FormulairePiano({ pianos, methodes }: { pianos: string[]; method
     if (etape < ETAPES.length - 1) { aller(etape + 1); return; }
     setStatus("sending");
     try {
-      await envoyerDemande("Nouvelle demande devis Piano - Movindem", form.current!);
+      await envoyerDemande("Nouvelle demande devis Piano - Movindem", form.current!, "piano");
       setStatus("sent");
     } catch {
       setStatus("error");
