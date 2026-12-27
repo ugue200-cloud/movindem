@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReseauxSociaux } from "./ReseauxSociaux";
 import { PHONE_DISPLAY, PHONE_HREF } from "../lib/seo-data";
 
 const PARTENAIRES = [
@@ -35,7 +36,11 @@ export function BandeauBas() {
           <Logos titre="Nos partenaires" items={PARTENAIRES} />
           <Logos titre="Ils ont parlé de nous" items={MEDIAS} />
         </div>
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 border-t border-white/25 pt-4 text-sm">
+        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/25 pt-6">
+          <p className="font-bold">Suivez MOVINDEM</p>
+          <ReseauxSociaux />
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 text-sm">
           <Link href="/demenagement-paris-ile-de-france" className="py-2 hover:underline">Déménagement Paris &amp; Île-de-France</Link>
           <Link href="/conseils" className="py-2 hover:underline">Conseils</Link>
           <a href="https://pro.movindem.fr/devenir-partenaire" className="py-2 hover:underline">Espace Déménageurs</a>

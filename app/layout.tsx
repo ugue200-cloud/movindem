@@ -2,6 +2,7 @@
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
+import { RESEAUX } from "@/lib/reseaux";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -60,8 +61,7 @@ const movindemGraph = {
         "Garde-meubles",
       ],
       sameAs: [
-        "https://www.tiktok.com/@movindemessagerie",
-        "https://www.facebook.com/share/1aqQ9JLKjB/"
+        ...RESEAUX.map((r) => r.url),
       ],
     },
     {

@@ -1,3 +1,4 @@
+import { ReseauxSociaux } from "@/components/ReseauxSociaux";
 import { EnTete } from "../../components/EnTete";
 import { JsonLd } from "../../components/JsonLd";
 import type { Metadata } from "next";
@@ -142,6 +143,7 @@ export default function DemenagementParisIleDeFrancePage() {
           <p className="text-xs text-slate-400">
             © 2026 MOVINDEM — Déménagement à Paris et en Île-de-France.
           </p>
+          <ReseauxSociaux />
           <div className="flex items-center gap-5">
             <Link href="/" className="text-xs font-extrabold hover:text-white">
               Formulaire de devis
