@@ -5,10 +5,11 @@ export const EMAIL = "contactmovindem.fr@gmail.com";
 type Ligne = [libelle: string, valeur: string | null];
 
 export const EDITEUR: Ligne[] = [
-  ["Nom de l'entreprise", null],
-  ["Forme juridique (et capital, pour une société)", null],
+  ["Nom commercial", "MOVINDEM"],
+  ["Nom de l'entrepreneur", null],
+  ["Forme juridique", "Entrepreneur individuel (EI)"],
   ["Adresse", null],
-  ["SIRET", null],
+  ["SIRET", "939 063 152 00010"],
   ["Immatriculation (RCS ou RNE)", null],
   ["Numéro de TVA, s'il y en a un", null],
   ["Directeur de la publication", null],
