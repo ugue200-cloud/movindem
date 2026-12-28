@@ -2,6 +2,7 @@ import { ReseauxSociaux } from "@/components/ReseauxSociaux";
 import { EnTete } from "../../components/EnTete";
 import { JsonLd } from "../../components/JsonLd";
 import type { Metadata } from "next";
+import { MentionsBas } from "../../components/MentionsBas";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -151,8 +152,6 @@ export default function DemenagementParisIleDeFrancePage() {
           </p>
           <ReseauxSociaux />
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-            <Link href="/mentions-legales" className="text-xs hover:text-white">Mentions légales</Link>
-            <Link href="/confidentialite" className="text-xs hover:text-white">Confidentialité</Link>
             <Link href="/" className="text-xs font-extrabold hover:text-white">
               Formulaire de devis
             </Link>
@@ -161,6 +160,7 @@ export default function DemenagementParisIleDeFrancePage() {
             </a>
           </div>
         </div>
+        <div className="mx-auto max-w-6xl"><MentionsBas /></div>
       </footer>
     </main>
   );
