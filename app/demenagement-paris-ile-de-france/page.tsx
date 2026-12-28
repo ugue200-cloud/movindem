@@ -59,7 +59,7 @@ export default function DemenagementParisIleDeFrancePage() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/#services"
+                href="/#devis"
                 className="rounded-xl bg-[#FF5500] px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide text-white transition hover:bg-[#E11D2E]"
               >
                 Demander mon devis gratuit
