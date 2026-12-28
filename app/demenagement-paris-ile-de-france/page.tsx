@@ -150,7 +150,9 @@ export default function DemenagementParisIleDeFrancePage() {
             © 2026 MOVINDEM — Déménagement à Paris et en Île-de-France.
           </p>
           <ReseauxSociaux />
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+            <Link href="/mentions-legales" className="text-xs hover:text-white">Mentions légales</Link>
+            <Link href="/confidentialite" className="text-xs hover:text-white">Confidentialité</Link>
             <Link href="/" className="text-xs font-extrabold hover:text-white">
               Formulaire de devis
             </Link>

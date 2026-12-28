@@ -44,6 +44,8 @@ export function BandeauBas() {
           <Link href="/demenagement-paris-ile-de-france" className="py-2 hover:underline">Déménagement Paris &amp; Île-de-France</Link>
           <Link href="/conseils" className="py-2 hover:underline">Conseils</Link>
           <a href="https://pro.movindem.fr/devenir-partenaire" className="py-2 hover:underline">Espace Déménageurs</a>
+          <Link href="/mentions-legales" className="py-2 hover:underline">Mentions légales</Link>
+          <Link href="/confidentialite" className="py-2 hover:underline">Confidentialité</Link>
           <a href={PHONE_HREF} className="py-2 font-bold hover:underline">{PHONE_DISPLAY}</a>
           <p className="py-2 md:ml-auto">© 2026 MOVINDEM. Tous droits réservés.</p>
         </div>
