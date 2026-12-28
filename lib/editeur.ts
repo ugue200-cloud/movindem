@@ -23,7 +23,7 @@ export const HEBERGEUR: Ligne[] = [
 /** Obligatoire dès que l'on vend à des particuliers. */
 export const MEDIATEUR: Ligne[] = [["Médiateur de la consommation", null]];
 
-/** Durée de conservation d'une demande restée sans suite : à décider par le propriétaire. */
-export const CONSERVATION: string | null = null;
+/** Durée de conservation d'une demande restée sans suite : décidée par le propriétaire le 28/12/2026. */
+export const CONSERVATION: string | null = "un an après notre dernier échange, puis elle est supprimée.";
 
 export const COMPLET = CONSERVATION !== null && [...EDITEUR, ...HEBERGEUR, ...MEDIATEUR].every(([, v]) => v !== null);
