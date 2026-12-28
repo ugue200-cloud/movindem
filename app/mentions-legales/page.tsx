@@ -23,8 +23,13 @@ export default function MentionsLegalesPage() {
       </Partie>
       <Partie titre="Hébergeur"><Lignes lignes={HEBERGEUR} /></Partie>
       <Partie titre="En cas de litige">
-        <p>Contactez-nous d&apos;abord : nous cherchons une solution avec vous. Si le désaccord persiste, un client particulier peut saisir gratuitement le médiateur de la consommation.</p>
-        <Lignes lignes={MEDIATEUR} />
+        <p>Contactez-nous d&apos;abord : nous cherchons une solution avec vous.</p>
+        {MEDIATEUR.some(([, nom]) => nom) && (
+          <>
+            <p>Si le désaccord persiste, un client particulier peut saisir gratuitement le médiateur de la consommation.</p>
+            <Lignes lignes={MEDIATEUR} />
+          </>
+        )}
       </Partie>
       <Partie titre="Données personnelles">
         <p>L&apos;usage de vos informations est expliqué dans la page <Link href="/confidentialite" className={lienTexte}>Confidentialité</Link>.</p>

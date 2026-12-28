@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ACompleter, PageLegale, Partie, lienTexte } from "../../components/PageLegale";
+import { PageLegale, Partie, lienTexte } from "../../components/PageLegale";
 import { CONSERVATION, EMAIL } from "../../lib/editeur";
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default function ConfidentialitePage() {
         <p>Certains de ces prestataires, dont Vercel et Formspree, peuvent traiter des informations aux États-Unis.</p>
       </Partie>
       <Partie titre="Combien de temps">
-        <p>Demande restée sans suite : {CONSERVATION ?? <ACompleter />}</p>
+        <p>Demande restée sans suite : {CONSERVATION}</p>
         <p>Si vous devenez client, les documents du contrat et de facturation sont gardés pendant les durées imposées par la loi.</p>
       </Partie>
       <Partie titre="Cookies et stockage">

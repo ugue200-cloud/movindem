@@ -1,5 +1,5 @@
 // Identité affichée dans les mentions légales. « null » = pas encore fourni par le propriétaire : ne jamais inventer.
-// Ne pas publier tant qu'une valeur manque. Ne jamais mettre d'adresse personnelle.
+// Une ligne à « null » n'est pas affichée. Ne jamais mettre d'adresse personnelle, ni le nom du propriétaire sans son accord.
 export const EMAIL = "contactmovindem.fr@gmail.com";
 
 type Ligne = [libelle: string, valeur: string | null];
@@ -25,6 +25,4 @@ export const HEBERGEUR: Ligne[] = [
 export const MEDIATEUR: Ligne[] = [["Médiateur de la consommation", null]];
 
 /** Durée de conservation d'une demande restée sans suite : décidée par le propriétaire le 28/12/2026. */
-export const CONSERVATION: string | null = "un an après notre dernier échange, puis elle est supprimée.";
-
-export const COMPLET = CONSERVATION !== null && [...EDITEUR, ...HEBERGEUR, ...MEDIATEUR].every(([, v]) => v !== null);
+export const CONSERVATION = "un an après notre dernier échange, puis elle est supprimée.";
