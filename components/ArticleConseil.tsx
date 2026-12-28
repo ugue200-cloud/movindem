@@ -33,7 +33,10 @@ export function ArticleConseil({ href, intro, children }: { href: (typeof CONSEI
         </div>
       </section>
       <div className="mx-auto max-w-4xl px-4">
-        <img src={a.image} alt={a.alt} fetchPriority="high" className="-mt-20 aspect-[16/9] w-full rounded-3xl object-cover sm:-mt-32" />
+        <picture>
+          <source media="(max-width: 480px)" srcSet={a.image.replace(".webp", "-article.webp")} />
+          <img src={a.image} alt={a.alt} fetchPriority="high" className="-mt-20 aspect-[16/9] w-full rounded-3xl object-cover sm:-mt-32" />
+        </picture>
       </div>
       <article className="mx-auto max-w-3xl px-4 pb-16 text-lg leading-relaxed">{children}</article>
       <section className="bg-[#FFF1E8] py-14">

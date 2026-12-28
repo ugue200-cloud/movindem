@@ -107,7 +107,7 @@ export default function Home() {
 
       <section className="relative isolate overflow-hidden bg-[#0A1F4D] text-white">
         <picture>
-          <source media="(max-width: 767px)" srcSet="/web/ouverture-mobile.webp" />
+          <source media="(max-width: 767px)" srcSet="/web/ouverture-telephone.webp" />
           <img src="/web/ouverture.webp" alt="Deux déménageurs MOVINDEM chargent un piano à queue dans un camion" fetchPriority="high" className="ouverture absolute inset-x-0 top-0 -z-10 h-72 w-full object-cover object-[30%_40%] md:h-full" />
         </picture>
         <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-[#0A1F4D]/10 to-[#0A1F4D] md:h-full md:bg-gradient-to-t md:from-[#0A1F4D] md:via-[#0A1F4D]/45 md:to-transparent" />

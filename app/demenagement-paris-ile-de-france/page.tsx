@@ -73,11 +73,17 @@ export default function DemenagementParisIleDeFrancePage() {
           </div>
 
           <div className="overflow-hidden rounded-2xl shadow-lg lg:col-span-5">
-            <img
-              src="/web/demenagement-maison.webp"
-              alt="Déménagement à Paris et en Île-de-France avec MOVINDEM"
-              className="h-80 w-full object-cover"
-            />
+            <picture>
+              <source media="(max-width: 480px)" srcSet="/web/demenagement-maison-telephone.webp" />
+              <img
+                src="/web/demenagement-maison.webp"
+                alt="Déménagement à Paris et en Île-de-France avec MOVINDEM"
+                width={1200}
+                height={800}
+                fetchPriority="high"
+                className="h-80 w-full object-cover"
+              />
+            </picture>
           </div>
         </div>
       </section>
