@@ -43,8 +43,8 @@ export function Liens({ items }: { items: { href: string; label: string }[] }) {
   );
 }
 
-export function PageContenu({ surtitre, titre, intro, fil, service, zone, children }: {
-  surtitre: string; titre: string; intro: string[]; fil: Etape[]; service: string; zone: string; children: React.ReactNode;
+export function PageContenu({ surtitre, titre, intro, fil, service, zone, haut, children }: {
+  surtitre: string; titre: string; intro: string[]; fil: Etape[]; service: string; zone: string; /** Ouverture sur mesure, à la place de l'ouverture simple. */ haut?: React.ReactNode; children: React.ReactNode;
 }) {
   const etapes = [{ nom: "Accueil", href: "/" }, ...fil];
   const url = `${SITE_URL}${etapes[etapes.length - 1].href}`;
@@ -58,7 +58,7 @@ export function PageContenu({ surtitre, titre, intro, fil, service, zone, childr
         ],
       }} />
       <EnTete />
-      <section className="bg-slate-50 py-12">
+      {haut ?? <section className="bg-slate-50 py-12">
         <div className="mx-auto max-w-5xl px-4">
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600">
             {etapes.map((e, i) => (
@@ -70,7 +70,7 @@ export function PageContenu({ surtitre, titre, intro, fil, service, zone, childr
           {intro.map((t) => <p key={t} className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700">{t}</p>)}
           <Link href="/#devis" className="mt-7 inline-block rounded-xl bg-[#C2410C] px-6 py-3.5 font-extrabold text-white hover:bg-[#9A3412]">Demander mon devis gratuit</Link>
         </div>
-      </section>
+      </section>}
       {children}
       <footer className="bg-slate-900 px-4 py-8 text-slate-300">
         <div className="mx-auto flex max-w-5xl flex-wrap gap-x-6 text-sm">
