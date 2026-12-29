@@ -10,7 +10,7 @@ export type PageConseil = {
   /** Recherche principale visée : une seule page par recherche. */
   recherche: string;
   /** Largeur de la grande version : 1240, sauf photo plus petite. */
-  photo: { nom: string; largeur?: number; hauteur: number; alt: string };
+  photo: { nom: string; largeur?: number; hauteur: number; alt: string; /** Photo pas encore fournie : cadre d'attente, et page cachée de Google. */ manquante?: true };
   theme: Theme;
   misAJour: string;
   faq: { q: string; r: string }[];
@@ -170,6 +170,52 @@ export const PAGES_CONSEILS = {
       { q: "Un propriétaire peut-il demander de l'argent avant le bail ?", r: "Non. Aucune somme ne peut être réclamée avant la signature du bail. Méfiez-vous d'une annonce qui demande un virement pour réserver une visite." },
       { q: "Quand demander l'APL ?", r: "Dès votre entrée dans le logement. Le droit s'ouvre le mois qui suit la demande : pour une demande en octobre, il commence en novembre et le versement arrive début décembre." },
       { q: "Faut-il un déménageur pour un studio ?", r: "Pas toujours. Avec peu de meubles et des amis, un utilitaire suffit. Un déménageur devient utile avec des étages, de gros meubles ou un long trajet." },
+    ],
+  },
+} satisfies Record<string, PageConseil>;
+
+/** Texte final commun aux pages « climat et coût de vie ». */
+export const APPEL_NOUVEAU_DEPART = {
+  titre: "Un nouveau départ commence par un bon déménagement.",
+  texte: "Que vous changiez de région pour des raisons climatiques, économiques ou personnelles, MOVINDEM vous accompagne dans l'organisation de votre changement de domicile.",
+  bouton: "Obtenir mon devis de déménagement",
+};
+
+/** Pages construites, mais sans leur photo : absentes de la page Conseils et du plan du site. Les déplacer dans PAGES_CONSEILS quand la photo est là. */
+export const PAGES_EN_ATTENTE = {
+  budget: {
+    href: "/conseils/demenager-pour-reduire-son-cout-de-vie",
+    titre: "Déménager pour vivre moins cher : est-ce vraiment rentable ?",
+    titreGoogle: "Déménager pour vivre moins cher : le calcul",
+    description: "Loyer, transport, travail, prix du déménagement : posez vos propres chiffres et voyez en combien de mois un changement de ville se rembourse.",
+    resume: "Entrez vos chiffres : la courbe s'allume au mois où votre départ est remboursé.",
+    recherche: "déménager pour réduire son coût de la vie",
+    photo: { nom: "movindem-demenagement-pouvoir-achat", hauteur: 827, alt: "Toits d'une grande ville à la tombée de la nuit, une fenêtre allumée", manquante: true },
+    theme: { fond: "#FFF1E6", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
+    misAJour: "2026-12-29",
+    faq: [
+      { q: "La vie est-elle vraiment moins chère en province ?", r: "En moyenne, oui. En 2022, l'Insee mesurait des prix 7 % plus élevés en région parisienne qu'en province, surtout à cause des loyers. Une moyenne ne dit rien de votre future ville : comparez les loyers de la commune." },
+      { q: "Quelles dépenses augmentent souvent après un départ ?", r: "La voiture, le carburant et le chauffage d'un logement plus grand. Pensez aussi aux trajets pour revoir la famille ou retourner au travail." },
+      { q: "Où trouver les loyers d'une commune ?", r: "Le ministère du Logement publie une carte des loyers par commune. Ce sont des estimations tirées d'annonces, charges comprises. Complétez avec les annonces du moment." },
+      { q: "Combien coûte un déménagement vers une autre région ?", r: "Cela dépend du volume, de la distance et des accès. Notre page sur les prix donne des moyennes du marché. Seul un devis donne votre prix." },
+    ],
+  },
+  inondations: {
+    href: "/conseils/demenager-apres-des-inondations",
+    titre: "Inondations à répétition : rester, réparer ou déménager ?",
+    titreGoogle: "Déménager après une inondation : le guide",
+    description: "Assurance, délais, état des risques : quoi faire après une inondation, et comment vérifier un logement avant de louer ou d'acheter.",
+    resume: "Les démarches dans l'ordre, et comment vérifier une adresse avant de s'engager.",
+    recherche: "déménager après une inondation",
+    photo: { nom: "movindem-demenagement-inondation-france", hauteur: 827, alt: "Une maison près d'une rivière calme, à l'aube, après la pluie", manquante: true },
+    theme: { fond: "#E6F3FA", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
+    misAJour: "2026-12-29",
+    faq: [
+      { q: "Combien de temps ai-je pour déclarer les dégâts ?", r: "Prévenez votre assureur dès que possible. Pour une catastrophe naturelle, la limite est de 30 jours après la publication de l'arrêté au Journal officiel." },
+      { q: "Le propriétaire doit-il me dire que le logement est exposé ?", r: "Dans les zones concernées, oui. Il remet un état des risques dès la première visite, puis l'ajoute au bail. Le document doit avoir moins de 6 mois." },
+      { q: "Et si l'état des risques n'a pas été donné ?", r: "Le locataire peut demander au tribunal judiciaire l'annulation du bail ou une baisse de loyer. Commencez par le réclamer par écrit." },
+      { q: "Puis-je jeter les meubles abîmés ?", r: "Pas tout de suite. Conservez-les, prenez des photos et faites la liste. Demandez l'accord écrit de l'assureur avant de vous en séparer." },
+      { q: "Peut-on déménager des meubles encore humides ?", r: "Mieux vaut les laisser sécher d'abord : l'humidité abîme le reste du chargement. Signalez-les au déménageur pour qu'il les sépare." },
     ],
   },
 } satisfies Record<string, PageConseil>;
