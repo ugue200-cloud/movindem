@@ -35,7 +35,7 @@ export function PageVille({ v, vitrine }: { v: Ville; vitrine: NonNullable<Ville
           <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline underline-offset-2">Accueil</Link> › <Link href="/demenagement" className="underline underline-offset-2">Déménagement en France</Link> › <span aria-current="page">{v.nom}</span></nav>
           <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2">
             <div>
-              <h1 className="text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl">Déménagement <span className="block text-[#FF8A3D]">{v.a}</span></h1>
+              <h1 className="text-[clamp(2rem,11.2vw,2.6rem)] font-extrabold leading-[1.02] sm:text-6xl">Déménagement <span className="block text-[#FF8A3D]">{v.a}</span></h1>
               {v.intro.map((t) => <p key={t} className="mt-5 text-lg leading-relaxed">{t}</p>)}
               <Link href="/#devis" className="mt-7 inline-block rounded-xl bg-[#FF6200] px-6 py-3.5 text-lg font-extrabold text-[#06245A] transition hover:bg-[#FF8A3D]">Demander mon devis gratuit</Link>
             </div>

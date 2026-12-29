@@ -35,10 +35,10 @@ export default function DevisEnLignePage() {
       liens={[{ href: "/conseils/prix-demenagement", label: "Combien coûte un déménagement ?" }, { href: "/conseils/quel-camion-pour-demenager", label: "Quel camion pour déménager ?" }, { href: "/calculateur-volume", label: "Calculer son volume en m³" }]}
       haut={
         <section className="overflow-hidden bg-[linear-gradient(180deg,#DCE7FF_0%,#EEF3FF_100%)] pb-16 pt-8">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1.15fr_1fr]">
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-4 lg:grid-cols-[1.15fr_1fr]">
             <div>
               <FilAriane page={page} />
-              <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.04] sm:text-6xl">Votre devis de déménagement <span className="bg-[linear-gradient(transparent_62%,#FF9A57_62%,#FF9A57_94%,transparent_94%)] box-decoration-clone">en ligne</span>, étape par étape</h1>
+              <h1 className="mt-5 text-[clamp(2rem,11.2vw,2.6rem)] font-extrabold leading-[1.04] sm:text-6xl">Votre devis de déménagement <span className="bg-[linear-gradient(transparent_62%,#FF9A57_62%,#FF9A57_94%,transparent_94%)] box-decoration-clone">en ligne</span>, étape par étape</h1>
               <p className="mt-5 text-lg leading-relaxed">Vous remplissez un formulaire, un conseiller regarde votre logement en visio, puis vous recevez un devis écrit. Vous ne vous engagez qu&apos;en le signant.</p>
               <div className="relative mt-9">
                 <div aria-hidden="true" className="absolute -bottom-4 -left-8 right-1/3 top-1/3 rounded-[2.5rem] bg-[#FF6200]" />

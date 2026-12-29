@@ -33,7 +33,7 @@ export default function PreavisPage() {
             <FilAriane page={page} />
             <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
               <div>
-                <h1 className="text-[2.6rem] font-extrabold leading-[1.04] sm:text-5xl">Préavis et état des lieux : quitter son logement <span className="bg-[linear-gradient(transparent_62%,#FF9A57_62%,#FF9A57_94%,transparent_94%)] box-decoration-clone">sans mauvaise surprise</span></h1>
+                <h1 className="text-[clamp(2rem,11.2vw,2.6rem)] font-extrabold leading-[1.04] sm:text-5xl">Préavis et état des lieux : quitter son logement <span className="bg-[linear-gradient(transparent_62%,#FF9A57_62%,#FF9A57_94%,transparent_94%)] box-decoration-clone">sans mauvaise surprise</span></h1>
                 <p className="mt-5 text-lg leading-relaxed">Logement vide : trois mois de préavis, ou un seul dans certains cas. Logement meublé : un mois. Le délai part du jour où le propriétaire reçoit votre lettre, pas du jour où vous l&apos;envoyez.</p>
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><BoutonDevis /><MisAJour page={page} /></div>
               </div>
