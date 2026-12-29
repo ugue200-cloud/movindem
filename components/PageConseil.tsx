@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BandeauBas } from "./BandeauBas";
 import { EnTete } from "./EnTete";
 import { JsonLd } from "./JsonLd";
+import { QuestionAnimee } from "./QuestionAnimee";
 import type { PageConseil as Page } from "../lib/pages-conseils";
 import { SITE_URL } from "../lib/seo-data";
 
@@ -66,10 +67,7 @@ export function PageConseil({ page, haut, liens, devis, moderne, children }: {
           <h2 className={titre2}>Questions fréquentes</h2>
           <div className="mt-6 space-y-3">
             {page.faq.map((f) => moderne ? (
-              <details key={f.q} name="questions" className="question group rounded-[1.75rem] bg-white px-6 transition-colors open:bg-[#06183F] open:text-white">
-                <summary className="flex cursor-pointer items-center justify-between gap-5 py-5 text-xl font-extrabold">{f.q}<span aria-hidden="true" className="relative h-10 w-10 shrink-0 rounded-full bg-[#FF6200] transition-transform duration-300 before:absolute before:left-3 before:top-[18px] before:h-1 before:w-4 before:rounded before:bg-[#06245A] after:absolute after:left-[18px] after:top-3 after:h-4 after:w-1 after:rounded after:bg-[#06245A] group-open:rotate-45 motion-reduce:transition-none" /></summary>
-                <p className="pb-6 leading-relaxed">{f.r}</p>
-              </details>
+              <QuestionAnimee key={f.q} {...f} />
             ) : (
               <details key={f.q} className="rounded-2xl bg-white p-5 shadow-sm">
                 <summary className="cursor-pointer text-lg font-extrabold">{f.q}</summary>

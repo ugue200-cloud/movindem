@@ -3,6 +3,7 @@ import { BandeauBas } from "./BandeauBas";
 import { DateLimite } from "./DateLimite";
 import { EnTete } from "./EnTete";
 import { JsonLd } from "./JsonLd";
+import { VilleAnimee } from "./VilleAnimee";
 import { CORE_SERVICES, SITE_URL, TRAJETS, ville, villeHref } from "../lib/seo-data";
 import type { Ville } from "../lib/villes";
 
@@ -32,6 +33,7 @@ export function PageVille({ v, vitrine }: { v: Ville; vitrine: NonNullable<Ville
         ],
       }} />
       <EnTete />
+      {vitrine.animee ? <VilleAnimee v={v} vitrine={vitrine} animee={vitrine.animee} liens={liens} /> : <>
       <section className="overflow-hidden pb-32 pt-8" style={{ background: c.fond, color: c.texte }}>
         <div className="mx-auto max-w-6xl px-4">
           <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline underline-offset-2">Accueil</Link> › <Link href="/demenagement" className="underline underline-offset-2">Déménagement en France</Link> › <span aria-current="page">{v.nom}</span></nav>
@@ -71,6 +73,7 @@ export function PageVille({ v, vitrine }: { v: Ville; vitrine: NonNullable<Ville
         <h2 className="mt-14 text-2xl font-extrabold">Pour aller plus loin</h2>
         <ul className="mt-3 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">{liens.map((l) => <li key={l.href}><Link href={l.href} className={lien}>{l.label}</Link></li>)}</ul>
       </section>
+      </>}
       <BandeauBas />
     </main>
   );

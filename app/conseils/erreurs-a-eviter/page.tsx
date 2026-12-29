@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { BoutonDevis, FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
+import { ListeErreurs } from "../../../components/ListeErreurs";
+import { BoutonDevis, FilAriane, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
+import { Relief } from "../../../components/Relief";
 import { PAGES_CONSEILS } from "../../../lib/pages-conseils";
 
 const page = PAGES_CONSEILS.erreurs;
@@ -20,35 +21,25 @@ const ERREURS: { t: string; d: string; href?: string; l?: string }[] = [
 
 export default function ErreursPage() {
   return (
-    <PageConseil page={page}
+    <PageConseil page={page} moderne
       liens={[{ href: "/conseils/prix-demenagement", label: "Combien coûte un déménagement ?" }, { href: "/conseils/trier-avant-de-demenager", label: "Trier avant de déménager" }, { href: "/conseils/preavis-et-etat-des-lieux", label: "Préavis et état des lieux" }]}
       haut={
-        <section className="overflow-hidden bg-[#C94700] pb-16 pt-8 text-white">
+        <section className="overflow-hidden bg-[#06183F] bg-[radial-gradient(circle_at_8%_30%,#C94700_0%,transparent_42%),radial-gradient(circle_at_100%_100%,#0038A8_0%,transparent_50%)] pb-20 pt-8 text-white">
           <div className="mx-auto max-w-6xl px-4">
             <FilAriane page={page} />
-            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2">
+            <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
-                <h1 className="font-extrabold leading-[0.98]"><span className="text-[9rem] leading-[0.8] sm:text-[13rem]">10</span><span className="mt-4 block text-[clamp(2rem,10vw,2.9rem)] sm:text-5xl">erreurs à éviter pour son déménagement</span></h1>
-                <p className="mt-5 text-lg leading-relaxed">La plupart se jouent des semaines avant le camion. Voici les dix plus gênantes, et quoi faire à la place.</p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><Link href="/#devis" className="rounded-xl bg-[#06245A] px-6 py-3.5 text-lg font-extrabold hover:bg-[#0038A8]">Demander mon devis gratuit</Link><MisAJour page={page} /></div>
+                <h1 className="font-extrabold tracking-tight"><span className="block text-[9rem] leading-[0.8] tracking-tighter [text-shadow:0_0_60px_#FF6200] sm:text-[14rem]">10</span><span className="mt-6 block text-[clamp(2.1rem,10.5vw,2.8rem)] leading-none sm:text-5xl">erreurs à éviter pour son déménagement</span></h1>
+                <p className="mt-6 text-lg leading-relaxed">La plupart se jouent des semaines avant le camion. Cochez celles auxquelles vous avez déjà pensé.</p>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"><BoutonDevis /><MisAJour page={page} /></div>
               </div>
-              <div className="relative">
-                <div aria-hidden="true" className="absolute inset-0 rotate-3 rounded-[2rem] bg-[#06245A]" />
-                <Photo page={page} sizes="(max-width: 1023px) calc(100vw - 32px), 552px" className="relative rounded-[2rem]" />
-              </div>
+              <Relief><div className="neon rounded-[2rem]"><Photo page={page} sizes="(max-width: 1023px) calc(100vw - 32px), 548px" className="rounded-[2rem]" /></div></Relief>
             </div>
           </div>
         </section>
       }>
-      <ol className="mx-auto max-w-5xl px-4 py-8">
-        {ERREURS.map((e, i) => (
-          <li key={e.t} className="grid items-start gap-x-10 gap-y-2 border-b-2 border-[#FFD0B0] py-9 last:border-0 sm:grid-cols-[9rem_1fr]">
-            <span aria-hidden="true" className={`text-8xl font-extrabold leading-[0.85] tracking-tighter ${i % 2 ? "text-[#06245A]" : "text-[#C94700]"}`}>{i + 1}</span>
-            <div><h2 className="text-3xl font-extrabold">{e.t}</h2><p className="mt-2">{e.d}</p>{e.href && <Link href={e.href} className={`mt-1 inline-block py-2 ${lien}`}>{e.l}</Link>}</div>
-          </li>
-        ))}
-      </ol>
-      <section className="bg-[#06245A] py-14 text-white">
+      <section className="bg-[#06183F] pb-20"><ListeErreurs erreurs={ERREURS} /></section>
+      <section className="bg-[#0038A8] py-14 text-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-8 px-4">
           <div className="max-w-xl"><h2 className="text-3xl font-extrabold sm:text-4xl">Un regard extérieur, ça aide</h2><p className="mt-3">Pendant la visio, un conseiller regarde les accès, les gros meubles et la rue avec vous.</p></div>
           <BoutonDevis />
