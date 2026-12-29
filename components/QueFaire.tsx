@@ -13,13 +13,17 @@ type Fin = keyof typeof FINS;
 const decider = (r: boolean[]): Fin | null => (r[0] ? "garder" : r[1] === false ? "jeter" : r.length === 3 ? (r[2] ? "vendre" : "donner") : null);
 
 function Carton({ n, c }: { n: number; c: string[] }) {
+  const id = `faisceau-${c[0].slice(1)}`;
   return (
     <svg viewBox="0 0 200 190" aria-hidden="true" className="mx-auto w-full max-w-44 overflow-visible">
+      <defs><linearGradient id={id} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={c[2]} /><stop offset="1" stopColor={c[2]} stopOpacity="0" /></linearGradient></defs>
+      <ellipse cx="100" cy="176" rx="96" ry="22" fill="none" stroke={c[0]} strokeWidth="2" opacity=".7" /><ellipse cx="100" cy="176" rx="74" ry="16" fill="none" stroke={c[0]} strokeWidth="1.5" strokeDasharray="6 7" />
       <path d="M100 74L184 100L100 128L16 100Z" fill="#06183F" />
       {Array.from({ length: Math.min(n, 5) }, (_, i) => {
         const x = 100 + [0, -30, 30, -14, 16][i], y = 104 - [0, 4, 4, 26, 28][i];
         return <g key={i} className="tombe" style={{ transformBox: "fill-box", transformOrigin: "center" }}><path d={`M${x} ${y - 30}l22 8v20l-22 9l-22 -9v-20z`} fill={c[2]} /><path d={`M${x} ${y - 14}l22 -8v20l-22 9z`} fill={c[1]} /><path d={`M${x} ${y - 14}l-22 -8l22 -8l22 8z`} fill="#fff" opacity=".55" /></g>;
       })}
+      {n > 0 && <path key={n} className="faisceau" d="M16 100L-6 -30H206L184 100L100 128Z" fill={`url(#${id})`} />}
       <path d="M16 100L100 128V188L16 158Z" fill={c[0]} /><path d="M184 100L100 128V188L184 158Z" fill={c[1]} />
       <path d="M16 100L100 128L84 146L0 116Z" fill={c[2]} /><path d="M184 100L100 128L116 146L200 116Z" fill={c[0]} />
     </svg>

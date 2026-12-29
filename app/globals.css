@@ -211,3 +211,59 @@ h3 {
     transition: transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
   }
 }
+
+/* Touche futuriste : balayage lumineux, traînées, faisceau. Une seule fois par action. */
+.balayage,
+.trainee,
+.faisceau {
+  opacity: 0;
+}
+.sol-neon {
+  filter: drop-shadow(0 0 5px #2f6bea);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .balayage {
+    animation: balayage 1.4s ease-in-out;
+  }
+  @keyframes balayage {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    15%,
+    80% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(900px);
+    }
+  }
+  .trainee {
+    animation: trainee 1.6s ease-in-out;
+  }
+  @keyframes trainee {
+    0% {
+      opacity: 0;
+      transform: translateX(-250px);
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(950px);
+    }
+  }
+  .faisceau {
+    animation: faisceau 1.2s ease-out;
+  }
+  @keyframes faisceau {
+    30% {
+      opacity: 0.85;
+    }
+  }
+  .radar {
+    transition: transform 1s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+}

@@ -10,8 +10,10 @@ export function ListeErreurs({ erreurs }: { erreurs: { t: string; d: string; hre
     <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 px-4 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
       <div className="sticky top-3 z-10 self-start rounded-[2rem] bg-[#06183F] p-3 text-white lg:top-28 lg:bg-transparent lg:p-0">
         <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-7">
-          <svg viewBox="0 0 120 120" aria-hidden="true" className="h-20 w-20 shrink-0 overflow-visible lg:h-60 lg:w-60">
+          <svg viewBox="0 0 120 120" aria-hidden="true" className="m-3 h-16 w-16 shrink-0 overflow-visible lg:m-6 lg:h-52 lg:w-52">
             <defs><linearGradient id="score" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFB27A" /><stop offset="1" stopColor="#FF6200" /></linearGradient></defs>
+            <g className="radar" style={{ transform: `rotate(${n * 36}deg)`, transformOrigin: "60px 60px" }}><circle cx="60" cy="60" r="63" fill="none" stroke="#7FB2FF" strokeWidth="4" pathLength="60" strokeDasharray=".35 .65" /><path d="M60 -7l6 -9h-12z" fill="#FF8A3D" /></g>
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#2F6BEA" strokeWidth="1" strokeDasharray="3 4" />
             <circle cx="60" cy="60" r="50" fill="none" stroke="#1B4791" strokeWidth="9" />
             {["blur(7px)", "none"].map((f) => <circle key={f} cx="60" cy="60" r="50" fill="none" stroke="url(#score)" strokeWidth="9" strokeLinecap="round" pathLength={total} strokeDasharray={`${n} ${total}`} opacity={n ? 1 : 0} transform="rotate(-90 60 60)" style={{ filter: f }} className="transition-all duration-700 motion-reduce:transition-none" />)}
             <text x="60" y="77" textAnchor="middle" fontSize="48" fontWeight="800" fill="#fff">{n}</text>
