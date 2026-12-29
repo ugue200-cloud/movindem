@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ListeACocher } from "../../../components/ListeACocher";
-import { MaisonEnCoupe } from "../../../components/MaisonEnCoupe";
+import { DessinInondation } from "../../../components/DessinInondation";
 import { FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
 import { publiables } from "../../../lib/donnees-verifiees";
 import { APPEL_NOUVEAU_DEPART, PAGES_EN_ATTENTE } from "../../../lib/pages-conseils";
@@ -45,7 +45,7 @@ export default function InondationsPage() {
           </div>
         </section>
       }>
-      <section className="mx-auto -mt-28 max-w-6xl px-4"><MaisonEnCoupe /><p className="mx-auto mt-8 max-w-5xl text-base">Exemple pour s&apos;organiser au calme, avant une alerte. Ce n&apos;est pas une prévision. Quand l&apos;eau arrive, ne descendez jamais à la cave.</p></section>
+      <section className="mx-auto -mt-28 max-w-6xl px-4"><DessinInondation /><p className="mx-auto mt-8 max-w-5xl text-base">Préparez vos affaires au calme, avant l&apos;alerte. Quand l&apos;eau arrive, ne descendez jamais à la cave.</p></section>
       <section className="mx-auto max-w-6xl px-4 pt-20">
         <h2 className={T2}>Dans quel ordre agir</h2>
         <ol className="mt-9 border-l-4 border-[#0E8A93]">{ORDRE.map(([t, d]) => <li key={t} className="monte relative pb-9 pl-8 last:pb-0"><span aria-hidden="true" className="absolute -left-[14px] top-1.5 h-6 w-6 rounded-full border-4 border-white bg-[#0E8A93]" /><h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t}</h3><p className="mt-1 max-w-3xl">{d}</p></li>)}</ol>
