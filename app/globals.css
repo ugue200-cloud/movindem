@@ -283,3 +283,154 @@ h3 {
     }
   }
 }
+
+/* Dessin animé : chaque mouvement se joue une fois par scène, et s'arrête avec le bouton Pause. */
+.film :is(.pop, .roue, .cligne, .salue, .envole, .monte-ciel) {
+  transform-box: fill-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film .fond-scene {
+    animation: film-fond 0.5s ease-out;
+  }
+  .film .pop {
+    transform-origin: center;
+    animation: film-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s) both;
+  }
+  .film .glisse {
+    animation: film-glisse var(--t, 1s) cubic-bezier(0.2, 0.8, 0.3, 1) var(--d, 0s) both;
+  }
+  .film .defile {
+    animation: film-defile var(--t, 4s) ease-in-out var(--d, 0s) both;
+  }
+  .film .chute {
+    animation: film-chute 0.5s cubic-bezier(0.4, 1.3, 0.6, 1) var(--d, 0s) both;
+  }
+  .film .envole {
+    animation: film-envole 1.7s ease-in var(--d, 0s) both;
+  }
+  .film .monte-ciel {
+    animation: film-ciel 2.6s ease-out var(--d, 0s) both;
+  }
+  .film .saute {
+    animation: film-saute 0.7s ease-in-out var(--d, 0s) 5;
+  }
+  .film .cahote {
+    animation: film-cahote 0.35s ease-in-out 14;
+  }
+  .film .roue {
+    transform-origin: center;
+    animation: film-roue 0.8s linear 6;
+  }
+  .film .cligne {
+    transform-origin: center;
+    animation: film-cligne 2.4s 2;
+  }
+  .film .salue {
+    animation: film-salue 0.5s ease-in-out 8 alternate;
+  }
+  .film .avance {
+    animation: film-avance 6.4s linear both;
+  }
+  .film[data-joue="false"] * {
+    animation-play-state: paused;
+  }
+  @keyframes film-fond {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes film-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+  @keyframes film-glisse {
+    from {
+      transform: translateX(var(--x));
+    }
+  }
+  @keyframes film-defile {
+    to {
+      transform: translateX(var(--x));
+    }
+  }
+  @keyframes film-chute {
+    from {
+      opacity: 0;
+      transform: translateY(-150px);
+    }
+  }
+  @keyframes film-envole {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    25%,
+    60% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(90px, -190px) rotate(18deg);
+    }
+  }
+  @keyframes film-ciel {
+    0% {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+    30%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-120px) rotate(12deg);
+    }
+  }
+  @keyframes film-saute {
+    50% {
+      transform: translateY(-26px);
+    }
+  }
+  @keyframes film-cahote {
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes film-roue {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes film-cligne {
+    0%,
+    46%,
+    54%,
+    100% {
+      transform: none;
+    }
+    50% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes film-salue {
+    to {
+      transform: rotate(14deg);
+    }
+  }
+  @keyframes film-avance {
+    from {
+      width: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film .envole,
+  .film .monte-ciel,
+  .film .avance {
+    display: none;
+  }
+}

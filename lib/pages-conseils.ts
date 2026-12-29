@@ -187,10 +187,10 @@ export const PAGES_EN_ATTENTE = {
     href: "/conseils/demenager-pour-reduire-son-cout-de-vie",
     titre: "Déménager pour vivre moins cher : est-ce vraiment rentable ?",
     titreGoogle: "Déménager pour vivre moins cher : le calcul",
-    description: "Loyer, transport, travail, prix du déménagement : glissez quatre boutons et voyez tout de suite si changer de ville vous fait gagner de l'argent.",
-    resume: "Glissez quatre boutons, et voyez tout de suite si vous y gagnez.",
+    description: "Loyer, transport, travail, prix du déménagement : un petit dessin animé vous explique si changer de ville fait gagner de l'argent.",
+    resume: "Un petit dessin animé pour comprendre si on y gagne vraiment.",
     recherche: "déménager pour réduire son coût de la vie",
-    photo: { nom: "movindem-demenagement-pouvoir-achat", hauteur: 827, alt: "Toits d'une grande ville à la tombée de la nuit, une fenêtre allumée", manquante: true },
+    photo: { nom: "movindem-demenagement-pouvoir-achat", hauteur: 992, alt: "Immeuble en pierre d'une grande ville au crépuscule, quelques fenêtres allumées" },
     theme: { fond: "#FFF1E6", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
     misAJour: "2026-12-29",
     faq: [

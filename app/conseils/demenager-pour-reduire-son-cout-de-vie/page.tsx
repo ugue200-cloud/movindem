@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { DessinAnime } from "../../../components/DessinAnime";
 import { BoutonDevis, FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
-import { PointEquilibre } from "../../../components/PointEquilibre";
 import { Relief } from "../../../components/Relief";
 import { publiables } from "../../../lib/donnees-verifiees";
 import { APPEL_NOUVEAU_DEPART, PAGES_EN_ATTENTE } from "../../../lib/pages-conseils";
@@ -30,7 +30,7 @@ export default function BudgetPage() {
             <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
               <div>
                 <h1 className="text-[clamp(2.1rem,11.4vw,3.2rem)] font-extrabold leading-[0.98] tracking-tight sm:text-6xl">Déménager pour vivre moins cher&nbsp;: <span className="text-[#FF8A3D]">est-ce vraiment rentable&nbsp;?</span></h1>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed">Un loyer moins cher, c&apos;est bien. Mais il y a aussi la voiture, le travail et le prix du déménagement. Glissez quatre boutons, et vous voyez tout de suite si vous y gagnez.</p>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed">Un loyer moins cher, c&apos;est bien. Mais il y a aussi la voiture, le travail et le prix du déménagement. Ce petit dessin animé vous explique tout, du début à la fin.</p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"><BoutonDevis /><MisAJour page={page} /></div>
               </div>
               <Relief><Photo page={page} sizes="(max-width: 1023px) calc(100vw - 32px), 510px" className="rounded-[2.5rem] shadow-[0_50px_90px_-30px_rgba(0,0,0,.8)]" /></Relief>
@@ -38,7 +38,7 @@ export default function BudgetPage() {
           </div>
         </section>
       }>
-      <section className="mx-auto -mt-28 max-w-7xl px-4"><PointEquilibre /></section>
+      <section className="mx-auto -mt-28 max-w-7xl px-4"><DessinAnime /></section>
       {ECARTS.length > 0 && <section className="mx-auto max-w-6xl px-4 pt-24">
         <h2 className={T2}>Région parisienne ou province : le vrai écart</h2>
         <p className="mt-4 max-w-3xl">Voici de combien les prix étaient plus hauts, ou plus bas, en région parisienne en {ECARTS[0].year}. L&apos;écart le plus fort est sur le loyer.</p>
