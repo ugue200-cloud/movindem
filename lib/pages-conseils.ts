@@ -211,6 +211,24 @@ export const PAGES_CONSEILS = {
 
 /** Pages construites, pas encore validées ou sans leur photo : absentes de la page Conseils et du plan du site. */
 export const PAGES_EN_ATTENTE = {
+  secheresse: {
+    href: "/conseils/demenager-face-a-la-secheresse",
+    titre: "Sécheresse et maison fissurée : rester ou partir ?",
+    titreGoogle: "Sécheresse, fissures : faut-il déménager ?",
+    description: "Une fissure après un été sec ? Un dessin animé pour comprendre, les démarches dans l'ordre, l'aide possible et comment vérifier le sol d'une maison.",
+    resume: "Pourquoi l'argile fissure les maisons, quoi faire, et comment vérifier un sol avant d'acheter.",
+    recherche: "maison fissurée sécheresse déménager",
+    photo: { nom: "movindem-demenagement-secheresse-france", hauteur: 827, alt: "Terre craquelée par la sécheresse", manquante: true },
+    theme: { fond: "#FBF1E3", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
+    misAJour: "2026-12-29",
+    faq: [
+      { q: "La sécheresse est-elle couverte par l'assurance ?", r: "Oui, avec une assurance habitation multirisque, mais seulement si un arrêté reconnaît la catastrophe naturelle dans votre commune. La franchise est alors de 1 520 €." },
+      { q: "Quand faut-il déclarer les fissures ?", r: "Prévenez votre assureur et la mairie dès que vous les voyez. Après la publication de l'arrêté, vous avez au plus 30 jours pour déclarer." },
+      { q: "Peut-on vendre une maison fissurée ?", r: "Oui, mais il ne faut rien cacher. L'état des risques est remis dès la première visite et doit avoir moins de 6 mois. Demandez conseil à un notaire." },
+      { q: "Une fissure vient-elle toujours de la sécheresse ?", r: "Non. Elle peut venir d'un défaut de construction, d'une fuite ou d'un autre mouvement du sol. Seul un professionnel peut trouver la cause." },
+      { q: "Comment savoir si un terrain est argileux ?", r: "Cherchez l'adresse sur Géorisques. Pour un achat, une étude de sol donne une réponse plus précise." },
+    ],
+  },
   chaleur: {
     href: "/conseils/demenager-pour-fuir-la-chaleur",
     titre: "Déménager pour fuir la chaleur : que vérifier avant ?",

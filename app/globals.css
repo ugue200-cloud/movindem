@@ -319,6 +319,19 @@ h3 {
       opacity: 0.9;
     }
   }
+  .film .trait {
+    stroke-dasharray: 1;
+    animation: film-trait 1.4s ease-out var(--d, 0s) both;
+  }
+  @keyframes film-trait {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+  }
   .film .rayon {
     animation: film-rayon 2.2s ease-in-out 0.2s;
   }
