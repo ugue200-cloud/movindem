@@ -1,9 +1,12 @@
+import { Montserrat } from "next/font/google";
 import Link from "next/link";
 import type { Ville } from "../lib/villes";
 import { DatesUtiles } from "./DatesUtiles";
 import { QuestionAnimee } from "./QuestionAnimee";
 import { Relief } from "./Relief";
 
+/** Police du logo MOVINDEM. Chargée seulement par les pages dont le titre l'utilise. */
+const logo = Montserrat({ subsets: ["latin"], weight: "800", preload: false });
 type Vitrine = NonNullable<Ville["vitrine"]>;
 const T2 = "text-4xl font-extrabold tracking-tight sm:text-5xl";
 
@@ -19,7 +22,8 @@ export function VilleAnimee({ v, vitrine, animee, liens }: { v: Ville; vitrine: 
           <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline underline-offset-2">Accueil</Link> › <Link href="/demenagement" className="underline underline-offset-2">Déménagement en France</Link> › <span aria-current="page">{v.nom}</span></nav>
           <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <h1 className="text-[clamp(2.1rem,11.4vw,3rem)] font-extrabold leading-none tracking-tight sm:text-6xl">Déménagement <span className="block" style={{ color: c.titre }}>{v.a}</span></h1>
+              {animee.titreLogo ? <h1 className="text-[9.2vw] uppercase leading-none tracking-[-0.02em] sm:text-[3.4rem] lg:text-[2.9rem] xl:text-[3.45rem]" style={logo.style}>Déménagement <span className="mt-2 block whitespace-nowrap text-[0.63em]" style={{ color: c.titre }}>{v.a}</span></h1>
+                : <h1 className="text-[clamp(2.1rem,11.4vw,3rem)] font-extrabold leading-none tracking-tight sm:text-6xl">Déménagement <span className="block" style={{ color: c.titre }}>{v.a}</span></h1>}
               {v.intro.map((t) => <p key={t} className="mt-5 text-lg leading-relaxed">{t}</p>)}
               <Link href="/#devis" className="mt-8 inline-block rounded-xl px-6 py-3.5 text-lg font-extrabold transition hover:brightness-110" style={{ background: c.bouton, color: c.boutonTexte }}>Demander mon devis gratuit</Link>
             </div>
