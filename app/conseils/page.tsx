@@ -3,6 +3,9 @@ import Link from "next/link";
 import { BandeauBas } from "../../components/BandeauBas";
 import { EnTete } from "../../components/EnTete";
 import { CONSEILS } from "../../lib/conseils";
+import { PAGES_CONSEILS } from "../../lib/pages-conseils";
+
+const CARTES = [...CONSEILS, ...Object.values(PAGES_CONSEILS).map((p) => ({ href: p.href, titre: p.titre, resume: p.resume, image: `/images/conseils/${p.photo.nom}-720.webp`, alt: p.photo.alt }))];
 
 export const metadata: Metadata = {
   title: "Conseils pour préparer son déménagement",
@@ -22,9 +25,9 @@ export default function ConseilsPage() {
         </div>
       </section>
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 md:grid-cols-2">
-        {CONSEILS.map((c) => (
+        {CARTES.map((c) => (
           <Link key={c.href} href={c.href} className="group block overflow-hidden rounded-3xl bg-[#EAF0FC]">
-            <div className="aspect-[16/9] overflow-hidden"><img src={c.image} alt={c.alt} className="zoom h-full w-full object-cover" /></div>
+            <div className="aspect-[16/9] overflow-hidden"><img src={c.image} alt={c.alt} loading="lazy" className="zoom h-full w-full object-cover" /></div>
             <div className="p-6"><h2 className="text-2xl font-extrabold text-[#0A1F4D] group-hover:text-[#0038A8]">{c.titre}</h2><p className="mt-2 text-slate-700">{c.resume}</p></div>
           </Link>
         ))}
