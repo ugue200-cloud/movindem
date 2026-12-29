@@ -4,9 +4,9 @@ import { ListeACocher } from "../../../components/ListeACocher";
 import { FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo, BoutonDevis } from "../../../components/PageConseil";
 import { SolArgile } from "../../../components/SolArgile";
 import { publiables } from "../../../lib/donnees-verifiees";
-import { APPEL_NOUVEAU_DEPART, PAGES_EN_ATTENTE } from "../../../lib/pages-conseils";
+import { APPEL_NOUVEAU_DEPART, PAGES_CONSEILS } from "../../../lib/pages-conseils";
 
-const page = PAGES_EN_ATTENTE.secheresse;
+const page = PAGES_CONSEILS.secheresse;
 export const metadata = metadataConseil(page);
 
 const CARTE = publiables("argile-maisons", "argile-territoire");

@@ -4,9 +4,9 @@ import { ListeACocher } from "../../../components/ListeACocher";
 import { BoutonDevis, FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
 import { PartClimat } from "../../../components/PartClimat";
 import { publiables } from "../../../lib/donnees-verifiees";
-import { APPEL_NOUVEAU_DEPART, PAGES_EN_ATTENTE } from "../../../lib/pages-conseils";
+import { APPEL_NOUVEAU_DEPART, PAGES_CONSEILS } from "../../../lib/pages-conseils";
 
-const page = PAGES_EN_ATTENTE.assurances;
+const page = PAGES_CONSEILS.assurances;
 export const metadata = metadataConseil(page);
 
 const CHIFFRES = publiables("assurance-hausse", "surprime-catnat");

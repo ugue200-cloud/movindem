@@ -4,9 +4,9 @@ import { DessinChaleur } from "../../../components/DessinChaleur";
 import { ListeACocher } from "../../../components/ListeACocher";
 import { BoutonDevis, FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
 import { publiables } from "../../../lib/donnees-verifiees";
-import { APPEL_NOUVEAU_DEPART, PAGES_EN_ATTENTE } from "../../../lib/pages-conseils";
+import { APPEL_NOUVEAU_DEPART, PAGES_CONSEILS } from "../../../lib/pages-conseils";
 
-const page = PAGES_EN_ATTENTE.chaleur;
+const page = PAGES_CONSEILS.chaleur;
 export const metadata = metadataConseil(page);
 
 const CHIFFRES = publiables("chaleur-logement", "chaleur-vagues");

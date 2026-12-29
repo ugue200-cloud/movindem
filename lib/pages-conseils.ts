@@ -207,26 +207,21 @@ export const PAGES_CONSEILS = {
       { q: "Peut-on déménager des meubles encore humides ?", r: "Mieux vaut les laisser sécher d'abord : l'humidité abîme le reste du chargement. Signalez-les au déménageur pour qu'il les sépare." },
     ],
   },
-} satisfies Record<string, PageConseil>;
-
-/** Pages construites, pas encore validées ou sans leur photo : absentes de la page Conseils et du plan du site. */
-export const PAGES_EN_ATTENTE = {
-  assurances: {
-    href: "/conseils/demenager-face-a-la-hausse-des-assurances",
-    titre: "Assurance habitation en hausse : l'adresse compte-t-elle ?",
-    titreGoogle: "Assurance habitation en hausse : déménager ?",
-    description: "Pourquoi l'assurance habitation augmente, ce que l'adresse change, et les questions à poser à l'assureur avant de signer un nouveau logement.",
-    resume: "Pourquoi le prix monte, et quoi demander à l'assureur avant de signer un logement.",
-    recherche: "hausse assurance habitation déménagement",
-    photo: { nom: "movindem-demenagement-assurance-climatique", hauteur: 992, alt: "Maison blanche à volets au bord d'une rivière" },
-    theme: { fond: "#F1EDFF", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
+  chaleur: {
+    href: "/conseils/demenager-pour-fuir-la-chaleur",
+    titre: "Déménager pour fuir la chaleur : que vérifier avant ?",
+    titreGoogle: "Déménager pour fuir la chaleur : que vérifier ?",
+    description: "Trop chaud chez vous l'été ? Comparez 15 villes sur la chaleur, le loyer et les études, et sachez quoi vérifier dans un logement avant de partir.",
+    resume: "Un dessin animé et une carte qui s'allume pour comparer la chaleur, les loyers et les études.",
+    recherche: "déménager à cause de la chaleur",
+    photo: { nom: "movindem-demenagement-canicule-france", hauteur: 992, alt: "Façade blanche au volet bleu en plein soleil, avec des plantes sur le rebord" },
+    theme: { fond: "#FFF1E6", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
     misAJour: "2026-12-29",
     faq: [
-      { q: "Mon assurance va-t-elle baisser si je déménage ?", r: "Personne ne peut le promettre. Si le risque change, l'assureur peut augmenter ou baisser le prix. Demandez-lui un prix avec la nouvelle adresse avant de signer." },
-      { q: "Pourquoi l'assurance habitation augmente-t-elle ?", r: "Entre autres parce que les dégâts du climat augmentent. La part « catastrophes naturelles » est passée de 12 à 20 % du contrat habitation le 1er janvier 2025." },
-      { q: "Quand prévenir son assureur d'un déménagement ?", r: "Le plus tôt est le mieux. Un locataire doit le faire au plus tard 15 jours après avoir quitté le logement, par courrier recommandé, papier ou électronique." },
-      { q: "Peut-on garder le même contrat ?", r: "Oui, si vous le voulez et si l'assureur accepte. Il ajoute alors un avenant au contrat, avec la nouvelle adresse." },
-      { q: "Que faire si un assureur refuse à cause des risques naturels ?", r: "Demandez un refus écrit et interrogez d'autres assureurs. Si le refus vient du risque de catastrophe naturelle, le Bureau central de tarification peut être saisi. Demandez-lui les conditions et le délai." },
+      { q: "Existe-t-il une région sans canicule en France ?", r: "Non. Météo-France écrit qu'aucune région n'échappe à la multiplication des vagues de chaleur. Les hausses les plus fortes sont attendues dans le sud. On peut choisir un endroit moins exposé, pas un endroit à l'abri." },
+      { q: "Peut-on trouver moins chaud, moins cher et avec une université ?", r: "Certaines villes réunissent les trois, par exemple Brest, Limoges ou Le Havre dans notre comparaison. Il reste à vérifier l'emploi, les écoles, les soins et les risques de l'adresse exacte." },
+      { q: "Que regarder dans un logement contre la chaleur ?", r: "Les volets extérieurs, l'isolation du toit, les fenêtres de deux côtés et l'ombre autour. Méfiez-vous des derniers étages mal isolés." },
+      { q: "Quel moment choisir pour déménager l'été ?", r: "Tôt le matin, hors alerte de chaleur si vous pouvez. Prévoyez de l'eau et des pauses à l'ombre. Le printemps et l'automne sont plus confortables." },
     ],
   },
   secheresse: {
@@ -247,24 +242,28 @@ export const PAGES_EN_ATTENTE = {
       { q: "Comment savoir si un terrain est argileux ?", r: "Cherchez l'adresse sur Géorisques. Pour un achat, une étude de sol donne une réponse plus précise." },
     ],
   },
-  chaleur: {
-    href: "/conseils/demenager-pour-fuir-la-chaleur",
-    titre: "Déménager pour fuir la chaleur : que vérifier avant ?",
-    titreGoogle: "Déménager pour fuir la chaleur : que vérifier ?",
-    description: "Trop chaud chez vous l'été ? Comparez 15 villes sur la chaleur, le loyer et les études, et sachez quoi vérifier dans un logement avant de partir.",
-    resume: "Un dessin animé et une carte qui s'allume pour comparer la chaleur, les loyers et les études.",
-    recherche: "déménager à cause de la chaleur",
-    photo: { nom: "movindem-demenagement-canicule-france", hauteur: 992, alt: "Façade blanche au volet bleu en plein soleil, avec des plantes sur le rebord" },
-    theme: { fond: "#FFF1E6", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
+  assurances: {
+    href: "/conseils/demenager-face-a-la-hausse-des-assurances",
+    titre: "Assurance habitation en hausse : l'adresse compte-t-elle ?",
+    titreGoogle: "Assurance habitation en hausse : déménager ?",
+    description: "Pourquoi l'assurance habitation augmente, ce que l'adresse change, et les questions à poser à l'assureur avant de signer un nouveau logement.",
+    resume: "Pourquoi le prix monte, et quoi demander à l'assureur avant de signer un logement.",
+    recherche: "hausse assurance habitation déménagement",
+    photo: { nom: "movindem-demenagement-assurance-climatique", hauteur: 992, alt: "Maison blanche à volets au bord d'une rivière" },
+    theme: { fond: "#F1EDFF", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
     misAJour: "2026-12-29",
     faq: [
-      { q: "Existe-t-il une région sans canicule en France ?", r: "Non. Météo-France écrit qu'aucune région n'échappe à la multiplication des vagues de chaleur. Les hausses les plus fortes sont attendues dans le sud. On peut choisir un endroit moins exposé, pas un endroit à l'abri." },
-      { q: "Peut-on trouver moins chaud, moins cher et avec une université ?", r: "Certaines villes réunissent les trois, par exemple Brest, Limoges ou Le Havre dans notre comparaison. Il reste à vérifier l'emploi, les écoles, les soins et les risques de l'adresse exacte." },
-      { q: "Que regarder dans un logement contre la chaleur ?", r: "Les volets extérieurs, l'isolation du toit, les fenêtres de deux côtés et l'ombre autour. Méfiez-vous des derniers étages mal isolés." },
-      { q: "Quel moment choisir pour déménager l'été ?", r: "Tôt le matin, hors alerte de chaleur si vous pouvez. Prévoyez de l'eau et des pauses à l'ombre. Le printemps et l'automne sont plus confortables." },
+      { q: "Mon assurance va-t-elle baisser si je déménage ?", r: "Personne ne peut le promettre. Si le risque change, l'assureur peut augmenter ou baisser le prix. Demandez-lui un prix avec la nouvelle adresse avant de signer." },
+      { q: "Pourquoi l'assurance habitation augmente-t-elle ?", r: "Entre autres parce que les dégâts du climat augmentent. La part « catastrophes naturelles » est passée de 12 à 20 % du contrat habitation le 1er janvier 2025." },
+      { q: "Quand prévenir son assureur d'un déménagement ?", r: "Le plus tôt est le mieux. Un locataire doit le faire au plus tard 15 jours après avoir quitté le logement, par courrier recommandé, papier ou électronique." },
+      { q: "Peut-on garder le même contrat ?", r: "Oui, si vous le voulez et si l'assureur accepte. Il ajoute alors un avenant au contrat, avec la nouvelle adresse." },
+      { q: "Que faire si un assureur refuse à cause des risques naturels ?", r: "Demandez un refus écrit et interrogez d'autres assureurs. Si le refus vient du risque de catastrophe naturelle, le Bureau central de tarification peut être saisi. Demandez-lui les conditions et le délai." },
     ],
   },
 } satisfies Record<string, PageConseil>;
+
+/** Pages construites, pas encore validées ou sans leur photo : absentes de la page Conseils et du plan du site. */
+export const PAGES_EN_ATTENTE = {} satisfies Record<string, PageConseil>;
 
 /** Texte final commun aux pages « climat et coût de vie ». */
 export const APPEL_NOUVEAU_DEPART = {
