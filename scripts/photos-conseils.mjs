@@ -18,6 +18,7 @@ const PHOTOS = {
   "demenagement-saint-germain-en-laye": "movindem demenagements le mailleur partenair.png",
   "demenagement-saint-maur-des-fosses": "movideme demenagements a petit pris.jpeg",
   "movindem-demenagement-pouvoir-achat": "48274.jpg",
+  "movindem-demenagement-inondation-france": "pexels-jolimaison-1144570.jpg",
 };
 // Largeur de la photo d'origine quand elle est plus petite : on n'agrandit jamais.
 const GRANDE = { "demenagement-clichy": 900, "trier-avant-de-demenager": 832, "mon-canape-va-t-il-passer": 1200, "demenagement-saint-germain-en-laye": 863 };

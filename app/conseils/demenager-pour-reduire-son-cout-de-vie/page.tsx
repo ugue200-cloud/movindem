@@ -3,9 +3,9 @@ import { DessinAnime } from "../../../components/DessinAnime";
 import { BoutonDevis, FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
 import { Relief } from "../../../components/Relief";
 import { publiables } from "../../../lib/donnees-verifiees";
-import { APPEL_NOUVEAU_DEPART, PAGES_EN_ATTENTE } from "../../../lib/pages-conseils";
+import { APPEL_NOUVEAU_DEPART, PAGES_CONSEILS } from "../../../lib/pages-conseils";
 
-const page = PAGES_EN_ATTENTE.budget;
+const page = PAGES_CONSEILS.budget;
 export const metadata = metadataConseil(page);
 
 const ECARTS = publiables("prix-loyers", "prix-alimentation", "prix-hors-loyers", "prix-transport-individuel");

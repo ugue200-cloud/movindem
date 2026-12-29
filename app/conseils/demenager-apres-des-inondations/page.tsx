@@ -3,9 +3,9 @@ import { ListeACocher } from "../../../components/ListeACocher";
 import { DessinInondation } from "../../../components/DessinInondation";
 import { FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo } from "../../../components/PageConseil";
 import { publiables } from "../../../lib/donnees-verifiees";
-import { APPEL_NOUVEAU_DEPART, PAGES_EN_ATTENTE } from "../../../lib/pages-conseils";
+import { APPEL_NOUVEAU_DEPART, PAGES_CONSEILS } from "../../../lib/pages-conseils";
 
-const page = PAGES_EN_ATTENTE.inondations;
+const page = PAGES_CONSEILS.inondations;
 export const metadata = metadataConseil(page);
 
 const REPERES = publiables("catnat-declaration", "catnat-franchise", "catnat-provision");

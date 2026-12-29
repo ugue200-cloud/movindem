@@ -172,17 +172,6 @@ export const PAGES_CONSEILS = {
       { q: "Faut-il un déménageur pour un studio ?", r: "Pas toujours. Avec peu de meubles et des amis, un utilitaire suffit. Un déménageur devient utile avec des étages, de gros meubles ou un long trajet." },
     ],
   },
-} satisfies Record<string, PageConseil>;
-
-/** Texte final commun aux pages « climat et coût de vie ». */
-export const APPEL_NOUVEAU_DEPART = {
-  titre: "Un nouveau départ commence par un bon déménagement.",
-  texte: "Que vous changiez de région pour des raisons climatiques, économiques ou personnelles, MOVINDEM vous accompagne dans l'organisation de votre changement de domicile.",
-  bouton: "Obtenir mon devis de déménagement",
-};
-
-/** Pages construites, mais sans leur photo : absentes de la page Conseils et du plan du site. Les déplacer dans PAGES_CONSEILS quand la photo est là. */
-export const PAGES_EN_ATTENTE = {
   budget: {
     href: "/conseils/demenager-pour-reduire-son-cout-de-vie",
     titre: "Déménager pour vivre moins cher : est-ce vraiment rentable ?",
@@ -207,7 +196,7 @@ export const PAGES_EN_ATTENTE = {
     description: "Assurance, délais, état des risques : quoi faire après une inondation, et comment vérifier un logement avant de louer ou d'acheter.",
     resume: "Les démarches dans l'ordre, et comment vérifier une adresse avant de s'engager.",
     recherche: "déménager après une inondation",
-    photo: { nom: "movindem-demenagement-inondation-france", hauteur: 827, alt: "Une maison près d'une rivière calme, à l'aube, après la pluie", manquante: true },
+    photo: { nom: "movindem-demenagement-inondation-france", hauteur: 827, alt: "Maisons colorées alignées au bord d'une rivière calme" },
     theme: { fond: "#E6F3FA", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
     misAJour: "2026-12-29",
     faq: [
@@ -219,3 +208,10 @@ export const PAGES_EN_ATTENTE = {
     ],
   },
 } satisfies Record<string, PageConseil>;
+
+/** Texte final commun aux pages « climat et coût de vie ». */
+export const APPEL_NOUVEAU_DEPART = {
+  titre: "Un nouveau départ commence par un bon déménagement.",
+  texte: "Que vous changiez de région pour des raisons climatiques, économiques ou personnelles, MOVINDEM vous accompagne dans l'organisation de votre changement de domicile.",
+  bouton: "Obtenir mon devis de déménagement",
+};
