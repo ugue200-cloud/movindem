@@ -486,3 +486,50 @@ h3 {
   -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.17);
   user-select: none;
 }
+
+/* Calculateur de volume : le camion reste visible pendant qu'on choisit ses meubles. */
+.calcul-onglets {
+  scrollbar-width: none;
+}
+@media (min-height: 620px) and (max-width: 1023px) {
+  .calcul-scene {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .calcul-onglets {
+    position: sticky;
+    top: 11.875rem;
+    z-index: 30;
+  }
+}
+@media (min-height: 620px) and (min-width: 640px) and (max-width: 1023px) {
+  .calcul-onglets {
+    top: 14.875rem;
+  }
+}
+@media (min-width: 1024px) {
+  .calcul-scene {
+    position: sticky;
+    top: 5.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calcul-camion .mobile {
+    transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), width 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), height 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), x 0.6s cubic-bezier(0.2, 0.9, 0.2, 1), y 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .calcul-jauge {
+    transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  .calcul-tuile {
+    transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+  }
+  .calcul-rebond {
+    animation: calcul-rebond 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  @keyframes calcul-rebond {
+    from {
+      transform: scale(0.8) rotate(-6deg);
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { BandeauBas } from "../../components/BandeauBas";
 import { CalculateurVolume } from "../../components/CalculateurVolume";
 import { EnTete } from "../../components/EnTete";
 import { JsonLd } from "../../components/JsonLd";
+import { PIECES } from "../../lib/meubles";
 import { SITE_URL } from "../../lib/seo-data";
 
 export const metadata: Metadata = {
@@ -30,14 +31,30 @@ export default function CalculateurPage() {
         ],
       }} />
       <EnTete />
-      <section className="bg-[#0038A8] py-10 text-white sm:py-14">
-        <div className="mx-auto max-w-6xl px-4">
+      <section className="hologramme bg-[#06183F] pb-10 pt-6 text-white lg:pb-14">
+        <div className="mx-auto max-w-7xl px-4">
           <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline-offset-2 hover:underline">Accueil</Link> › Calculateur de volume</nav>
-          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl">Calculez le volume de votre déménagement</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed">Faites le tour de votre logement et appuyez sur + pour chaque meuble. Le total en mètres cubes s&apos;affiche en bas de l&apos;écran.</p>
+          <h1 className="mt-2 text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-4xl">Calculez le volume de votre déménagement</h1>
+          <p className="mb-4 mt-2 text-lg leading-snug lg:mb-5">Touchez vos meubles : ils montent dans le camion et le volume se calcule tout seul.</p>
+          <CalculateurVolume />
         </div>
       </section>
-      <div className="mx-auto max-w-6xl px-4 py-12"><CalculateurVolume /></div>
+      <section className="py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-extrabold text-[#0A1F4D]">Quel volume pour chaque meuble ?</h2>
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-slate-700">Voici les tailles moyennes utilisées par le calculateur, en mètres cubes. Un modèle plus grand ou plus petit change le résultat.</p>
+          <div className="mt-8 gap-10 sm:columns-2 lg:columns-3">
+            {PIECES.map((p) => (
+              <div key={p.nom} className="mb-8 break-inside-avoid">
+                <h3 className="text-xl font-extrabold text-[#0038A8]">{p.nom}</h3>
+                <dl className="mt-2">
+                  {p.meubles.map((m) => <div key={m.id} className="flex justify-between gap-4 border-b border-slate-200 py-1.5"><dt>{m.nom}</dt><dd className="whitespace-nowrap font-bold text-[#0A1F4D]">{(m.v / 100).toLocaleString("fr-FR")} m³</dd></div>)}
+                </dl>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="bg-[#FFF1E8] py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-extrabold text-[#0A1F4D]">Questions sur le volume</h2>
