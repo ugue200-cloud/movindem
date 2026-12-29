@@ -13,6 +13,8 @@ const titre2 = "text-3xl font-extrabold sm:text-4xl";
 export function PageVille({ v, vitrine }: { v: Ville; vitrine: NonNullable<Ville["vitrine"]> }) {
   const url = `${SITE_URL}${villeHref(v)}`;
   const photo = (l: number) => `/images/conseils/${vitrine.photo.nom}-${l}.webp`;
+  const l = vitrine.photo.largeur ?? 1140;
+  const c = { fond: "#06245A", texte: "#FFFFFF", titre: "#FF8A3D", bloc: "#FF6200", bouton: "#FF6200", boutonTexte: "#06245A", ...vitrine.couleurs };
   const liens = [
     ...(v.region === "Île-de-France" ? [{ href: "/demenagement-paris-ile-de-france", label: "Paris et Île-de-France" }] : []),
     ...v.voisines.map((c) => ville(c)!).map((x) => ({ href: villeHref(x), label: `Déménagement ${x.a}` })),
@@ -30,24 +32,24 @@ export function PageVille({ v, vitrine }: { v: Ville; vitrine: NonNullable<Ville
         ],
       }} />
       <EnTete />
-      <section className="overflow-hidden bg-[#06245A] pb-32 pt-8 text-white">
+      <section className="overflow-hidden pb-32 pt-8" style={{ background: c.fond, color: c.texte }}>
         <div className="mx-auto max-w-6xl px-4">
           <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline underline-offset-2">Accueil</Link> › <Link href="/demenagement" className="underline underline-offset-2">Déménagement en France</Link> › <span aria-current="page">{v.nom}</span></nav>
           <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2">
             <div>
-              <h1 className="text-[clamp(2rem,11.2vw,2.6rem)] font-extrabold leading-[1.02] sm:text-6xl">Déménagement <span className="block text-[#FF8A3D]">{v.a}</span></h1>
+              <h1 className="text-[clamp(2rem,11.2vw,2.6rem)] font-extrabold leading-[1.02] sm:text-6xl">Déménagement <span className="block" style={{ color: c.titre }}>{v.a}</span></h1>
               {v.intro.map((t) => <p key={t} className="mt-5 text-lg leading-relaxed">{t}</p>)}
-              <Link href="/#devis" className="mt-7 inline-block rounded-xl bg-[#FF6200] px-6 py-3.5 text-lg font-extrabold text-[#06245A] transition hover:bg-[#FF8A3D]">Demander mon devis gratuit</Link>
+              <Link href="/#devis" className="mt-7 inline-block rounded-xl px-6 py-3.5 text-lg font-extrabold transition hover:brightness-110" style={{ background: c.bouton, color: c.boutonTexte }}>Demander mon devis gratuit</Link>
             </div>
             <div className="relative">
-              <div aria-hidden="true" className="absolute -right-8 -top-5 bottom-1/3 left-1/3 rounded-[2.5rem] bg-[#FF6200]" />
-              <img src={photo(1140)} srcSet={`${photo(720)} 720w, ${photo(1140)} 1140w`} sizes="(max-width: 1023px) calc(100vw - 32px), 552px" width={1140} height={vitrine.photo.hauteur} alt={vitrine.photo.alt} fetchPriority="high" className="relative h-auto w-full rounded-[2rem]" />
+              <div aria-hidden="true" className="absolute -right-8 -top-5 bottom-1/3 left-1/3 rounded-[2.5rem]" style={{ background: c.bloc }} />
+              <img src={photo(l)} srcSet={`${photo(720)} 720w, ${photo(l)} ${l}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 552px" width={l} height={vitrine.photo.hauteur} alt={vitrine.photo.alt} fetchPriority="high" className="relative h-auto w-full rounded-[2rem]" />
             </div>
           </div>
         </div>
       </section>
       <section className="mx-auto -mt-20 max-w-6xl px-4 pb-14">
-        <DateLimite jours={vitrine.jours} a={v.a} />
+        <DateLimite jours={vitrine.jours} ouvres={vitrine.ouvres} a={v.a} />
         <h2 className={`mt-14 ${titre2}`}>Réserver la place du camion</h2>
         <dl className="mt-7 grid gap-4 md:grid-cols-3">
           {vitrine.chiffres.map(([n, t], i) => (

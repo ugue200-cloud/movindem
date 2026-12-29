@@ -14,14 +14,15 @@ const image = (p: Page, largeur: number) => `/images/conseils/${p.photo.nom}-${l
 export function metadataConseil(p: Page): Metadata {
   return {
     title: p.titreGoogle, description: p.description, alternates: { canonical: p.href },
-    openGraph: { type: "article", title: p.titreGoogle, description: p.description, url: p.href, images: [image(p, 1240)] },
+    openGraph: { type: "article", title: p.titreGoogle, description: p.description, url: p.href, images: [image(p, p.photo.largeur ?? 1240)] },
   };
 }
 
 /** Photo entière, jamais rognée : certaines portent un texte. */
 export function Photo({ page, sizes, className = "" }: { page: Page; sizes: string; className?: string }) {
+  const l = page.photo.largeur ?? 1240;
   return (
-    <img src={image(page, 1240)} srcSet={`${image(page, 720)} 720w, ${image(page, 1240)} 1240w`} sizes={sizes} width={1240} height={page.photo.hauteur}
+    <img src={image(page, l)} srcSet={`${image(page, 720)} 720w, ${image(page, l)} ${l}w`} sizes={sizes} width={l} height={page.photo.hauteur}
       alt={page.photo.alt} fetchPriority="high" className={`h-auto w-full ${className}`} />
   );
 }
@@ -53,7 +54,7 @@ export function PageConseil({ page, haut, liens, devis, children }: {
         "@context": "https://schema.org",
         "@graph": [
           { "@type": "BreadcrumbList", itemListElement: [["Accueil", "/"], ["Conseils", "/conseils"], [page.titreGoogle, page.href]].map(([name, h], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${h}` })) },
-          { "@type": "Article", headline: page.titre, description: page.description, image: `${SITE_URL}${image(page, 1240)}`, datePublished: page.misAJour, dateModified: page.misAJour, inLanguage: "fr", author: { "@id": `${SITE_URL}/#organization` }, publisher: { "@id": `${SITE_URL}/#organization` }, mainEntityOfPage: url },
+          { "@type": "Article", headline: page.titre, description: page.description, image: `${SITE_URL}${image(page, page.photo.largeur ?? 1240)}`, datePublished: page.misAJour, dateModified: page.misAJour, inLanguage: "fr", author: { "@id": `${SITE_URL}/#organization` }, publisher: { "@id": `${SITE_URL}/#organization` }, mainEntityOfPage: url },
           { "@type": "FAQPage", mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
         ],
       }} />
