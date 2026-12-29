@@ -46,6 +46,13 @@ const nextConfig: NextConfig = {
         destination: "https://movindem.fr/:path*",
         permanent: true,
       },
+      // Copie technique de Vercel : tout le monde, Google compris, va sur la vraie adresse.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "movindem\\.vercel\\.app" }],
+        destination: "https://movindem.fr/:path*",
+        permanent: true,
+      },
       { source: "/services/piano", destination: "/pianos", permanent: true },
       { source: "/pro", destination: "/", permanent: false },
       {
