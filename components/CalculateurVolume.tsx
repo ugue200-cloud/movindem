@@ -209,7 +209,8 @@ export function CalculateurVolume() {
         </div>
       </div>
 
-      <div className="sticky bottom-3 z-40 mt-5 flex items-center justify-between gap-3 rounded-3xl border border-[#2F6BEA] bg-[#0B2350] p-2.5 pl-5 shadow-2xl lg:hidden">
+      {/* La barre n'arrive qu'au premier meuble : avant, elle cacherait le camion et les pièces. */}
+      <div className={`${total ? "fondu flex" : "hidden"} sticky bottom-3 z-40 mt-5 items-center justify-between gap-3 rounded-3xl border border-[#2F6BEA] bg-[#0B2350] p-2.5 pl-5 shadow-2xl lg:hidden`}>
         <p aria-hidden="true" className="whitespace-nowrap text-3xl font-extrabold tracking-tight tabular-nums">{m3(vu)} <span className="text-xl text-[#FF9A55]">m³</span></p>
         <button type="button" onClick={versDevis} disabled={!total} className={`${bouton} min-h-12 whitespace-nowrap px-4 text-base min-[380px]:px-5 min-[380px]:text-lg`}>Vers mon devis</button>
       </div>
