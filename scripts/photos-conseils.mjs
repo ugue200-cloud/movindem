@@ -12,13 +12,39 @@ const PHOTOS = {
   "trier-avant-de-demenager": "movindem livraisen de cartons.png",
   "erreurs-a-eviter": "movindem embalage.png",
   "preavis-et-etat-des-lieux": "movindem preparation.jpeg",
+  "mon-canape-va-t-il-passer": "../movindem-reparation/public/web/demenagement-maison.webp",
+  "apres-demenagement-demarches": "movindem soutiens aux jeunes.jpeg",
+  "premier-demenagement": "movindem demenagements economique.png",
+  "demenagement-saint-germain-en-laye": "movindem demenagements le mailleur partenair.png",
+  "demenagement-saint-maur-des-fosses": "movideme demenagements a petit pris.jpeg",
 };
 // Largeur de la photo d'origine quand elle est plus petite : on n'agrandit jamais.
-const GRANDE = { "demenagement-clichy": 900, "trier-avant-de-demenager": 832 };
+const GRANDE = { "demenagement-clichy": 900, "trier-avant-de-demenager": 832, "mon-canape-va-t-il-passer": 1200, "demenagement-saint-germain-en-laye": 863 };
+/** Retouches sur la copie seulement : plaque rendue illisible, phrase publicitaire non prouvée retirée du mur. */
+const RETOUCHES = {
+  "demenagement-saint-germain-en-laye": async (f) => {
+    const zone = { left: 383, top: 985, width: 87, height: 29 };
+    // Le fond gris de la plaque recouvre les lettres, avec la même légère inclinaison.
+    const cache = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="87" height="29"><path d="M0 4L86 2V25L0 27Z" fill="#a9afae"/></svg>');
+    return sharp(f).composite([{ input: cache, left: zone.left, top: zone.top }]).png().toBuffer();
+  },
+  "demenagement-saint-maur-des-fosses": async (f) => {
+    // Chaque colonne du mur est recomposée entre le haut et le bas de la phrase.
+    const { data, info } = await sharp(f).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { width: L, channels: C } = info, [x0, x1, y0, y1] = [66, 602, 166, 290];
+    const moyenne = (x, y, c) => { let t = 0; for (let k = -2; k <= 2; k++) for (let j = 0; j < 4; j++) t += data[((y + j) * L + x + k) * C + c]; return t / 20; };
+    for (let x = x0; x < x1; x++) for (let c = 0; c < C; c++) {
+      const a = moyenne(x, y0 - 5, c), b = moyenne(x, y1 + 1, c);
+      for (let y = y0; y < y1; y++) data[(y * L + x) * C + c] = Math.round(a + ((b - a) * (y - y0)) / (y1 - y0) + (Math.random() - 0.5) * 3);
+    }
+    return sharp(data, { raw: info }).png().toBuffer();
+  },
+};
 for (const [nom, fichier] of Object.entries(PHOTOS)) {
+  const chemin = `${SOURCE}/${fichier}`, source = RETOUCHES[nom] ? await RETOUCHES[nom](chemin) : chemin;
   for (const largeur of [GRANDE[nom] ?? (nom.startsWith("demenagement-") ? 1140 : 1240), 720]) {
     const sortie = `public/images/conseils/${nom}-${largeur}.webp`;
-    const r = await sharp(`${SOURCE}/${fichier}`).rotate().resize(largeur).sharpen({ sigma: 0.6 }).webp({ quality: 80 }).toFile(sortie);
+    const r = await sharp(source).rotate().resize(largeur).sharpen({ sigma: 0.6 }).webp({ quality: 80 }).toFile(sortie);
     console.log(sortie, `${r.width}x${r.height}`, `${Math.round(statSync(sortie).size / 1024)} Ko`);
   }
 }

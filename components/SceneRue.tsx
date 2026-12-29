@@ -1,10 +1,14 @@
-export type Decor = "dense" | "vert";
+export type Decor = "dense" | "vert" | "royal" | "riviere";
 
 const IMMEUBLES: Record<Decor, [number, number, number][]> = {
   dense: [[0, 120, 210], [124, 150, 250], [430, 130, 230], [564, 160, 270], [728, 172, 215]],
   vert: [[0, 150, 120], [170, 110, 90], [440, 150, 130], [610, 120, 100], [750, 150, 140]],
+  royal: [[0, 130, 170], [136, 130, 190], [430, 140, 176], [576, 324, 150]],
+  riviere: [[10, 110, 92], [470, 120, 90], [800, 104, 92]],
 };
-const ARBRES: Record<Decor, number[]> = { dense: [548], vert: [158, 286, 424, 596, 736] };
+const CIELS: Record<Decor, [string, string, string]> = { dense: ["#06183F", "#0038A8", "#FF8A3D"], vert: ["#06183F", "#0038A8", "#FF8A3D"], royal: ["#04222B", "#0E5F63", "#FFB27A"], riviere: ["#0A2A72", "#3F7FF0", "#FFD0A6"] };
+const pavillon = (d: Decor) => d === "vert" || d === "riviere";
+const ARBRES: Record<Decor, number[]> = { dense: [548], vert: [158, 286, 424, 596, 736], royal: [], riviere: [140, 782] };
 
 /** Rue dessinée. Étape 0 : la demande part ; 1 : les panneaux sortent ; 2 : le camion se gare et l'échelle monte. */
 export function SceneRue({ etape, decor }: { etape: number; decor: Decor }) {
@@ -14,7 +18,7 @@ export function SceneRue({ etape, decor }: { etape: number; decor: Decor }) {
   return (
     <svg viewBox="0 0 900 440" aria-hidden="true" preserveAspectRatio="xMidYMax slice" className="scene block h-56 w-full sm:h-72 lg:h-full lg:min-h-80">
       <defs>
-        <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#06183F" /><stop offset=".6" stopColor="#0038A8" /><stop offset="1" stopColor="#FF8A3D" /></linearGradient>
+        <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={CIELS[decor][0]} /><stop offset=".6" stopColor={CIELS[decor][1]} /><stop offset="1" stopColor={CIELS[decor][2]} /></linearGradient>
         <linearGradient id="phare" x1="0" x2="1"><stop offset="0" stopColor="#FFE3A8" stopOpacity=".85" /><stop offset="1" stopColor="#FFE3A8" stopOpacity="0" /></linearGradient>
         <linearGradient id="barre" x1="0" x2="1"><stop offset="0" stopColor="#7FB2FF" stopOpacity="0" /><stop offset="1" stopColor="#CFE4FF" /></linearGradient>
         <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7FB2FF" stopOpacity=".75" /><stop offset="1" stopColor="#7FB2FF" stopOpacity="0" /></linearGradient>
@@ -23,10 +27,12 @@ export function SceneRue({ etape, decor }: { etape: number; decor: Decor }) {
       <rect width="900" height="440" fill="url(#ciel)" />
       {Array.from({ length: 26 }, (_, k) => <circle key={k} cx={(k * 137) % 900} cy={(k * 53) % 190} r={k % 3 ? 1.2 : 2} fill="#DCE7FF" />)}
       <circle cx="730" cy="80" r="26" fill="#FFE3CF" /><ellipse cx="730" cy="80" rx="46" ry="9" fill="none" stroke="#FF8A3D" strokeWidth="3" transform="rotate(-16 730 80)" />
+      {decor === "riviere" && <g><path d="M0 214Q240 186 470 208T900 190V360H0Z" fill="#12408F" /><path d="M0 246H900V360H0Z" fill="#1D5FD0" />{[262, 284, 308, 336].map((y, k) => <path key={y} d={`M${k * 34} ${y}h120m60 0h180m50 0h90m80 0h160`} stroke="#CFE4FF" strokeWidth="2.5" strokeLinecap="round" opacity=".6" />)}<path d="M560 262Q640 204 720 262M720 262Q800 204 880 262M430 224H900M130 262Q205 204 280 262M0 262Q65 204 130 262M0 224H290" fill="none" stroke="#F4E4D3" strokeWidth="9" /></g>}
       {IMMEUBLES[decor].map(([x, l, h], k) => (
         <g key={x}>
           <rect x={x} y={sol - h} width={l} height={h} fill={k % 2 ? "#0B2B66" : "#0A2356"} stroke="#4D8BFF" strokeWidth="2" className="sol-neon" />
-          {decor === "vert" && <path d={`M${x - 10} ${sol - h}L${x + l / 2} ${sol - h - 52}L${x + l + 10} ${sol - h}Z`} fill="#071B45" stroke="#4D8BFF" strokeWidth="2" className="sol-neon" />}
+          {decor === "royal" && <g fill="#072F3A" stroke="#6FD3C7" strokeWidth="2"><path d={`M${x - 4} ${sol - h}l16 -40h${l - 24}l16 40Z`} />{Array.from({ length: Math.floor(l / 44) }, (_, c) => <rect key={c} x={x + 20 + c * 42} y={sol - h - 28} width="16" height="22" rx="8" fill="#FFC98F" stroke="none" />)}{l > 300 && [0, l - 46].map((t) => <path key={t} d={`M${x + t} ${sol - h - 34}v-40l23 -44l23 44v40Z`} />)}</g>}
+          {pavillon(decor) && <path d={`M${x - 10} ${sol - h}L${x + l / 2} ${sol - h - 52}L${x + l + 10} ${sol - h}Z`} fill="#071B45" stroke="#4D8BFF" strokeWidth="2" className="sol-neon" />}
           {Array.from({ length: Math.floor((h - 30) / 44) }, (_, r) => Array.from({ length: Math.floor((l - 20) / 34) }, (_, c) => (
             <rect key={`${r}-${c}`} x={x + 16 + c * 34} y={sol - h + 20 + r * 44} width="18" height="26" rx="2" fill={(r * 5 + c * 3 + k) % 4 ? "#1B4791" : "#FFC98F"} />
           )))}
@@ -40,6 +46,7 @@ export function SceneRue({ etape, decor }: { etape: number; decor: Decor }) {
       )))}
       <rect x={S - 6} y={sol - 48} width="32" height="48" rx="3" fill="#0038A8" />
       {ARBRES[decor].map((x) => <g key={x}><rect x={x - 3} y={sol - 46} width="6" height="46" fill="#3A2A22" /><circle cx={x} cy={sol - 62} r="28" fill="#15706A" /><circle cx={x + 14} cy={sol - 48} r="18" fill="#1C8A7E" /></g>)}
+      {decor === "royal" && [140, 280, 446, 560, 720, 800, 880].map((x) => <path key={x} d={`M${x} ${sol - 84}l17 84h-34z`} fill="#1C8A7E" stroke="#6FD3C7" strokeWidth="1.5" />)}
       {/* Rue */}
       <rect y={sol} width="900" height="14" fill="#8C9CBC" /><rect y={sol + 14} width="900" height="70" fill="#081230" />
       <g stroke="#2F6BEA" strokeWidth="1.5" className="sol-neon">{Array.from({ length: 25 }, (_, k) => <path key={k} d={`M${450 + (k - 12) * 40} ${sol + 14}L${450 + (k - 12) * 78} 444`} />)}{[24, 38, 56, 78].map((y) => <path key={y} d={`M0 ${sol + y}H900`} />)}</g>
