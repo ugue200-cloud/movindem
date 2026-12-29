@@ -16,7 +16,7 @@ export function metadataConseil(p: Page): Metadata {
   return {
     title: p.titreGoogle, description: p.description, alternates: { canonical: p.href },
     ...(p.photo.manquante && { robots: { index: false, follow: true } }),
-    openGraph: { type: "article", title: p.titreGoogle, description: p.description, url: p.href, ...(!p.photo.manquante && { images: [image(p, p.photo.largeur ?? 1240)] }) },
+    openGraph: { siteName: "MOVINDEM", locale: "fr_FR", type: "article", title: p.titreGoogle, description: p.description, url: p.href, ...(!p.photo.manquante && { images: [image(p, p.photo.largeur ?? 1240)] }) },
   };
 }
 

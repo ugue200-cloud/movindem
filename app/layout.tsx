@@ -22,8 +22,16 @@ export const metadata: Metadata = {
   },
   description:
     "Demandez votre devis de déménagement gratuit avec MOVINDEM : particuliers, transfert administratif et pianos. Estimation rapide en visioconférence.",
+  applicationName: "MOVINDEM",
   alternates: {
     canonical: "/",
+  },
+  // Pas de titre ni d'adresse ici : chaque page met les siens au partage.
+  openGraph: {
+    siteName: "MOVINDEM",
+    type: "website",
+    locale: "fr_FR",
+    images: [{ url: "/web/partage-movindem.jpg", width: 1200, height: 630, alt: "MOVINDEM, déménagement et transport" }],
   },
 };
 
@@ -34,6 +42,7 @@ const movindemGraph = {
       "@type": "MovingCompany",
       "@id": "https://movindem.fr/#organization",
       name: "MOVINDEM",
+      alternateName: "movindem.fr",
       url: "https://movindem.fr",
       logo: "https://movindem.fr/logo.png",
       email: "contactmovindem.fr@gmail.com",
@@ -69,6 +78,7 @@ const movindemGraph = {
       "@id": "https://movindem.fr/#website",
       url: "https://movindem.fr",
       name: "MOVINDEM",
+      alternateName: "movindem.fr",
       inLanguage: "fr-FR",
       publisher: { "@id": "https://movindem.fr/#organization" },
     },
