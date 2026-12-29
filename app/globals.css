@@ -268,20 +268,6 @@ h3 {
   }
 }
 
-/* Courbe qui se dessine une seule fois. */
-.trace {
-  stroke-dasharray: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .trace {
-    animation: trace 1.6s ease-in-out;
-  }
-  @keyframes trace {
-    from {
-      stroke-dashoffset: 1;
-    }
-  }
-}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .barre {
