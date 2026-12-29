@@ -57,7 +57,7 @@ export default function PreavisPage() {
       </section>
       <section className="bg-[#FFF1E8] py-14"><div className="mx-auto max-w-4xl px-4">
         <h2 className={titre2}>De la lettre au dépôt de garantie</h2>
-        <ol className="mt-8 border-l-4 border-[var(--accent)]">
+        <ol className="ml-4 sm:ml-0 mt-8 border-l-4 border-[var(--accent)]">
           {FRISE.map((e, i) => (
             <li key={e.titre} className="relative pb-10 pl-10 last:pb-0">
               <span aria-hidden="true" className="absolute -left-[26px] top-0 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FFF1E8] bg-[#06245A] text-lg font-extrabold text-white">{i + 1}</span>

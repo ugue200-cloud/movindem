@@ -64,7 +64,7 @@ export const PAGES_CONSEILS = {
       { q: "Le préavis part-il du jour où j'envoie la lettre ?", r: "Non. Avec une lettre recommandée, il part du jour où le propriétaire la reçoit. Remise en main propre contre signature, elle compte dès ce jour-là." },
       { q: "Puis-je donner mon préavis par e-mail ?", r: "Un simple e-mail ne suffit pas. Il faut une lettre recommandée avec avis de réception, une remise en main propre contre signature ou un acte de commissaire de justice." },
       { q: "Dois-je payer le loyer si je pars avant la fin ?", r: "Oui, jusqu'à la fin du préavis. L'exception : un nouveau locataire s'installe avant, avec l'accord du propriétaire." },
-      { q: "Puis-je utiliser le dépôt de garantie pour payer le dernier loyer ?", r: "Non. Le dernier loyer se paie normalement, et le dépôt est rendu après la remise des clés." },
+      { q: "Puis-je utiliser le dépôt de garantie pour payer le dernier loyer ?", r: "Non. Le dernier loyer se paie normalement, et le dépôt est rendu après la remise des clés." },
       { q: "Que faire si le propriétaire ne vient pas à l'état des lieux ?", r: "Un commissaire de justice peut établir le constat. Son coût est alors partagé en deux entre vous et le propriétaire." },
     ],
   },
