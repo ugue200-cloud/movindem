@@ -211,6 +211,24 @@ export const PAGES_CONSEILS = {
 
 /** Pages construites, pas encore validées ou sans leur photo : absentes de la page Conseils et du plan du site. */
 export const PAGES_EN_ATTENTE = {
+  assurances: {
+    href: "/conseils/demenager-face-a-la-hausse-des-assurances",
+    titre: "Assurance habitation en hausse : l'adresse compte-t-elle ?",
+    titreGoogle: "Assurance habitation en hausse : déménager ?",
+    description: "Pourquoi l'assurance habitation augmente, ce que l'adresse change, et les questions à poser à l'assureur avant de signer un nouveau logement.",
+    resume: "Pourquoi le prix monte, et quoi demander à l'assureur avant de signer un logement.",
+    recherche: "hausse assurance habitation déménagement",
+    photo: { nom: "movindem-demenagement-assurance-climatique", hauteur: 992, alt: "Maison blanche à volets au bord d'une rivière" },
+    theme: { fond: "#F1EDFF", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
+    misAJour: "2026-12-29",
+    faq: [
+      { q: "Mon assurance va-t-elle baisser si je déménage ?", r: "Personne ne peut le promettre. Si le risque change, l'assureur peut augmenter ou baisser le prix. Demandez-lui un prix avec la nouvelle adresse avant de signer." },
+      { q: "Pourquoi l'assurance habitation augmente-t-elle ?", r: "Entre autres parce que les dégâts du climat augmentent. La part « catastrophes naturelles » est passée de 12 à 20 % du contrat habitation le 1er janvier 2025." },
+      { q: "Quand prévenir son assureur d'un déménagement ?", r: "Le plus tôt est le mieux. Un locataire doit le faire au plus tard 15 jours après avoir quitté le logement, par courrier recommandé, papier ou électronique." },
+      { q: "Peut-on garder le même contrat ?", r: "Oui, si vous le voulez et si l'assureur accepte. Il ajoute alors un avenant au contrat, avec la nouvelle adresse." },
+      { q: "Que faire si un assureur refuse à cause des risques naturels ?", r: "Demandez un refus écrit et interrogez d'autres assureurs. Si le refus vient du risque de catastrophe naturelle, le Bureau central de tarification peut être saisi. Demandez-lui les conditions et le délai." },
+    ],
+  },
   secheresse: {
     href: "/conseils/demenager-face-a-la-secheresse",
     titre: "Sécheresse et maison fissurée : rester ou partir ?",
@@ -218,15 +236,15 @@ export const PAGES_EN_ATTENTE = {
     description: "Une fissure après un été sec ? Un dessin animé pour comprendre, les démarches dans l'ordre, l'aide possible et comment vérifier le sol d'une maison.",
     resume: "Pourquoi l'argile fissure les maisons, quoi faire, et comment vérifier un sol avant d'acheter.",
     recherche: "maison fissurée sécheresse déménager",
-    photo: { nom: "movindem-demenagement-secheresse-france", hauteur: 827, alt: "Terre craquelée par la sécheresse", manquante: true },
+    photo: { nom: "movindem-demenagement-secheresse-france", hauteur: 992, alt: "Terre dorée craquelée par la sécheresse" },
     theme: { fond: "#FBF1E3", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
     misAJour: "2026-12-29",
     faq: [
-      { q: "La sécheresse est-elle couverte par l'assurance ?", r: "Oui, avec une assurance habitation multirisque, mais seulement si un arrêté reconnaît la catastrophe naturelle dans votre commune. La franchise est alors de 1 520 €." },
-      { q: "Quand faut-il déclarer les fissures ?", r: "Prévenez votre assureur et la mairie dès que vous les voyez. Après la publication de l'arrêté, vous avez au plus 30 jours pour déclarer." },
-      { q: "Peut-on vendre une maison fissurée ?", r: "Oui, mais il ne faut rien cacher. L'état des risques est remis dès la première visite et doit avoir moins de 6 mois. Demandez conseil à un notaire." },
-      { q: "Une fissure vient-elle toujours de la sécheresse ?", r: "Non. Elle peut venir d'un défaut de construction, d'une fuite ou d'un autre mouvement du sol. Seul un professionnel peut trouver la cause." },
-      { q: "Comment savoir si un terrain est argileux ?", r: "Cherchez l'adresse sur Géorisques. Pour un achat, une étude de sol donne une réponse plus précise." },
+      { q: "La sécheresse est-elle couverte par l'assurance ?", r: "Oui, avec une assurance habitation multirisque, mais seulement si un arrêté reconnaît la catastrophe naturelle dans votre commune. La franchise est alors de 1 520 €." },
+      { q: "Quand faut-il déclarer les fissures ?", r: "Prévenez votre assureur et la mairie dès que vous les voyez. Après la publication de l'arrêté, vous avez au plus 30 jours pour déclarer." },
+      { q: "Peut-on vendre une maison fissurée ?", r: "Oui, mais il ne faut rien cacher. L'état des risques est remis dès la première visite et doit avoir moins de 6 mois. Demandez conseil à un notaire." },
+      { q: "Une fissure vient-elle toujours de la sécheresse ?", r: "Non. Elle peut venir d'un défaut de construction, d'une fuite ou d'un autre mouvement du sol. Seul un professionnel peut trouver la cause." },
+      { q: "Comment savoir si un terrain est argileux ?", r: "Cherchez l'adresse sur Géorisques. Pour un achat, une étude de sol donne une réponse plus précise." },
     ],
   },
   chaleur: {
@@ -236,14 +254,14 @@ export const PAGES_EN_ATTENTE = {
     description: "Trop chaud chez vous l'été ? Comparez 15 villes sur la chaleur, le loyer et les études, et sachez quoi vérifier dans un logement avant de partir.",
     resume: "Un dessin animé et une carte qui s'allume pour comparer la chaleur, les loyers et les études.",
     recherche: "déménager à cause de la chaleur",
-    photo: { nom: "movindem-demenagement-canicule-france", hauteur: 827, alt: "Façade aux volets fermés en plein soleil d'été", manquante: true },
+    photo: { nom: "movindem-demenagement-canicule-france", hauteur: 992, alt: "Façade blanche au volet bleu en plein soleil, avec des plantes sur le rebord" },
     theme: { fond: "#FFF1E6", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
     misAJour: "2026-12-29",
     faq: [
-      { q: "Existe-t-il une région sans canicule en France ?", r: "Non. Météo-France écrit qu'aucune région n'échappe à la multiplication des vagues de chaleur. Les hausses les plus fortes sont attendues dans le sud. On peut choisir un endroit moins exposé, pas un endroit à l'abri." },
-      { q: "Peut-on trouver moins chaud, moins cher et avec une université ?", r: "Certaines villes réunissent les trois, par exemple Brest, Limoges ou Le Havre dans notre comparaison. Il reste à vérifier l'emploi, les écoles, les soins et les risques de l'adresse exacte." },
-      { q: "Que regarder dans un logement contre la chaleur ?", r: "Les volets extérieurs, l'isolation du toit, les fenêtres de deux côtés et l'ombre autour. Méfiez-vous des derniers étages mal isolés." },
-      { q: "Quel moment choisir pour déménager l'été ?", r: "Tôt le matin, hors alerte de chaleur si vous pouvez. Prévoyez de l'eau et des pauses à l'ombre. Le printemps et l'automne sont plus confortables." },
+      { q: "Existe-t-il une région sans canicule en France ?", r: "Non. Météo-France écrit qu'aucune région n'échappe à la multiplication des vagues de chaleur. Les hausses les plus fortes sont attendues dans le sud. On peut choisir un endroit moins exposé, pas un endroit à l'abri." },
+      { q: "Peut-on trouver moins chaud, moins cher et avec une université ?", r: "Certaines villes réunissent les trois, par exemple Brest, Limoges ou Le Havre dans notre comparaison. Il reste à vérifier l'emploi, les écoles, les soins et les risques de l'adresse exacte." },
+      { q: "Que regarder dans un logement contre la chaleur ?", r: "Les volets extérieurs, l'isolation du toit, les fenêtres de deux côtés et l'ombre autour. Méfiez-vous des derniers étages mal isolés." },
+      { q: "Quel moment choisir pour déménager l'été ?", r: "Tôt le matin, hors alerte de chaleur si vous pouvez. Prévoyez de l'eau et des pauses à l'ombre. Le printemps et l'automne sont plus confortables." },
     ],
   },
 } satisfies Record<string, PageConseil>;

@@ -36,9 +36,9 @@ export default function ChaleurPage() {
         </section>
       }>
       <section className="mx-auto -mt-28 max-w-6xl px-4"><DessinChaleur /></section>
-      <section className="mx-auto max-w-7xl px-4 pt-24">
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:pt-24">
         <div className="mx-auto max-w-6xl">
-          <h2 className={T2}>Moins chaud, moins cher, avec des études : où regarder ?</h2>
+          <h2 className={T2}>Moins chaud, moins cher, avec des études&nbsp;: où regarder&nbsp;?</h2>
           <p className="mb-8 mt-4 max-w-3xl">Glissez le bouton sous la carte. Les villes qui dépassent rarement 30 °C s&apos;allument, avec leur loyer et leur nombre d&apos;étudiants.</p>
         </div>
         <CarteFraicheur />
@@ -47,22 +47,22 @@ export default function ChaleurPage() {
           <p className="mt-3 max-w-4xl">Sources, relevées le 29 décembre 2026 : <a href="https://donneespubliques.meteofrance.fr/?fond=produit&id_produit=117&id_rubrique=39" className={lien}>fiches climat de Météo-France</a>, <a href="https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025" className={lien}>carte des loyers 2025</a> (appartements, charges comprises, estimations) et <a href="https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-atlas_regional-effectifs-d-etudiants-inscrits/" className={lien}>étudiants inscrits en 2025-2026</a>, arrondis au millier.</p>
         </div>
       </section>
-      {CHIFFRES.length > 0 && <section className="mx-auto max-w-6xl px-4 pt-24">
+      {CHIFFRES.length > 0 && <section className="mx-auto max-w-6xl px-4 pt-16 sm:pt-24">
         <dl className="grid gap-5 md:grid-cols-2">{CHIFFRES.map((c, i) => <div key={c.id} className={`monte flex flex-col-reverse justify-end rounded-[2rem] p-8 sm:p-10 ${i ? "bg-[#1A0B1E] text-white" : "bg-[#FF6200] text-[#0A0E1A]"}`}><dt className="mt-3 text-xl leading-snug">{c.label}.<span className="mt-3 block text-base">Source : <a href={c.sourceUrl} className="font-bold underline underline-offset-4">{c.source}</a></span></dt><dd className="text-7xl font-extrabold tracking-tighter">{c.value}{c.unit && ` ${c.unit}`}</dd></div>)}</dl>
       </section>}
-      <section className="mx-auto max-w-6xl px-4 pt-24">
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:pt-24">
         <h2 className={T2}>Le logement compte autant que la ville</h2>
         <div className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_1.35fr]">
           <div><p>Dans la même rue, deux logements peuvent être très différents l&apos;été. Visitez l&apos;après-midi si vous pouvez, et cochez ce que vous voyez.</p><p className="mt-5">Chez vous, dès maintenant : fermez les volets le jour, aérez la nuit, buvez régulièrement de l&apos;eau et évitez les gros efforts. Ce sont les <a href="https://sante.gouv.fr/les-recommandations-en-cas-de-vague-de-chaleur" className={lien}>conseils du ministère de la Santé</a>.</p></div>
           <ListeACocher items={VISITE} fini="Ce logement est bien parti pour l'été." />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 pt-24">
-        <h2 className={T2}>Et le reste de la vie ?</h2>
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:pt-24">
+        <h2 className={T2}>Et le reste de la vie&nbsp;?</h2>
         <dl className="mt-8 grid gap-x-12 sm:grid-cols-2">{APRES.map(([t, d]) => <div key={t} className="monte border-t-4 border-[#0E8A93] py-6"><dt className="text-2xl font-extrabold tracking-tight">{t}</dt><dd className="mt-1">{d}</dd></div>)}</dl>
         <p className="mt-2"><a href="https://www.georisques.gouv.fr/" className={lien}>Chercher une adresse sur Géorisques</a></p>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-24">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
         <div className="rounded-[2.5rem] bg-[#FFF1E6] p-7 sm:p-12">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Déménager quand il fait chaud</h2>
           <dl className="mt-6 grid gap-6 md:grid-cols-3">{DEPART.map(([t, d]) => <div key={t}><dt className="text-3xl font-extrabold tracking-tight text-[#B8430A]">{t}</dt><dd className="mt-1">{d}</dd></div>)}</dl>

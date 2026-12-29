@@ -19,11 +19,19 @@ const PHOTOS = {
   "demenagement-saint-maur-des-fosses": "movideme demenagements a petit pris.jpeg",
   "movindem-demenagement-pouvoir-achat": "48274.jpg",
   "movindem-demenagement-inondation-france": "pexels-jolimaison-1144570.jpg",
+  "movindem-demenagement-canicule-france": "pexels-mlkbnl-8442001.jpg",
+  "movindem-demenagement-secheresse-france": "pexels-shndgd-37173203.jpg",
+  "movindem-demenagement-assurance-climatique": "pexels-merve-aktas-yalman-2160736635-37574734.jpg",
 };
 // Largeur de la photo d'origine quand elle est plus petite : on n'agrandit jamais.
 const GRANDE = { "demenagement-clichy": 900, "trier-avant-de-demenager": 832, "mon-canape-va-t-il-passer": 1200, "demenagement-saint-germain-en-laye": 863 };
 /** Retouches sur la copie seulement : plaque rendue illisible, phrase publicitaire non prouvée retirée du mur. */
 const RETOUCHES = {
+  // La terre seule, sans les jambes de la personne qui photographie.
+  "movindem-demenagement-secheresse-france": (f) => sharp(f).rotate().extract({ left: 0, top: 200, width: 6048, height: 4838 }).resize(2480).png().toBuffer(),
+  "movindem-demenagement-assurance-climatique": (f) => sharp(f).rotate().extract({ left: 0, top: 660, width: 3072, height: 2458 }).png().toBuffer(),
+  // On garde le mur au soleil, le volet et les plantes, sans la lampe ni les chaises.
+  "movindem-demenagement-canicule-france": (f) => sharp(f).extract({ left: 600, top: 1230, width: 2776, height: 2220 }).png().toBuffer(),
   // On garde le toit et les fenêtres allumées, sans la rue ni la personne visible plus bas.
   "movindem-demenagement-pouvoir-achat": (f) => sharp(f).extract({ left: 0, top: 230, width: 1335, height: 1068 }).png().toBuffer(),
   "demenagement-saint-germain-en-laye": async (f) => {
@@ -44,12 +52,14 @@ const RETOUCHES = {
     return sharp(data, { raw: info }).png().toBuffer();
   },
 };
+// Terre craquelée : beaucoup de détails, donc un fichier lourd. On compresse un peu plus.
+const QUALITE = { "movindem-demenagement-secheresse-france": 58 };
 for (const [nom, fichier] of Object.entries(PHOTOS)) {
   if (SEULE && SEULE !== nom) continue;
   const chemin = `${SOURCE}/${fichier}`, source = RETOUCHES[nom] ? await RETOUCHES[nom](chemin) : chemin;
   for (const largeur of [GRANDE[nom] ?? (nom.startsWith("demenagement-") ? 1140 : 1240), 720]) {
     const sortie = `public/images/conseils/${nom}-${largeur}.webp`;
-    const r = await sharp(source).rotate().resize(largeur).sharpen({ sigma: 0.6 }).webp({ quality: 80 }).toFile(sortie);
+    const r = await sharp(source).rotate().resize(largeur).sharpen({ sigma: 0.6 }).webp({ quality: QUALITE[nom] ?? 80 }).toFile(sortie);
     console.log(sortie, `${r.width}x${r.height}`, `${Math.round(statSync(sortie).size / 1024)} Ko`);
   }
 }
