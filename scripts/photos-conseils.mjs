@@ -5,7 +5,7 @@ const SOURCE = process.argv[2];
 const PHOTOS = {
   "devis-demenagement-en-ligne": "Pause déménagement parmi les cartons MOVINDEM.png",
   "quel-camion-pour-demenager": "movindeme plusieurs demenagements.jpeg",
-  "demenagement-puteaux": "monte-meubles-logo-corrige.jpg",
+  "demenagement-puteaux": "Danse parmi les cartons Movindem.png",
   "preavis-et-etat-des-lieux": "movindem preparation.jpeg",
 };
 for (const [nom, fichier] of Object.entries(PHOTOS)) {
