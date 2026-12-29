@@ -43,8 +43,8 @@ export function MisAJour({ page }: { page: Page }) {
   return <p className="text-sm">Mis à jour le <time dateTime={page.misAJour}>{new Date(`${page.misAJour}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</time></p>;
 }
 
-export function PageConseil({ page, haut, liens, devis, children }: {
-  page: Page; haut: React.ReactNode; liens: { href: string; label: string }[]; devis?: string; children: React.ReactNode;
+export function PageConseil({ page, haut, liens, devis, moderne, children }: {
+  page: Page; haut: React.ReactNode; liens: { href: string; label: string }[]; devis?: string; moderne?: boolean; children: React.ReactNode;
 }) {
   const { fond, texte, accent, bouton } = page.theme;
   const url = `${SITE_URL}${page.href}`;
@@ -65,7 +65,12 @@ export function PageConseil({ page, haut, liens, devis, children }: {
         <div className="mx-auto max-w-4xl px-4">
           <h2 className={titre2}>Questions fréquentes</h2>
           <div className="mt-6 space-y-3">
-            {page.faq.map((f) => (
+            {page.faq.map((f) => moderne ? (
+              <details key={f.q} name="questions" className="question group rounded-[1.75rem] bg-white px-6 transition-colors open:bg-[#06183F] open:text-white">
+                <summary className="flex cursor-pointer items-center justify-between gap-5 py-5 text-xl font-extrabold">{f.q}<span aria-hidden="true" className="relative h-10 w-10 shrink-0 rounded-full bg-[#FF6200] transition-transform duration-300 before:absolute before:left-3 before:top-[18px] before:h-1 before:w-4 before:rounded before:bg-[#06245A] after:absolute after:left-[18px] after:top-3 after:h-4 after:w-1 after:rounded after:bg-[#06245A] group-open:rotate-45 motion-reduce:transition-none" /></summary>
+                <p className="pb-6 leading-relaxed">{f.r}</p>
+              </details>
+            ) : (
               <details key={f.q} className="rounded-2xl bg-white p-5 shadow-sm">
                 <summary className="cursor-pointer text-lg font-extrabold">{f.q}</summary>
                 <p className="mt-3 leading-relaxed">{f.r}</p>
