@@ -3,7 +3,7 @@ export function Trajet({ etapes }: { etapes: string[][] }) {
   return (
     <div className="trajet relative">
       <div aria-hidden="true" className="absolute left-6 top-0 h-full -translate-x-1/2 border-l-4 border-dotted border-[#FF6200] md:left-0 md:top-[5.5rem] md:h-0 md:w-full md:translate-x-0 md:border-l-0 md:border-t-4" />
-      <div aria-hidden="true" className="relative hidden h-20 md:block">
+      <div aria-hidden="true" className="relative hidden h-20 overflow-x-clip md:block">
         <div className="camion absolute bottom-0 left-0 w-full">
           <svg viewBox="0 0 120 64" className="h-16 w-auto">
             <rect x="2" y="6" width="74" height="44" rx="6" fill="#06245A" />
