@@ -209,6 +209,27 @@ export const PAGES_CONSEILS = {
   },
 } satisfies Record<string, PageConseil>;
 
+/** Pages construites, pas encore validées ou sans leur photo : absentes de la page Conseils et du plan du site. */
+export const PAGES_EN_ATTENTE = {
+  chaleur: {
+    href: "/conseils/demenager-pour-fuir-la-chaleur",
+    titre: "Déménager pour fuir la chaleur : que vérifier avant ?",
+    titreGoogle: "Déménager pour fuir la chaleur : que vérifier ?",
+    description: "Trop chaud chez vous l'été ? Comparez 15 villes sur la chaleur, le loyer et les études, et sachez quoi vérifier dans un logement avant de partir.",
+    resume: "Un dessin animé et une carte qui s'allume pour comparer la chaleur, les loyers et les études.",
+    recherche: "déménager à cause de la chaleur",
+    photo: { nom: "movindem-demenagement-canicule-france", hauteur: 827, alt: "Façade aux volets fermés en plein soleil d'été", manquante: true },
+    theme: { fond: "#FFF1E6", texte: "#06245A", accent: "#FF6200", bouton: "#06245A" },
+    misAJour: "2026-12-29",
+    faq: [
+      { q: "Existe-t-il une région sans canicule en France ?", r: "Non. Météo-France écrit qu'aucune région n'échappe à la multiplication des vagues de chaleur. Les hausses les plus fortes sont attendues dans le sud. On peut choisir un endroit moins exposé, pas un endroit à l'abri." },
+      { q: "Peut-on trouver moins chaud, moins cher et avec une université ?", r: "Certaines villes réunissent les trois, par exemple Brest, Limoges ou Le Havre dans notre comparaison. Il reste à vérifier l'emploi, les écoles, les soins et les risques de l'adresse exacte." },
+      { q: "Que regarder dans un logement contre la chaleur ?", r: "Les volets extérieurs, l'isolation du toit, les fenêtres de deux côtés et l'ombre autour. Méfiez-vous des derniers étages mal isolés." },
+      { q: "Quel moment choisir pour déménager l'été ?", r: "Tôt le matin, hors alerte de chaleur si vous pouvez. Prévoyez de l'eau et des pauses à l'ombre. Le printemps et l'automne sont plus confortables." },
+    ],
+  },
+} satisfies Record<string, PageConseil>;
+
 /** Texte final commun aux pages « climat et coût de vie ». */
 export const APPEL_NOUVEAU_DEPART = {
   titre: "Un nouveau départ commence par un bon déménagement.",

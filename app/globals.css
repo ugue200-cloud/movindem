@@ -285,7 +285,7 @@ h3 {
 }
 
 /* Dessin animé : chaque mouvement se joue une fois par scène, et s'arrête avec le bouton Pause. */
-.film :is(.pop, .roue, .cligne, .salue, .envole, .monte-ciel) {
+.film :is(.pop, .chauffe, .roue, .cligne, .salue, .envole, .monte-ciel) {
   transform-box: fill-box;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -317,6 +317,23 @@ h3 {
   @keyframes film-eclair {
     20% {
       opacity: 0.9;
+    }
+  }
+  .film .rayon {
+    animation: film-rayon 2.2s ease-in-out 0.2s;
+  }
+  @keyframes film-rayon {
+    to {
+      transform: translateY(520px);
+    }
+  }
+  .film .chauffe {
+    transform-origin: bottom;
+    animation: film-chauffe 2s ease-out var(--d, 0s) both;
+  }
+  @keyframes film-chauffe {
+    from {
+      transform: scaleY(0.25);
     }
   }
   .film .saute {
@@ -441,4 +458,18 @@ h3 {
   .film .avance {
     display: none;
   }
+}
+
+/* Fond d'hologramme : fines lignes et nom de la marque en filigrane, sans mouvement. */
+.hologramme {
+  background-image: linear-gradient(rgb(95 224 255 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(95 224 255 / 0.07) 1px, transparent 1px), radial-gradient(circle at 20% 10%, rgb(39 224 208 / 0.16), transparent 45%);
+  background-size: 28px 28px, 28px 28px, auto;
+}
+.filigrane {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.17);
+  user-select: none;
 }

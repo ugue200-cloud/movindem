@@ -9,8 +9,8 @@ export function Etiquette({ x, y, texte, sous, attente = 0, fond = "#fff", encre
   return <g className="pop" style={d(attente)}><rect x={x - l / 2} y={y} width={l} height={sous ? 62 : 46} rx="16" fill={fond} /><text x={x} y={y + 33} textAnchor="middle" fontSize="29" fontWeight="800" fill={encre}>{texte}</text>{sous && <text x={x} y={y + 53} textAnchor="middle" fontSize="16" fontWeight="700" fill={encre}>{sous}</text>}</g>;
 }
 
-export function Personnage({ x, y = 340, e = 1, humeur = "calme", bras = "bas", homme = false }: { x: number; y?: number; e?: number; humeur?: "calme" | "triste" | "joie"; bras?: "bas" | "haut" | "montre"; homme?: boolean }) {
-  const B = homme ? "#0E8A93" : "#FF6200", P = homme ? "#D99E73" : "#F2C29B", C = homme ? "#22160F" : "#5A2E1A";
+export function Personnage({ x, y = 340, e = 1, humeur = "calme", bras = "bas", homme = false, couleur, cheveux }: { x: number; y?: number; e?: number; humeur?: "calme" | "triste" | "joie"; bras?: "bas" | "haut" | "montre"; homme?: boolean; couleur?: string; cheveux?: string }) {
+  const B = couleur ?? (homme ? "#0E8A93" : "#FF6200"), P = homme ? "#D99E73" : "#F2C29B", C = cheveux ?? (homme ? "#22160F" : "#5A2E1A");
   return (
     <g transform={`translate(${x} ${y}) scale(${e})`}>
       <ellipse cy="1" rx="34" ry="6" fill="#000" opacity=".25" />
@@ -40,7 +40,7 @@ export const Camion = () => <g><rect x="-150" y="-128" width="204" height="110" 
 export const Billet = ({ x, y }: { x: number; y: number }) => <g><rect x={x - 31} y={y - 17} width="62" height="34" rx="5" fill="#7CCB92" stroke="#2F7A48" strokeWidth="3" /><circle cx={x} cy={y} r="10" fill="#E8F7EC" /><text x={x} y={y + 6} textAnchor="middle" fontSize="16" fontWeight="800" fill="#1F5A34">€</text></g>;
 
 /** Petit film dessiné. Il démarre quand on le voit, se met en pause et s'arrête à la fin. Sans animation demandée : on tourne les pages avec « Suivant ». */
-export function Film({ titre, note, scenes }: { titre: string; note: string; scenes: Scene[] }) {
+export function Film({ titre, note, scenes, futur = false }: { titre: string; note: string; scenes: Scene[]; /** Cadre d'hologramme et nom de la marque en filigrane. */ futur?: boolean }) {
   const [n, setN] = useState(0), [tour, setTour] = useState(0), [joue, setJoue] = useState(false), [fini, setFini] = useState(false);
   const boite = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -61,8 +61,9 @@ export function Film({ titre, note, scenes }: { titre: string; note: string; sce
             <linearGradient id="film-nuit" x2="0" y2="1"><stop stopColor="#0A1535" /><stop offset="1" stopColor="#3B3F7A" /></linearGradient>
             <linearGradient id="film-jour" x2="0" y2="1"><stop stopColor="#6FC3FF" /><stop offset="1" stopColor="#E4F6FF" /></linearGradient>
             <linearGradient id="film-soir" x2="0" y2="1"><stop stopColor="#3B4FA0" /><stop offset="1" stopColor="#FFB27A" /></linearGradient>
+            {futur && <><linearGradient id="film-canicule" x2="0" y2="1"><stop stopColor="#FF7A2F" /><stop offset="1" stopColor="#FFD58A" /></linearGradient><linearGradient id="film-carte" x2="0" y2="1"><stop stopColor="#0E6F8A" /><stop offset="1" stopColor="#B8430A" /></linearGradient><linearGradient id="film-rayon" x2="0" y2="1"><stop stopColor="#9BF3FF" stopOpacity="0" /><stop offset="1" stopColor="#9BF3FF" stopOpacity=".55" /></linearGradient></>}
           </defs>
-          <g key={`${n}-${tour}`} className="fond-scene">{Dessin()}</g>
+          <g key={`${n}-${tour}`} className="fond-scene">{Dessin()}{futur && <><rect className="rayon" y="-60" width="1000" height="60" fill="url(#film-rayon)" /><text x="696" y="386" textAnchor="end" fontSize="21" fontWeight="800" letterSpacing="5" fill="#fff" opacity=".6">MOVINDEM</text><path d="M282 40V22H300M700 22H718V40M282 360V378H300M700 378H718V360" fill="none" stroke="#9BF3FF" strokeWidth="3" opacity=".85" /></>}</g>
         </svg>
         <div className="px-5 pb-5 sm:px-7">
           <div className="flex gap-1.5">{scenes.map(({ texte: t }, i) => <button key={t} type="button" aria-label={`Scène ${i + 1} : ${t}`} aria-current={i === n ? "step" : undefined} onClick={() => aller(i)} className="flex-1 py-3"><span className="block h-1.5 overflow-hidden rounded-full bg-[#4A5F92]">{i < n || (i === n && fini) ? <span className="block h-full bg-[#FF8A3D]" /> : i === n && <span key={tour} onAnimationEnd={suite} className="avance block h-full bg-[#FF8A3D]" />}</span></button>)}</div>

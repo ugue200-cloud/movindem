@@ -26,8 +26,11 @@ export const DONNEES: VerifiedDataset[] = [
   { id: "catnat-declaration", label: "au plus tard après la publication de l'arrêté, pour déclarer les dégâts à l'assureur", value: 30, unit: "jours", ...F3076 },
   { id: "catnat-franchise", label: "restent à votre charge pour une habitation : c'est la franchise", value: 380, unit: "€", ...F3076, note: "1 520 € pour les mouvements de terrain dus à la sécheresse." },
   { id: "catnat-provision", label: "pour recevoir une première somme, après la liste des pertes ou l'arrêté", value: 2, unit: "mois", ...F3076 },
+  { id: "chaleur-logement", label: "des ménages disent avoir eu trop chaud chez eux pendant l'été 2026", value: 65, unit: "%", source: "ADEME, ONPE, novembre 2026", sourceUrl: "https://librairie.ademe.fr/batiment/9766-onpe-tableau-de-bord-de-la-precarite-energetique-2026.html", year: 2026, verified: true, lastChecked: "2026-12-29" },
+  { id: "chaleur-vagues", label: "des 54 vagues de chaleur relevées en France depuis 1947 ont eu lieu depuis le début du 21e siècle", value: 37, unit: "", source: "Météo-France, octobre 2026", sourceUrl: "https://meteofrance.com/actualites/retour-sur-la-3e-vague-de-chaleur-de-lete-du-28-juillet-au-19-aout-2026", year: 2026, verified: true, lastChecked: "2026-12-29" },
   // Inventaire : non vérifié, donc jamais affiché.
   { id: "inflation-recente", label: "Inflation sur un an", value: null, unit: "%", source: "Insee", year: null, verified: false, note: "Valeur récente non retrouvée sur la page lue le 29 décembre 2026." },
+  { id: "dpe-confort-ete", label: "Indication de confort d'été dans le diagnostic du logement", value: null, source: "Ministère de la Transition écologique", year: null, verified: false, note: "Trois niveaux cités par une recherche, texte officiel non relu." },
   { id: "bct-refus", label: "Nombre de refus avant de saisir le Bureau central de tarification", value: null, source: "Légifrance, code des assurances, art. L125-6", year: null, verified: false, note: "Sources contradictoires : deux ou trois refus." },
 ];
 
