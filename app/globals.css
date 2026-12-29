@@ -55,3 +55,24 @@ h3 {
     transition: none;
   }
 }
+
+/* Pages conseils : le camion suit les étapes pendant le défilement. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trajet {
+      view-timeline: --trajet block;
+    }
+
+    .camion {
+      animation: rouler linear both;
+      animation-timeline: --trajet;
+      animation-range: entry 60% exit 10%;
+    }
+
+    @keyframes rouler {
+      to {
+        transform: translateX(calc(100% - 9rem));
+      }
+    }
+  }
+}

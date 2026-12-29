@@ -14,7 +14,7 @@ export function FinDePreavis() {
   const [mois, setMois] = useState(3);
   const fin = finDePreavis(recu, mois);
   return (
-    <div className="rounded-3xl bg-[#EAF0FC] p-6 sm:p-8">
+    <div className="rounded-[2rem] bg-white p-6 shadow-xl sm:p-8">
       <h2 className="text-2xl font-extrabold sm:text-3xl">Quand finit votre préavis ?</h2>
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <label className="block font-bold">Jour où le propriétaire reçoit la lettre

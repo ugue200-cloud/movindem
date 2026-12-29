@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { FormulaireDevis } from "../../../components/FormulaireDevis";
+import { ListeACocher } from "../../../components/ListeACocher";
 import { FilAriane, lien, metadataConseil, MisAJour, PageConseil, Photo, titre2 } from "../../../components/PageConseil";
+import { Trajet } from "../../../components/Trajet";
 import { PAGES_CONSEILS } from "../../../lib/pages-conseils";
 
 const page = PAGES_CONSEILS.devis;
@@ -32,29 +34,25 @@ export default function DevisEnLignePage() {
     <PageConseil page={page} devis="#devis"
       liens={[{ href: "/conseils/prix-demenagement", label: "Combien coûte un déménagement ?" }, { href: "/conseils/quel-camion-pour-demenager", label: "Quel camion pour déménager ?" }, { href: "/calculateur-volume", label: "Calculer son volume en m³" }]}
       haut={
-        <section className="bg-[var(--fond)] pb-14 pt-8">
+        <section className="overflow-hidden bg-[linear-gradient(180deg,#DCE7FF_0%,#EEF3FF_100%)] pb-16 pt-8">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1.15fr_1fr]">
             <div>
               <FilAriane page={page} />
-              <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] sm:text-5xl">{page.titre}</h1>
+              <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.04] sm:text-6xl">Votre devis de déménagement <span className="bg-[linear-gradient(transparent_62%,#FF9A57_62%,#FF9A57_94%,transparent_94%)] box-decoration-clone">en ligne</span>, étape par étape</h1>
               <p className="mt-5 text-lg leading-relaxed">Vous remplissez un formulaire, un conseiller regarde votre logement en visio, puis vous recevez un devis écrit. Vous ne vous engagez qu&apos;en le signant.</p>
-              <Photo page={page} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" className="mt-7 rounded-3xl" />
-              <div className="mt-3"><MisAJour page={page} /></div>
+              <div className="relative mt-9">
+                <div aria-hidden="true" className="absolute -bottom-4 -left-8 right-1/3 top-1/3 rounded-[2.5rem] bg-[#FF6200]" />
+                <Photo page={page} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" className="relative rounded-[2rem] shadow-xl" />
+              </div>
+              <div className="mt-7"><MisAJour page={page} /></div>
             </div>
             <div className="lg:pt-10"><FormulaireDevis /></div>
           </div>
         </section>
       }>
-      <section className="mx-auto max-w-5xl px-4 py-14">
+      <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className={titre2}>Du formulaire à la signature</h2>
-        <ol className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {ETAPES.map(([t, d], i) => (
-            <li key={t} className="flex gap-4">
-              <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-xl font-extrabold text-[var(--bouton)]">{i + 1}</span>
-              <div><h3 className="text-xl font-extrabold">{t}</h3><p className="mt-1">{d}</p></div>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-8"><Trajet etapes={ETAPES} /></div>
       </section>
       <section className="bg-[#06245A] py-14 text-white">
         <div className="mx-auto max-w-5xl px-4">
@@ -65,8 +63,8 @@ export default function DevisEnLignePage() {
       </section>
       <section className="mx-auto max-w-4xl px-4 py-14">
         <h2 className={titre2}>Que relire avant de signer ?</h2>
-        <p className="mt-4">Ne regardez pas seulement le total. Deux devis au même prix peuvent cacher un travail très différent.</p>
-        <ul className="mt-6 space-y-3">{RELIRE.map((r) => <li key={r} className="flex gap-3"><span aria-hidden="true" className="font-extrabold text-[#C24500]">✓</span>{r}</li>)}</ul>
+        <p className="mt-4">Ne regardez pas seulement le total. Deux devis au même prix peuvent cacher un travail très différent. Cochez au fur et à mesure.</p>
+        <div className="mt-6"><ListeACocher items={RELIRE} fini="Tout est vérifié : vous pouvez signer tranquille." /></div>
         <h2 className={`mt-14 ${titre2}`}>Pourquoi deux devis sont-ils si différents ?</h2>
         <p className="mt-4">Souvent, ils ne comptent pas la même chose. L&apos;un comprend l&apos;emballage de la vaisselle, l&apos;autre non. L&apos;un prévoit un monte-meubles, l&apos;autre découvre l&apos;escalier le jour même.</p>
         <p className="mt-4">Pour comparer, donnez exactement les mêmes informations à chaque entreprise. Vérifiez ensuite <Link href="/services/emballage" className={lien}>la formule proposée</Link> et <Link href="/conseils/prix-demenagement" className={lien}>ce qui fait varier le prix</Link>.</p>

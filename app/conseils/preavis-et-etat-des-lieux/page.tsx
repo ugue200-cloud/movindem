@@ -28,38 +28,46 @@ export default function PreavisPage() {
     <PageConseil page={page}
       liens={[{ href: "/conseils/devis-demenagement-en-ligne", label: "Obtenir un devis de déménagement en ligne" }, { href: "/conseils/liste-demenagement", label: "La liste semaine par semaine" }, { href: "/conseils/quel-camion-pour-demenager", label: "Quel camion pour déménager ?" }]}
       haut={
-        <section className="pt-8">
-          <div className="mx-auto max-w-5xl px-4">
+        <section className="overflow-hidden bg-[linear-gradient(180deg,#FFE3CF_0%,#FFF5EE_100%)] pb-32 pt-8">
+          <div className="mx-auto max-w-6xl px-4">
             <FilAriane page={page} />
-            <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] sm:text-5xl">{page.titre}</h1>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed">Logement vide : trois mois de préavis, ou un seul dans certains cas. Logement meublé : un mois. Le délai part du jour où le propriétaire reçoit votre lettre, pas du jour où vous l&apos;envoyez.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><BoutonDevis /><MisAJour page={page} /></div>
-            <Photo page={page} sizes="(max-width: 1055px) calc(100vw - 32px), 992px" className="mt-8 rounded-3xl" />
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+              <div>
+                <h1 className="text-[2.6rem] font-extrabold leading-[1.04] sm:text-5xl">Préavis et état des lieux : quitter son logement <span className="bg-[linear-gradient(transparent_62%,#FF9A57_62%,#FF9A57_94%,transparent_94%)] box-decoration-clone">sans mauvaise surprise</span></h1>
+                <p className="mt-5 text-lg leading-relaxed">Logement vide : trois mois de préavis, ou un seul dans certains cas. Logement meublé : un mois. Le délai part du jour où le propriétaire reçoit votre lettre, pas du jour où vous l&apos;envoyez.</p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><BoutonDevis /><MisAJour page={page} /></div>
+              </div>
+              <div className="relative">
+                <div aria-hidden="true" className="absolute -bottom-5 -right-8 left-1/3 top-1/3 rounded-[2.5rem] bg-[#06245A]" />
+                <Photo page={page} sizes="(max-width: 1023px) calc(100vw - 32px), 580px" className="relative rounded-[2rem] shadow-xl" />
+              </div>
+            </div>
           </div>
         </section>
       }>
-      <section className="mx-auto max-w-4xl px-4 py-14"><FinDePreavis /></section>
-      <section className="bg-[#FFF1E8] py-14">
-        <div className="mx-auto max-w-4xl px-4">
-          <h2 className={titre2}>Quand le préavis passe-t-il à un mois ?</h2>
-          <p className="mt-4">Pour un logement vide, un mois suffit dans ces situations :</p>
-          <ul className="mt-5 list-disc space-y-2 pl-5 marker:text-[var(--accent)]">{UN_MOIS.map((c) => <li key={c}>{c}</li>)}</ul>
-          <p className="mt-6">Il faut le dire dans la lettre et joindre la preuve demandée. Sans cela, le propriétaire peut compter trois mois. La retraite et la démission ne raccourcissent pas le délai.</p>
-        </div>
+      <section className="mx-auto -mt-20 max-w-6xl px-4"><FinDePreavis /></section>
+      <section className="mx-auto max-w-6xl px-4 pb-14 pt-16">
+        <h2 className={titre2}>Quand le préavis passe-t-il à un mois ?</h2>
+        <p className="mt-4">Pour un logement vide, un mois suffit dans ces situations :</p>
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <li aria-hidden="true" className="flex flex-col justify-center rounded-[2rem] bg-[var(--accent)] p-6 leading-none"><span className="text-7xl font-extrabold">1</span><span className="mt-1 text-2xl font-extrabold">mois</span></li>
+          {UN_MOIS.map((c) => <li key={c} className="rounded-[2rem] bg-[#EEF3FF] p-6 text-base font-semibold leading-snug">{c}</li>)}
+        </ul>
+        <p className="mt-7 max-w-4xl">Il faut le dire dans la lettre et joindre la preuve demandée. Sans cela, le propriétaire peut compter trois mois. La retraite et la démission ne raccourcissent pas le délai.</p>
       </section>
-      <section className="mx-auto max-w-4xl px-4 py-14">
+      <section className="bg-[#FFF1E8] py-14"><div className="mx-auto max-w-4xl px-4">
         <h2 className={titre2}>De la lettre au dépôt de garantie</h2>
         <ol className="mt-8 border-l-4 border-[var(--accent)]">
-          {FRISE.map((e) => (
-            <li key={e.titre} className="relative pb-9 pl-7 last:pb-0">
-              <span aria-hidden="true" className="absolute -left-[12px] top-1.5 h-5 w-5 rounded-full border-4 border-white bg-[#06245A]" />
+          {FRISE.map((e, i) => (
+            <li key={e.titre} className="relative pb-10 pl-10 last:pb-0">
+              <span aria-hidden="true" className="absolute -left-[26px] top-0 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FFF1E8] bg-[#06245A] text-lg font-extrabold text-white">{i + 1}</span>
               <p className="text-base font-bold text-[#C24500]">{e.quand}</p>
               <h3 className="text-2xl font-extrabold">{e.titre}</h3>
               <p className="mt-1">{e.texte}</p>
             </li>
           ))}
         </ol>
-      </section>
+      </div></section>
       <section className="bg-[#06245A] py-14 text-white">
         <div className="mx-auto max-w-4xl px-4">
           <h2 className={titre2}>L&apos;usure n&apos;est pas une dégradation</h2>

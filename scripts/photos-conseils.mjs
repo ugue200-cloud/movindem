@@ -5,10 +5,11 @@ const SOURCE = process.argv[2];
 const PHOTOS = {
   "devis-demenagement-en-ligne": "Pause déménagement parmi les cartons MOVINDEM.png",
   "quel-camion-pour-demenager": "movindeme plusieurs demenagements.jpeg",
+  "demenagement-puteaux": "monte-meubles-logo-corrige.jpg",
   "preavis-et-etat-des-lieux": "movindem preparation.jpeg",
 };
 for (const [nom, fichier] of Object.entries(PHOTOS)) {
-  for (const largeur of [1240, 720]) {
+  for (const largeur of [nom.startsWith("demenagement-") ? 1140 : 1240, 720]) {
     const sortie = `public/images/conseils/${nom}-${largeur}.webp`;
     const r = await sharp(`${SOURCE}/${fichier}`).rotate().resize(largeur).sharpen({ sigma: 0.6 }).webp({ quality: 80 }).toFile(sortie);
     console.log(sortie, `${r.width}x${r.height}`, `${Math.round(statSync(sortie).size / 1024)} Ko`);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Bloc, Cartes, Liens, PageContenu } from "../../../../components/PageContenu";
+import { PageVille } from "../../../../components/PageVille";
 import { CORE_SERVICES, TRAJETS, VILLES, ville, villeHref } from "../../../../lib/seo-data";
 
 type Props = { params: Promise<{ dept: string; city: string }> };
@@ -19,6 +20,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function CityPage(props: Props) {
   const v = await trouver(props);
   if (!v) notFound();
+  if (v.vitrine) return <PageVille v={v} vitrine={v.vitrine} />;
   const trajets = TRAJETS.filter((t) => t.de === v.city || t.vers === v.city);
   const voisines = v.voisines.map((c) => ville(c)!);
   return (
