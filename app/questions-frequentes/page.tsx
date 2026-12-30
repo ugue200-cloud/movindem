@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BandeauBas } from "../../components/BandeauBas";
 import { EnTete } from "../../components/EnTete";
 import { JsonLd } from "../../components/JsonLd";
+import { EMAIL } from "../../lib/editeur";
 import { SITE_URL } from "../../lib/seo-data";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ const GROUPES: { id: string; titre: string; questions: Question[] }[] = [
   ] },
   { id: "probleme", titre: "Si quelque chose ne va pas", questions: [
     { q: "Que faire si un meuble est abîmé ?", r: "Écrivez le dégât sur le bon de livraison, avec précision, et prenez des photos. Un particulier a aussi 10 jours calendaires après la réception pour envoyer une réclamation motivée par lettre recommandée (article L224-63 du Code de la consommation)." },
-    { q: "Mes affaires sont-elles assurées ?", r: "L'assurance, la valeur déclarée de vos biens et le montant maximum des indemnités sont écrits sur votre devis. Lisez-les avant de signer, et déclarez à part vos objets de valeur." },
+    { q: "Mes affaires sont-elles assurées ?", r: "L'assurance, la valeur déclarée de vos biens et le montant maximum des indemnités sont écrits sur votre devis. Lisez-les avant de signer, et posez-nous vos questions." },
     { q: "Puis-je annuler ou changer la date ?", r: "Les conditions d'annulation et de report sont écrites sur votre devis. Le délai de rétractation de 14 jours ne s'applique pas à un déménagement prévu à une date précise. Prévenez-nous le plus tôt possible." },
   ] },
 ];
@@ -82,8 +83,11 @@ export default function QuestionsFrequentes() {
 
       <section className="bg-[#FF5500] py-12 text-[#0A1F4D]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4">
-          <h2 className="max-w-xl text-3xl font-extrabold">Une autre question ? Posez-la avec votre demande de devis.</h2>
-          <Link href="/#devis" className="rounded-xl bg-[#0A1F4D] px-6 py-3.5 text-lg font-extrabold text-white hover:bg-[#0038A8]">Demander mon devis gratuit</Link>
+          <h2 className="max-w-xl text-3xl font-extrabold">Une autre question ?</h2>
+          <div className="flex flex-wrap gap-3">
+            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Question sur un déménagement")}`} className="rounded-xl border-2 border-[#0A1F4D] px-6 py-3.5 text-lg font-extrabold hover:bg-[#0A1F4D] hover:text-white">Nous écrire</a>
+            <Link href="/#devis" className="rounded-xl bg-[#0A1F4D] px-6 py-3.5 text-lg font-extrabold text-white hover:bg-[#0038A8]">Demander mon devis gratuit</Link>
+          </div>
         </div>
       </section>
       <BandeauBas />
