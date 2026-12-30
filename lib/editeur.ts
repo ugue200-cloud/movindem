@@ -2,6 +2,9 @@
 // Une ligne à « null » n'est pas affichée. Ne jamais mettre d'adresse personnelle, ni le nom du propriétaire sans son accord.
 export const EMAIL = "contactmovindem.fr@gmail.com";
 
+/** Adresse professionnelle déjà donnée sur les devis pour les réclamations. Jamais une adresse personnelle. */
+export const COURRIER = "MOVINDEM, Tour Ariane, 5 place de la Pyramide, 92800 Puteaux";
+
 type Ligne = [libelle: string, valeur: string | null];
 
 export const EDITEUR: Ligne[] = [
