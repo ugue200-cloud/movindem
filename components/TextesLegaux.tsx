@@ -35,7 +35,7 @@ const MENTIONS: Rubrique[] = [
     "Le délai de rétractation de 14 jours ne s'applique pas à un transport de biens prévu à une date ou pendant une période déterminée (article L221-28, 12°, du Code de la consommation). Les conditions d'annulation et de report figurent sur votre devis.",
   ]],
   ["Une réclamation ou un désaccord", [
-    "Un problème ? Parlons-en d'abord. La plupart des désaccords se règlent par une simple discussion.",
+    "Un problème ? Parlons-en d'abord. Une simple discussion suffit souvent à trouver une solution.",
     <><strong>1. Par téléphone.</strong> Appelez le {PHONE_DISPLAY}. Un conseiller ou notre secrétariat vous écoute et cherche une solution avec vous.</>,
     <><strong>2. Par e-mail.</strong> Écrivez à {EMAIL} avec votre nom, la date du déménagement, le numéro du devis et vos photos. Chacun garde ainsi une trace écrite des échanges.</>,
     <><strong>3. Par courrier recommandé.</strong> Vous pouvez l&apos;envoyer à tout moment, même le week-end ou quand nous ne sommes pas joignables : {COURRIER}. Pour un dégât ou un objet manquant, respectez le délai indiqué à la rubrique 3, même si une discussion est en cours.</>,

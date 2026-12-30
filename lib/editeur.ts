@@ -10,7 +10,7 @@ type Ligne = [libelle: string, valeur: string | null];
 export const EDITEUR: Ligne[] = [
   ["Nom commercial", "MOVINDEM"],
   ["Nom de l'entrepreneur", null],
-  ["Forme juridique", "Entrepreneur individuel (EI)"],
+  ["Activité", "Entreprise de services"],
   ["Adresse", null],
   ["SIRET", "939 063 152 00010"],
   ["Immatriculation (RCS ou RNE)", null],
