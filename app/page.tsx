@@ -191,10 +191,11 @@ export default function Home() {
         </div>
       </section>
 
+      <Experts />
+
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <Experts />
-          <h2 className="mt-10 border-t border-slate-200 pt-10 text-3xl font-extrabold text-[#0A1F4D]">Avis clients</h2>
+          <h2 className="text-3xl font-extrabold text-[#0A1F4D]">Avis clients</h2>
           <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {REVIEWS.map((r) => (
               <figure key={r.name}>
