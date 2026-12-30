@@ -11,6 +11,7 @@ export function EnTete() {
           <BoutonTelephone className="bg-[#0A1F4D] text-white hover:bg-[#0038A8]" />
         </div>
         <nav aria-label="Navigation principale" className="flex w-full flex-wrap gap-x-5 text-sm font-semibold text-slate-800 lg:w-auto">
+          <Link href="/" className="py-2 hover:text-[#0038A8]">Accueil</Link>
           <a href="https://pro.movindem.fr/devenir-partenaire" className="py-2 hover:text-[#0038A8]">Espace Déménageurs</a>
           <Link href="/services/transfert-administratif" className="py-2 hover:text-[#0038A8]">Bureaux</Link>
           <Link href="/pianos" className="py-2 hover:text-[#0038A8]">Pianos</Link>

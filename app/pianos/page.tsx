@@ -72,9 +72,6 @@ export default function PianosPage() {
         </picture>
         <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-[#0A1F4D]/10 to-[#0A1F4D] md:h-full md:w-[68%] md:bg-gradient-to-t md:from-[#0A1F4D] md:via-[#0A1F4D]/35 md:to-transparent" />
         <div aria-hidden="true" className="absolute inset-y-0 left-[48%] -z-10 hidden w-[20.2%] bg-gradient-to-r from-transparent to-[#0A1F4D] md:block" />
-        <div className="absolute inset-x-0 top-0 mx-auto max-w-6xl px-4 pt-4">
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-bold text-[#0A1F4D] shadow-lg transition hover:bg-[#EAF0FC]"><span aria-hidden="true">←</span> Accueil</Link>
-        </div>
         <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-12 pt-52 md:grid-cols-[minmax(0,1fr)_22rem] lg:grid-cols-[minmax(0,1fr)_26rem] md:min-h-[40rem] md:items-end md:py-14">
           <div className="md:pb-4">
             <nav aria-label="Fil d'Ariane" className="text-sm"><Link href="/" className="underline-offset-2 hover:underline">Accueil</Link> › Pianos</nav>
