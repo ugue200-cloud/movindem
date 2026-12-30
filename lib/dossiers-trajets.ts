@@ -4,7 +4,7 @@ export type Dossier = {
   misAJour: string;
   intro: string[];
   /** Touche de couleur et décor derrière la photo. Sans ambiance, la page reste blanche. */
-  ambiance?: "soleil" | "plage" | "briques" | "port";
+  ambiance?: "soleil" | "plage" | "briques" | "port" | "pignons";
   photo: { nom: string; alt: string; largeur: number; hauteur: number };
   etapes: { quand: string; titre: string; texte: string }[];
   villes: { titre: string; textes: string[]; faits: [libelle: string, valeur: string][]; source: { label: string; url: string } }[];
@@ -367,6 +367,77 @@ export const DOSSIERS: Record<string, Dossier> = {
       { q: "Peut-on réserver une place à Nantes en moins de deux semaines ?", r: "Non, la métropole indique que le délai de 14 jours ne peut pas être raccourci. Une cour ou un parking privé peut alors dépanner." },
       { q: "Que faire si je déménage un lundi ?", r: "Le dimanche ne compte pas dans les 48 heures : les panneaux doivent être posés dès le vendredi." },
       { q: "Comment entrer dans une rue piétonne à Nantes ?", r: "Avec l'autorisation. À la borne, le chauffeur appelle l'agent et donne le numéro inscrit en haut du document." },
+    ],
+  },
+  "paris-lille": {
+    misAJour: "2026-12-30",
+    ambiance: "pignons",
+    intro: [
+      "Des façades flamandes, des rues pavées et une vie étudiante qui ne dort jamais : Lille est une ville chaleureuse. Elle n'est qu'à 220 km de Paris, par l'A1.",
+      "La route est si courte que tout peut souvent se faire en une journée. À une condition : que les meubles passent dans l'escalier. Nous le vérifions avec vous, en visio.",
+    ],
+    photo: { nom: "couple-emballage-movindem", alt: "Un couple prépare ses cartons et ses plantes dans un appartement vide, sous le logo MOVINDEM", largeur: 1240, hauteur: 827 },
+    etapes: [
+      { quand: "Un mois avant", titre: "La visite en visio", texte: "Vous montrez vos meubles et, si possible, l'escalier de Lille. Sa largeur et son virage décident de ce qui sera démonté." },
+      { quand: "Quinze jours avant, au minimum", titre: "Les deux demandes", texte: "Paris demande quinze jours. Lille demande dix jours ouvrés, soit deux semaines complètes : lancez les deux en même temps." },
+      { quand: "Dans les 48 heures avant", titre: "Les panneaux à Lille", texte: "Ils sont posés aux frais du demandeur. La police peut venir constater la pose, si on le lui demande." },
+      { quand: "Le matin", titre: "Le chargement à Paris", texte: "Le camion peut commencer dès 7 h. Les cartons sont fermés la veille pour ne pas perdre de temps." },
+      { quand: "L'après-midi", titre: "La livraison à Lille", texte: "Pour un studio ou un deux-pièces, tout peut tenir dans la journée. Vous vérifiez vos meubles avant de signer." },
+    ],
+    villes: [
+      {
+        titre: "Partir tôt de Paris",
+        textes: [
+          "Quand tout se fait en un jour, une heure perdue le matin se paie le soir. Réservez l'ascenseur, prévenez le gardien et gardez le passage libre dans l'entrée.",
+          "Évitez aussi les grandes rentrées. En fin d'été, beaucoup d'étudiants emménagent à Lille en même temps, et les dates partent vite.",
+        ],
+        faits: [
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Monte-meuble", "Interdit sans autorisation"],
+        ],
+        source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
+      },
+      {
+        titre: "S'installer à Lille",
+        textes: [
+          "La maison lilloise typique est étroite et haute : une pièce de large, deux ou trois étages et un escalier raide. Les gros meubles y montent souvent en morceaux, ou par la fenêtre.",
+          "Dans le Vieux-Lille, les rues pavées sont étroites. Le véhicule et l'heure d'arrivée se choisissent avec soin.",
+        ],
+        faits: [
+          ["Délai de la demande", "10 jours ouvrés, au minimum"],
+          ["Qui fait la demande", "La société de déménagement"],
+          ["Panneaux", "Dans les 48 heures avant"],
+          ["Dossier incomplet ou en retard", "Renvoyé sans être traité"],
+        ],
+        source: { label: "Ville de Lille, relevé en décembre 2026", url: "https://www.lille.fr/Mes-demarches-et-services/Stationnement-et-occupation-de-l-espace-public/Occupation-temporaire-de-l-espace-public-bennes-echafaudages-clotures-de-chantier-demenagements-etc" },
+      },
+    ],
+    duree: {
+      titre: "Tout faire en une journée",
+      textes: [
+        "En voiture, comptez environ 2 h 30 sans trafic. Avec un chargement le matin et une livraison l'après-midi, un studio ou un deux-pièces tient souvent dans la journée.",
+        "Pour une maison sur plusieurs étages, deux jours sont plus prudents. Le conducteur d'un poids lourd doit aussi respecter ses temps de repos : une journée trop chargée ne se rattrape pas sur la route.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "Un escalier étroit, de gros meubles",
+      intro: "À Lille, l'escalier est souvent le vrai obstacle. Trois mesures prises à temps évitent de laisser une armoire sur le trottoir.",
+      points: [
+        { titre: "Mesurer l'escalier", texte: "Notez la largeur, la hauteur sous plafond et l'espace dans le virage. Une photo de chaque palier aide beaucoup." },
+        { titre: "Repérer la bonne fenêtre", texte: "Si l'escalier est trop serré, un monte-meuble peut passer par la façade. Il faut une fenêtre assez large et de la place sur le trottoir." },
+        { titre: "Penser à la cave et au grenier", texte: "Les maisons du Nord en ont souvent. Décidez avant le départ de ce qui ira tout en haut ou tout en bas." },
+      ],
+    },
+    liens: [["Mon canapé va-t-il passer ?", "/conseils/mon-canape-va-t-il-passer"], ["Premier déménagement", "/conseils/premier-demenagement"]],
+    faq: [
+      { q: "Peut-on déménager de Paris à Lille en une journée ?", r: "Souvent, oui, pour un studio ou un deux-pièces avec des accès faciles. Pour une maison, prévoyez plutôt deux jours." },
+      { q: "Combien coûte un déménagement de Paris à Lille ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Qui demande l'autorisation de stationnement à Lille ?", r: "La Ville précise que toute société qui réalise un déménagement doit faire elle-même la demande." },
+      { q: "Peut-on passer les meubles par la fenêtre ?", r: "Souvent, oui, avec un monte-meuble, si la façade et le trottoir le permettent. Cela se vérifie pendant la visio." },
+      { q: "Quand réserver pour une rentrée étudiante ?", r: "Dès que le logement est trouvé. La fin de l'été est très demandée, et il faut de toute façon deux semaines pour les autorisations." },
     ],
   },
 };
