@@ -24,8 +24,16 @@ export const HEBERGEUR: Ligne[] = [
   ["Téléphone", null],
 ];
 
-/** Obligatoire dès que l'on vend à des particuliers. */
-export const MEDIATEUR: Ligne[] = [["Médiateur de la consommation", null]];
+/**
+ * Médiateur de la consommation. Demande d'adhésion envoyée par le propriétaire le 30/12/2026.
+ * Passer « adherent » à true seulement quand l'ANM a confirmé l'adhésion : elle interdit d'afficher ses coordonnées avant.
+ */
+export const MEDIATEUR = {
+  adherent: false as boolean,
+  nom: "ANM Consommation",
+  adresse: "25 allée Rose Dieng Kuntz, 75019 Paris",
+  site: "https://www.anm-conso.com",
+};
 
 /** Durée de conservation d'une demande restée sans suite : décidée par le propriétaire le 28/12/2026. */
 export const CONSERVATION = "un an après notre dernier échange, puis elle est supprimée.";
