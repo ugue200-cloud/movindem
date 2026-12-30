@@ -39,9 +39,7 @@ const MENTIONS: Rubrique[] = [
     <><strong>1. Par téléphone.</strong> Appelez le {PHONE_DISPLAY}. Un conseiller ou notre secrétariat vous écoute et cherche une solution avec vous.</>,
     <><strong>2. Par e-mail.</strong> Écrivez à {EMAIL} avec votre nom, la date du déménagement, le numéro du devis et vos photos. Chacun garde ainsi une trace écrite des échanges.</>,
     <><strong>3. Par courrier recommandé.</strong> Vous pouvez l&apos;envoyer à tout moment, même le week-end ou quand nous ne sommes pas joignables : {COURRIER}. Pour un dégât ou un objet manquant, respectez le délai indiqué à la rubrique 3, même si une discussion est en cours.</>,
-    MEDIATEUR.adherent
-      ? <><strong>4. Avec le médiateur de la consommation.</strong> Si votre réclamation écrite n&apos;a pas abouti, un particulier peut saisir gratuitement {MEDIATEUR.nom}, dans l&apos;année qui suit cette réclamation : {MEDIATEUR.adresse}, <Lien href={MEDIATEUR.site}>{MEDIATEUR.site.replace("https://www.", "")}</Lien> (articles L611-1 et suivants du Code de la consommation).</>
-      : <><strong>4. Avec un médiateur de la consommation.</strong> MOVINDEM a demandé son adhésion à l&apos;{MEDIATEUR.nom}, qui aide gratuitement les particuliers à trouver un accord. Cette adhésion est en cours : les coordonnées pour la saisir seront affichées ici dès sa confirmation.</>,
+    <><strong>4. Avec le médiateur de la consommation.</strong> MOVINDEM a choisi l&apos;{MEDIATEUR.nom}. Ce service est gratuit pour les particuliers, après une réclamation écrite restée sans solution et dans l&apos;année qui la suit : {MEDIATEUR.adresse}, <Lien href={MEDIATEUR.site}>{MEDIATEUR.site.replace("https://www.", "")}</Lien> (articles L611-1 et suivants du Code de la consommation).</>,
     <><strong>5. Avec un conciliateur de justice.</strong> Cette personne neutre aide aussi les deux parties à se mettre d&apos;accord. C&apos;est gratuit et ouvert à tous, dès maintenant (décret n° 78-381 du 20 mars 1978) : <Lien href="https://www.conciliateurs.fr">conciliateurs.fr</Lien>.</>,
   ]],
   ["Appels téléphoniques", [

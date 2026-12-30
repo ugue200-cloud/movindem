@@ -15,7 +15,7 @@ export function MentionsBas() {
         <p>{PHONE_DISPLAY} · {EMAIL}</p>
         <p>Courrier et réclamations : {COURRIER}</p>
         <p>Hébergeur : {HEBERGEUR.map(([, v]) => v).filter(Boolean).join(", ")}</p>
-        {MEDIATEUR.adherent && <p>Médiateur de la consommation : {MEDIATEUR.nom}, {MEDIATEUR.adresse}, {MEDIATEUR.site.replace("https://", "")}</p>}
+        <p>Médiateur de la consommation : {MEDIATEUR.nom}, {MEDIATEUR.adresse}</p>
       </FenetreLegale>
       <FenetreLegale id="confidentialite" titre="Confidentialité">
         <p>Vos informations servent à répondre à votre demande et à réaliser votre déménagement. Elles ne sont pas vendues, et une demande sans suite est gardée {CONSERVATION} Pour exercer vos droits : {EMAIL}.</p>
