@@ -224,7 +224,7 @@ export default function Home() {
       </section>
 
       <SeoQuickLinks />
-      <BandeauBas />
+      <BandeauBas note="Portraits des experts : visuels d'illustration, prénoms d'usage." />
     </main>
   );
 }

@@ -29,7 +29,7 @@ function Logos({ titre, items }: { titre: string; items: { nom: string; src: str
   );
 }
 
-export function BandeauBas() {
+export function BandeauBas({ note }: { note?: string }) {
   return (
     <footer className="bg-[#0038A8] py-10 text-white">
       <div className="mx-auto max-w-6xl px-4">
@@ -48,7 +48,7 @@ export function BandeauBas() {
           <BoutonTelephone className="border border-white/50 hover:bg-white hover:text-[#0038A8]" />
           <p className="py-2 md:ml-auto">© 2026 MOVINDEM. Tous droits réservés.</p>
         </div>
-          <MentionsBas />
+          <MentionsBas note={note} />
       </div>
     </footer>
   );

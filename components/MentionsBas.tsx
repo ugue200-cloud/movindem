@@ -4,11 +4,12 @@ import { CONSERVATION, COURRIER, EDITEUR, EMAIL, HEBERGEUR, MEDIATEUR } from "..
 const suite = (lignes: [string, string | null][]) => lignes.filter(([, v]) => v).map(([l, v]) => `${l} : ${v}`).join(" · ");
 
 /** Deux liens discrets, chacun ouvre une petite fenêtre sans quitter la page. Ne décrit que ce que le site fait (voir lib/envoi.ts). */
-export function MentionsBas() {
+export function MentionsBas({ note }: { note?: string }) {
   return (
     <div data-nosnippet className="w-full text-[11px] opacity-80">
       <button type="button" popoverTarget="mentions" className="py-2 pr-4 hover:underline">Mentions légales</button>
       <button type="button" popoverTarget="confidentialite" className="py-2 pr-4 hover:underline">Confidentialité</button>
+      {note && <span className="inline-block py-2">{note}</span>}
       <FenetreLegale id="mentions" titre="Mentions légales">
         <p>{suite(EDITEUR)}</p>
         <p>{EMAIL}</p>
