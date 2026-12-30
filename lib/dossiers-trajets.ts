@@ -2,8 +2,6 @@
 // Tarifs et délais : sites officiels des villes, relevés en décembre 2026. Ne rien ajouter sans source.
 export type Dossier = {
   misAJour: string;
-  /** Délais de stationnement, si la fiche de la ville ne les donne pas encore. */
-  delais?: [depart: string, arrivee: string];
   intro: string[];
   /** Trajets vers le Sud : fond sable et soleil derrière la photo. */
   soleil?: true;
@@ -89,7 +87,6 @@ export const DOSSIERS: Record<string, Dossier> = {
   },
   "paris-marseille": {
     misAJour: "2026-12-30",
-    delais: ["15 jours avant", "15 jours avant"],
     intro: [
       "La lumière du Sud et la mer toute proche font rêver en vacances. Vous, vous allez y vivre.",
       "Il reste 775 km à organiser. Le camion charge à Paris et livre au plus tôt le lendemain. Avant de fixer un prix, nous regardons les deux adresses avec vous, en visio.",

@@ -18,7 +18,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
   const nom = `${de.nom} – ${vers.nom}`, url = `${SITE_URL}/trajet/${t.slug}`;
   const photo = (l: number) => `/images/trajets/${d.photo.nom}-${l}.webp`;
   const fil = [["Accueil", "/"], ["Longue distance", "/services/longue-distance"], [nom, `/trajet/${t.slug}`]];
-  const faits = [["Distance", `${t.km} km`], ["Route", t.route], ["En voiture, sans trafic", `${t.duree} environ`], [`Place à ${de.nom}`, d.delais?.[0] ?? de.delai.split(",")[0]], [`Place à ${vers.nom}`, d.delais?.[1] ?? vers.delai.split(",")[0]]];
+  const faits = [["Distance", `${t.km} km`], ["Route", t.route], ["En voiture, sans trafic", `${t.duree} environ`], [`Place à ${de.nom}`, de.delai.split(",")[0]], [`Place à ${vers.nom}`, vers.delai.split(",")[0]]];
   return (
     <main className={`${serif.variable} min-h-screen bg-white text-[1.0625rem] leading-[1.7] text-slate-700`}>
       <JsonLd data={{

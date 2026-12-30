@@ -78,19 +78,19 @@ export const VILLES: Ville[] = [
       "Marseille est une ville de collines. Entre le Panier, la Plaine ou Notre-Dame-du-Mont, le camion ne peut pas toujours s'arrêter devant la porte, et les immeubles anciens « trois fenêtres » ont souvent un escalier étroit sans ascenseur.",
       "Dans les quartiers sud et les résidences, la difficulté est ailleurs : portails, barrières de copropriété et distance entre le parking et l'entrée.",
     ],
-    delai: "À confirmer avec la mairie",
+    delai: "15 jours avant, au minimum",
     regles: [
-      "La Ville ne publie pas de délai propre aux déménagements. Pour des travaux sur la voie publique, elle demande un dossier complet 20 jours avant : c'est un repère prudent.",
+      "La demande se fait en ligne. Elle doit arriver complète 15 jours avant la date du déménagement.",
       "Elle indique que ses arrêtés et autorisations sont gratuits.",
       "L'affichage de l'arrêté et la mise en place de l'emplacement sont à la charge du demandeur.",
     ],
-    source: { label: "Ville de Marseille", url: "https://formulaires.mes-demarches.marseille.fr/autorisation-sur-la-voie-publique/travaux/" },
+    source: { label: "Ville de Marseille", url: "https://formulaires.mes-demarches.marseille.fr/autorisation-sur-la-voie-publique/demenagement/" },
     conseils: [
       { titre: "Comptez les marches", texte: "Dans un immeuble sans ascenseur, le nombre d'étages et la largeur du palier décident de la taille de l'équipe." },
       { titre: "Vérifiez le vent", texte: "Les jours de fort mistral, un monte-meuble peut devoir rester à l'arrêt. Mieux vaut garder un peu de souplesse sur la date." },
     ],
     faq: [
-      { q: "Comment réserver une place pour le camion à Marseille ?", r: "Contactez la mairie dès que la date est connue, car aucun délai précis n'est publié pour les déménagements." },
+      { q: "Comment réserver une place pour le camion à Marseille ?", r: "Faites la demande en ligne sur le site de la Ville, au moins 15 jours avant. L'autorisation est gratuite. Pour une rue piétonne, la démarche est différente." },
       { q: "Mon immeuble n'a pas d'ascenseur, est-ce un problème ?", r: "Non, mais il faut le dire dès la demande de devis. Selon l'étage et la façade, on choisit entre le portage par l'escalier et le monte-meuble." },
     ],
     voisines: ["nice", "lyon", "toulouse"],
