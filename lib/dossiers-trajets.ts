@@ -3,8 +3,8 @@
 export type Dossier = {
   misAJour: string;
   intro: string[];
-  /** Trajets vers le Sud : fond sable et soleil derrière la photo. */
-  soleil?: true;
+  /** Touche de couleur et décor derrière la photo. Sans ambiance, la page reste blanche. */
+  ambiance?: "soleil" | "plage";
   photo: { nom: string; alt: string; largeur: number; hauteur: number };
   etapes: { quand: string; titre: string; texte: string }[];
   villes: { titre: string; textes: string[]; faits: [libelle: string, valeur: string][]; source: { label: string; url: string } }[];
@@ -91,7 +91,7 @@ export const DOSSIERS: Record<string, Dossier> = {
       "La lumière du Sud et la mer toute proche font rêver en vacances. Vous, vous allez y vivre.",
       "Il reste 775 km à organiser. Le camion charge à Paris et livre au plus tôt le lendemain. Avant de fixer un prix, nous regardons les deux adresses avec vous, en visio.",
     ],
-    soleil: true,
+    ambiance: "soleil",
     photo: { nom: "pause-cartons-movindem", alt: "Un couple souriant fait une pause et regarde un téléphone, entouré de cartons MOVINDEM", largeur: 1400, hauteur: 933 },
     etapes: [
       { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez le logement de départ, puis l'accès à Marseille : pente, largeur de la rue, escalier, distance jusqu'à la porte." },
@@ -154,6 +154,77 @@ export const DOSSIERS: Record<string, Dossier> = {
       { q: "Le stationnement du camion est-il payant à Marseille ?", r: "La Ville délivre ses autorisations gratuitement. La pose des panneaux et l'affichage restent à la charge du demandeur." },
       { q: "Quelle période éviter pour ce trajet ?", r: "Les week-ends de juillet et d'août, quand la vallée du Rhône est saturée. Les fins de mois sont aussi plus demandées." },
       { q: "Peut-on livrer dans une rue piétonne de Marseille ?", r: "Oui, avec une demande d'accès à part. La Ville étudie aussi le poids du véhicule, car certaines rues piétonnes ne supportent pas un camion lourd." },
+    ],
+  },
+  "paris-bordeaux": {
+    misAJour: "2026-12-30",
+    ambiance: "plage",
+    intro: [
+      "La pierre blonde, les quais, l'océan tout près : Bordeaux donne envie de poser ses cartons. L'A10 y mène presque tout droit.",
+      "Reste à choisir le bon camion et à préparer la bonne rue. Nous regardons les deux adresses avec vous, en visio, avant de fixer un prix.",
+    ],
+    photo: { nom: "deux-demenageurs-movindem", alt: "Deux déménageurs portent des cartons MOVINDEM dans une pièce lumineuse aux fenêtres arrondies", largeur: 1247, hauteur: 832 },
+    etapes: [
+      { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez vos meubles et vos deux accès. C'est aussi le moment de choisir entre un camion pour vous seul et un transport partagé." },
+      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. Le camion peut ensuite charger entre 7 h et 20 h." },
+      { quand: "Onze jours avant, au minimum", titre: "La place à Bordeaux", texte: "La demande est gratuite. Précisez si la rue est piétonne ou longée par le tramway : la démarche change." },
+      { quand: "Jour du départ", titre: "Le chargement", texte: "Protection des parties communes, démontage, derniers cartons, puis l'A10 par Orléans, Tours et Poitiers." },
+      { quand: "Lendemain, le plus souvent", titre: "La livraison", texte: "Avec un camion dédié, la date est fixée avec vous. En groupage, elle se situe dans une période convenue d'avance." },
+    ],
+    villes: [
+      {
+        titre: "Dire au revoir à Paris",
+        textes: [
+          "Un départ vers l'Atlantique est une bonne occasion de trier. La cave, le balcon et le haut des placards prennent plus de place qu'on ne le croit, et chaque mètre cube compte dans le devis.",
+          "Signalez aussi ce qui ne passe pas par l'escalier. Un monte-meuble se prévoit en même temps que la place du camion.",
+        ],
+        faits: [
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Monte-meuble", "Interdit sans autorisation"],
+        ],
+        source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
+      },
+      {
+        titre: "Poser ses cartons à Bordeaux",
+        textes: [
+          "Dans le centre, les immeubles en pierre ont de beaux escaliers, mais rarement de grands ascenseurs. Dans une échoppe, tout se passe de plain-pied : c'est le couloir qu'il faut mesurer.",
+          "En secteur piéton, il faut une carte d'accès, à retirer à la Cité municipale. Si le tramway passe dans votre rue, le réseau TBM doit aussi être prévenu.",
+        ],
+        faits: [
+          ["Demande de stationnement", "Gratuite"],
+          ["Rue payante", "Le stationnement reste dû"],
+          ["Panneaux", "Installés 24 à 48 heures avant"],
+          ["Secteur piéton", "Carte d'accès obligatoire"],
+        ],
+        source: { label: "Ville de Bordeaux, relevé en décembre 2026", url: "https://www.bordeaux.fr/le-stationnement-pour-un-demenagement-a-bordeaux" },
+      },
+    ],
+    duree: {
+      titre: "Camion dédié ou transport partagé ?",
+      textes: [
+        "Paris – Bordeaux se prête bien au groupage : vos meubles voyagent avec ceux d'autres clients, et vous ne payez que votre part du camion. C'est intéressant pour un studio ou quelques meubles, si vos dates sont souples.",
+        "Pour un logement entier ou une remise de clés à date fixe, choisissez un camion dédié. En voiture, la route prend environ six heures sans trafic. Un poids lourd met plus longtemps, avec une pause de 45 minutes après 4 h 30 de conduite.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "Vélos, jardin et bonnes bouteilles",
+      intro: "Une nouvelle vie près de l'océan amène souvent un jardin, des vélos ou des planches. Dites-le pendant la visio : ces objets prennent plus de place qu'un carton.",
+      points: [
+        { titre: "Les vélos et les planches", texte: "Dégonflez un peu les pneus et tournez le guidon. Une planche voyage dans sa housse, à plat, sans rien posé dessus." },
+        { titre: "Le mobilier de jardin", texte: "Nettoyez-le et démontez-le avant le départ. Videz les pots trop lourds, ou transportez-les à part." },
+        { titre: "La cave à vin", texte: "Comptez les bouteilles et signalez celles qui ont de la valeur. Le vin craint la chaleur et les secousses : évitez les jours de forte chaleur." },
+      ],
+    },
+    liens: [["Emballage et formules", "/services/emballage"], ["Transport de piano", "/pianos"]],
+    faq: [
+      { q: "Le groupage est-il intéressant entre Paris et Bordeaux ?", r: "Oui, si vous avez peu de meubles et des dates souples. Votre volume partage alors le camion avec d'autres clients." },
+      { q: "Combien coûte un déménagement de Paris à Bordeaux ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et du choix entre camion dédié et groupage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "La place du camion est-elle payante à Bordeaux ?", r: "La demande est gratuite. Si la rue est payante, il faut tout de même régler le stationnement pendant l'opération." },
+      { q: "Peut-on livrer dans le secteur piéton de Bordeaux ?", r: "Oui. Il faut le signaler dans la demande, puis retirer une carte d'accès à la Cité municipale." },
+      { q: "Quand faut-il réserver ?", r: "Dès que votre date est connue, surtout pour l'été et les fins de mois. Gardez au moins quinze jours pour la demande à Paris et onze pour celle de Bordeaux." },
     ],
   },
 };

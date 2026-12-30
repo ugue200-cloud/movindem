@@ -12,10 +12,26 @@ const titre = "font-medium tracking-[-0.015em] text-[#0A1F4D] [font-family:var(-
 const titre2 = `${titre} text-[2.1rem] leading-[1.12] sm:text-[2.75rem]`;
 const lien = "underline decoration-[#FF5500] decoration-2 underline-offset-[6px] transition-colors hover:text-[#0038A8]";
 
+const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" } };
+
+/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique. */
+function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
+  if (ambiance === "soleil") return <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 240 300" className="absolute -right-3 -top-[4.6rem] w-36 rotate-[14deg] lg:-right-16 lg:-top-28 lg:w-64">
+      <path d="M118 0h4v300h-4z" fill="#8A6A43" />
+      <path d="M0 124C0 52 54 10 120 10s120 42 120 114q-24-14-48 0-24-14-48 0-24-14-48 0-24-14-48 0-24-14-48 0Z" fill="#2B86C5" />
+      <path d="M48 124c2-52 30-94 72-114 42 20 70 62 72 114q-24-14-48 0-24-14-48 0-24-14-48 0Z" fill="#fff" />
+      <path d="M96 124c0-46 8-88 24-114 16 26 24 68 24 114q-24-14-48 0Z" fill="#FFCB45" />
+    </svg>
+  );
+}
+
 /** Présentation sobre des trajets, façon revue : une photo, des filets fins, aucune animation. */
 export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { href: string; label: string }[] }) {
   const de = ville(t.de)!, vers = ville(t.vers)!;
   const nom = `${de.nom} – ${vers.nom}`, url = `${SITE_URL}/trajet/${t.slug}`;
+  const ambiance = d.ambiance && AMBIANCES[d.ambiance];
   const photo = (l: number) => `/images/trajets/${d.photo.nom}-${l}.webp`;
   const fil = [["Accueil", "/"], ["Longue distance", "/services/longue-distance"], [nom, `/trajet/${t.slug}`]];
   const faits = [["Distance", `${t.km} km`], ["Route", t.route], ["En voiture, sans trafic", `${t.duree} environ`], [`Place à ${de.nom}`, de.delai.split(",")[0]], [`Place à ${vers.nom}`, vers.delai.split(",")[0]]];
@@ -31,7 +47,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
       }} />
       <EnTete />
 
-      <div className={d.soleil ? "overflow-hidden bg-gradient-to-b from-[#FFF3DA] to-white" : undefined}>
+      <div className={ambiance && `overflow-hidden bg-gradient-to-b to-white ${ambiance.haut}`}>
       <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:py-12">
         <div>
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600"><Link href="/" className="hover:underline">Accueil</Link> › <Link href="/services/longue-distance" className="hover:underline">Longue distance</Link> › <span aria-current="page">{nom}</span></nav>
@@ -42,8 +58,8 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <div className="relative">
-        {d.soleil && <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />}
+        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : ""}`}>
+        {d.ambiance && <Decor ambiance={d.ambiance} />}
         <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="relative h-auto w-full" />
         </div>
       </section>
@@ -67,7 +83,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
         </ol>
       </section>
 
-      <section className={`${d.soleil ? "bg-[#FFF7E8]" : "bg-[#F3F6FB]"} py-16 lg:py-24`}>
+      <section className={`${ambiance?.villes ?? "bg-[#F3F6FB]"} py-16 lg:py-24`}>
         <div className="mx-auto grid max-w-6xl gap-16 px-4 lg:grid-cols-2 lg:gap-20">
           {d.villes.map((v, i) => (
             <div key={v.titre} className="flex flex-col">
