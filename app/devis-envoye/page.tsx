@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BoutonTelephone } from "../../components/BoutonTelephone";
 
 export default function DevisEnvoyePage() {
   return (
@@ -33,12 +34,7 @@ export default function DevisEnvoyePage() {
           >
             Retour &#224; l&apos;accueil
           </Link>
-          <a
-            href="tel:+33186760764"
-            className="rounded-xl border-2 border-[#E11D2E] px-6 py-3 text-sm font-extrabold text-[#E11D2E] transition hover:bg-[#E11D2E] hover:text-white"
-          >
-            01 86 76 07 64
-          </a>
+          <BoutonTelephone className="mx-auto border-2 border-[#0038A8] text-[#0038A8] hover:bg-[#0038A8] hover:text-white sm:mx-0" />
         </div>
       </div>
     </main>

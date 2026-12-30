@@ -1,8 +1,8 @@
 export { GRANDES_VILLES, VILLES, ville, villeHref } from "./villes";
 export { TRAJETS, trajet } from "./trajets";
 export const SITE_URL = "https://movindem.fr";
-export const PHONE_DISPLAY = "01 86 76 07 64";
-export const PHONE_HREF = "tel:+33186760764";
+/** Vrai numéro à mettre ici plus tard, par exemple "tel:+33…". null = pas encore de ligne : aucune icône n'appelle. */
+export const TELEPHONE_LIEN: string | null = null;
 export const CORE_SERVICES = [
   { href: "/services/longue-distance", label: "Déménagement longue distance" },
   { href: "/services/transfert-administratif", label: "Transfert de bureaux" },

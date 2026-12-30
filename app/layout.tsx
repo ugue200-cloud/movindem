@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
 import "./globals.css";
+import { BulleTelephone } from "../components/BulleTelephone";
 import { JsonLd } from "@/components/JsonLd";
 import { RESEAUX } from "@/lib/reseaux";
 
@@ -46,7 +47,6 @@ const movindemGraph = {
       url: "https://movindem.fr",
       logo: "https://movindem.fr/logo.png",
       email: "contactmovindem.fr@gmail.com",
-      telephone: "+33186760764",
       description: "MOVINDEM est une entreprise française de déménagement pour particuliers et entreprises.",
       disambiguatingDescription: "Entreprise de déménagement (movindem.fr), sans lien avec les sites ou sociétés au nom proche comme Movidem.",
       areaServed: [
@@ -97,6 +97,7 @@ export default function RootLayout({
       >
         <JsonLd data={movindemGraph} />
         {children}
+        <BulleTelephone />
       </body>
     </html>
   );

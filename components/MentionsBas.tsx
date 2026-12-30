@@ -1,6 +1,5 @@
 import { FenetreLegale } from "./FenetreLegale";
 import { CONSERVATION, COURRIER, EDITEUR, EMAIL, HEBERGEUR, MEDIATEUR } from "../lib/editeur";
-import { PHONE_DISPLAY } from "../lib/seo-data";
 
 const suite = (lignes: [string, string | null][]) => lignes.filter(([, v]) => v).map(([l, v]) => `${l} : ${v}`).join(" · ");
 
@@ -12,7 +11,7 @@ export function MentionsBas() {
       <button type="button" popoverTarget="confidentialite" className="py-2 pr-4 hover:underline">Confidentialité</button>
       <FenetreLegale id="mentions" titre="Mentions légales">
         <p>{suite(EDITEUR)}</p>
-        <p>{PHONE_DISPLAY} · {EMAIL}</p>
+        <p>{EMAIL}</p>
         <p>Courrier et réclamations : {COURRIER}</p>
         <p>Hébergeur : {HEBERGEUR.map(([, v]) => v).filter(Boolean).join(", ")}</p>
         <p>Médiateur de la consommation : {MEDIATEUR.nom}, {MEDIATEUR.adresse}</p>

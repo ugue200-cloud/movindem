@@ -1,7 +1,7 @@
 import { MentionsBas } from "./MentionsBas";
 import Link from "next/link";
 import { ReseauxSociaux } from "./ReseauxSociaux";
-import { PHONE_DISPLAY, PHONE_HREF } from "../lib/seo-data";
+import { BoutonTelephone } from "./BoutonTelephone";
 
 const PARTENAIRES = [
   { nom: "Crédit Agricole", src: "/web/logos/credit-agricole.svg" },
@@ -45,7 +45,7 @@ export function BandeauBas() {
           <Link href="/demenagement-paris-ile-de-france" className="py-2 hover:underline">Déménagement Paris &amp; Île-de-France</Link>
           <Link href="/conseils" className="py-2 hover:underline">Conseils</Link>
           <a href="https://pro.movindem.fr/devenir-partenaire" className="py-2 hover:underline">Espace Déménageurs</a>
-          <a href={PHONE_HREF} className="py-2 font-bold hover:underline">{PHONE_DISPLAY}</a>
+          <BoutonTelephone className="border border-white/50 hover:bg-white hover:text-[#0038A8]" />
           <p className="py-2 md:ml-auto">© 2026 MOVINDEM. Tous droits réservés.</p>
         </div>
           <MentionsBas />

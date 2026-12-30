@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BandeauBas } from "../components/BandeauBas";
+import { BoutonTelephone } from "../components/BoutonTelephone";
 import { EnTete } from "../components/EnTete";
 import { FormulaireDevis } from "../components/FormulaireDevis";
 import { JsonLd } from "../components/JsonLd";
@@ -215,11 +216,11 @@ export default function Home() {
             <p className="mt-3 font-semibold">Paiement en ligne ou par carte. contactmovindem.fr@gmail.com</p>
             <a href="#devis" className="mt-6 inline-block rounded-xl bg-[#0A1F4D] px-6 py-3.5 text-lg font-extrabold text-white hover:bg-[#0038A8]">Demander mon devis gratuit</a>
           </div>
-          <dl className="space-y-3">
-            {[["Service commercial", "01 86 76 07 64"], ["Équipes et planning", "01 86 76 07 65"], ["Sinistres et assurance", "01 86 76 07 66"]].map(([a, b]) => (
-              <div key={a}><dt className="text-sm font-semibold">{a}</dt><dd className="text-2xl font-extrabold"><a href={`tel:+33${b.replaceAll(" ", "").slice(1)}`} className="hover:underline">{b}</a></dd></div>
+          <ul className="space-y-3">
+            {["Service commercial", "Équipes et planning", "Sinistres et assurance"].map((a) => (
+              <li key={a} className="flex items-center gap-3 text-lg font-extrabold"><BoutonTelephone libelle={`Téléphone, ${a.toLowerCase()}`} className="bg-[#0A1F4D] text-white hover:bg-[#0038A8]" />{a}</li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
 

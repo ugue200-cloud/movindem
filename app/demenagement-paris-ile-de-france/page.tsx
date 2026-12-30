@@ -1,4 +1,5 @@
 import { ReseauxSociaux } from "@/components/ReseauxSociaux";
+import { BoutonTelephone } from "../../components/BoutonTelephone";
 import { EnTete } from "../../components/EnTete";
 import { JsonLd } from "../../components/JsonLd";
 import type { Metadata } from "next";
@@ -64,12 +65,7 @@ export default function DemenagementParisIleDeFrancePage() {
               >
                 Demander mon devis gratuit
               </Link>
-              <a
-                href="tel:+33186760764"
-                className="rounded-xl border-2 border-[#0038A8] px-6 py-3.5 text-sm font-extrabold text-[#0038A8] transition hover:bg-[#0038A8] hover:text-white"
-              >
-                01 86 76 07 64
-              </a>
+              <BoutonTelephone className="border-2 border-[#0038A8] text-[#0038A8] hover:bg-[#0038A8] hover:text-white" />
             </div>
           </div>
 
@@ -155,9 +151,7 @@ export default function DemenagementParisIleDeFrancePage() {
             <Link href="/" className="text-xs font-extrabold hover:text-white">
               Formulaire de devis
             </Link>
-            <a href="tel:+33186760764" className="text-xs font-extrabold text-amber-400">
-              01 86 76 07 64
-            </a>
+            <BoutonTelephone className="text-amber-400 hover:bg-white/10" />
           </div>
         </div>
         <div className="mx-auto max-w-6xl"><MentionsBas /></div>

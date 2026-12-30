@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
-import { CORE_SERVICES, GRANDES_VILLES, TRAJETS, VILLES, PHONE_DISPLAY, PHONE_HREF, ville, villeHref } from "../lib/seo-data";
+import { BoutonTelephone } from "./BoutonTelephone";
+import { CORE_SERVICES, GRANDES_VILLES, TRAJETS, VILLES, ville, villeHref } from "../lib/seo-data";
 export function SeoQuickLinks() {
   return (
     <section aria-label="Accès rapides MOVINDEM" className="border-t border-slate-200 bg-slate-50 py-12">
@@ -9,7 +10,7 @@ export function SeoQuickLinks() {
             <p className="text-xs font-extrabold uppercase tracking-wider text-amber-600">Couverture France entière</p>
             <h2 className="text-2xl font-extrabold text-slate-900">Un interlocuteur unique, zéro revente de numéro</h2>
           </div>
-          <a href={PHONE_HREF} className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-bold text-white">Ligne directe : {PHONE_DISPLAY}</a>
+          <BoutonTelephone className="bg-slate-900 text-white hover:bg-[#0038A8]" />
         </div>
         <div>
           <h3 className="text-lg font-extrabold text-slate-900">Nous intervenons dans toutes les grandes villes de France</h3>

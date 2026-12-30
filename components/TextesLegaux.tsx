@@ -1,5 +1,4 @@
 import { CONSERVATION, COURRIER, EMAIL, MEDIATEUR } from "../lib/editeur";
-import { PHONE_DISPLAY } from "../lib/seo-data";
 
 // Chargé seulement à l'ouverture de la fenêtre (voir FenetreLegale) : ce texte n'alourdit ni ne répète les pages du site.
 // Ne décrire que ce que MOVINDEM fait vraiment. Relu le 30/12/2026 : L224-63, L221-28, L223-1, médiation, conciliateur et LCEN contrôlés sur des sources en ligne ; les autres articles restent à faire relire.
@@ -36,11 +35,10 @@ const MENTIONS: Rubrique[] = [
   ]],
   ["Une réclamation ou un désaccord", [
     "Un problème ? Parlons-en d'abord. Une simple discussion suffit souvent à trouver une solution.",
-    <><strong>1. Par téléphone.</strong> Appelez le {PHONE_DISPLAY}. Un conseiller ou notre secrétariat vous écoute et cherche une solution avec vous.</>,
-    <><strong>2. Par e-mail.</strong> Écrivez à {EMAIL} avec votre nom, la date du déménagement, le numéro du devis et vos photos. Chacun garde ainsi une trace écrite des échanges.</>,
-    <><strong>3. Par courrier recommandé.</strong> Vous pouvez l&apos;envoyer à tout moment, même le week-end ou quand nous ne sommes pas joignables : {COURRIER}. Pour un dégât ou un objet manquant, respectez le délai indiqué à la rubrique 3, même si une discussion est en cours.</>,
-    <><strong>4. Avec le médiateur de la consommation.</strong> MOVINDEM a choisi l&apos;{MEDIATEUR.nom}. Ce service est gratuit pour les particuliers, après une réclamation écrite restée sans solution et dans l&apos;année qui la suit : {MEDIATEUR.adresse}, <Lien href={MEDIATEUR.site}>{MEDIATEUR.site.replace("https://www.", "")}</Lien> (articles L611-1 et suivants du Code de la consommation).</>,
-    <><strong>5. Avec un conciliateur de justice.</strong> Cette personne neutre aide aussi les deux parties à se mettre d&apos;accord. C&apos;est gratuit et ouvert à tous, dès maintenant (décret n° 78-381 du 20 mars 1978) : <Lien href="https://www.conciliateurs.fr">conciliateurs.fr</Lien>.</>,
+    <><strong>1. Par e-mail.</strong> Écrivez à {EMAIL} avec votre nom, la date du déménagement, le numéro du devis et vos photos. Chacun garde ainsi une trace écrite des échanges.</>,
+    <><strong>2. Par courrier recommandé.</strong> Vous pouvez l&apos;envoyer à tout moment, même le week-end ou quand nous ne sommes pas joignables : {COURRIER}. Pour un dégât ou un objet manquant, respectez le délai indiqué à la rubrique 3, même si une discussion est en cours.</>,
+    <><strong>3. Avec le médiateur de la consommation.</strong> MOVINDEM a choisi l&apos;{MEDIATEUR.nom}. Ce service est gratuit pour les particuliers, après une réclamation écrite restée sans solution et dans l&apos;année qui la suit : {MEDIATEUR.adresse}, <Lien href={MEDIATEUR.site}>{MEDIATEUR.site.replace("https://www.", "")}</Lien> (articles L611-1 et suivants du Code de la consommation).</>,
+    <><strong>4. Avec un conciliateur de justice.</strong> Cette personne neutre aide aussi les deux parties à se mettre d&apos;accord. C&apos;est gratuit et ouvert à tous, dès maintenant (décret n° 78-381 du 20 mars 1978) : <Lien href="https://www.conciliateurs.fr">conciliateurs.fr</Lien>.</>,
   ]],
   ["Appels téléphoniques", [
     "Nous appelons pour répondre à votre demande ou pour suivre votre déménagement. Laisser votre numéro pour un devis ne vaut pas accord pour recevoir d'autres offres commerciales par téléphone (article L223-1 du Code de la consommation).",
@@ -69,7 +67,7 @@ const MENTIONS: Rubrique[] = [
 
 const CONFIDENTIALITE: Rubrique[] = [
   ["Qui est responsable de vos données", [
-    <>MOVINDEM, éditeur de ce site. Pour toute question : {EMAIL} ou {PHONE_DISPLAY}. Ces règles suivent le Règlement général sur la protection des données (RGPD, règlement UE 2016/679) et la loi Informatique et Libertés n° 78-17 du 6 janvier 1978.</>,
+    <>MOVINDEM, éditeur de ce site. Pour toute question : {EMAIL}. Ces règles suivent le Règlement général sur la protection des données (RGPD, règlement UE 2016/679) et la loi Informatique et Libertés n° 78-17 du 6 janvier 1978.</>,
   ]],
   ["Les informations demandées", [
     "Devis de déménagement : nom, prénom, téléphone, e-mail, adresses de départ et d'arrivée, logement, accès, date souhaitée, volume et liste de meubles si vous utilisez le calculateur.",
