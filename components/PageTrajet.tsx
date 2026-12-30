@@ -31,17 +31,17 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
       }} />
       <EnTete />
 
-      <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,1fr)_27.5rem] lg:gap-20 lg:py-10">
+      <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:py-12">
         <div>
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600"><Link href="/" className="hover:underline">Accueil</Link> › <Link href="/services/longue-distance" className="hover:underline">Longue distance</Link> › <span aria-current="page">{nom}</span></nav>
-          <h1 className={`${titre} mt-7 text-[clamp(2.6rem,12vw,3.4rem)] leading-[1.02] lg:mt-12 lg:text-[4.6rem]`}>Déménagement <span className="block whitespace-nowrap">{nom}</span></h1>
+          <h1 className={`${titre} mt-7 text-[clamp(2.6rem,12vw,3.4rem)] leading-[1.02] lg:mt-10 lg:text-[clamp(3.4rem,5vw,4.5rem)]`}>Déménagement <span className="block whitespace-nowrap">{nom}</span></h1>
           <div className="mt-6 max-w-[34rem] space-y-4 text-lg">{d.intro.map((x) => <p key={x}>{x}</p>)}</div>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/#devis" className="bg-[#0A1F4D] px-7 py-4 font-bold text-white transition-colors hover:bg-[#0038A8]">Demander mon devis gratuit</Link>
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 440px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="h-auto w-full" />
+        <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="h-auto w-full" />
       </section>
 
       <section aria-label="Le trajet en bref" className="mx-auto max-w-6xl px-4">

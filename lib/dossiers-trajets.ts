@@ -18,7 +18,7 @@ export const DOSSIERS: Record<string, Dossier> = {
       "Entre Paris et Lyon, la route n'est pas la partie la plus délicate. Tout se joue aux deux portes : un escalier haussmannien au départ, une rue en pente ou une cour étroite à l'arrivée.",
       "Nous étudions les deux adresses avec vous, en visio, avant de fixer un prix.",
     ],
-    photo: { nom: "emballage-appartement-parisien", alt: "Un déménageur en gants blancs emballe de la vaisselle dans un appartement haussmannien, à côté d'un carton MOVINDEM", largeur: 1200, hauteur: 1427 },
+    photo: { nom: "couple-cartons-movindem", alt: "Un couple souriant, assis devant un mur de cartons MOVINDEM dans un appartement vide", largeur: 1400, hauteur: 934 },
     etapes: [
       { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez les pièces, l'escalier, l'ascenseur et la rue. Le volume et les accès sont notés, puis le devis est établi." },
       { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. C'est le délai le plus long du trajet : il commande tout le calendrier." },
