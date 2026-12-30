@@ -4,7 +4,7 @@ import { BandeauBas } from "./BandeauBas";
 import { EnTete } from "./EnTete";
 import { JsonLd } from "./JsonLd";
 import { QuestionAnimee } from "./QuestionAnimee";
-import type { PageConseil as Page } from "../lib/pages-conseils";
+import { suites, type PageConseil as Page } from "../lib/pages-conseils";
 import { SITE_URL } from "../lib/seo-data";
 
 export const lien = "font-bold underline underline-offset-4";
@@ -85,7 +85,7 @@ export function PageConseil({ page, haut, liens, devis, moderne, appel, children
             <BoutonDevis href={devis} label={appel?.bouton} />
           </div>
           <p className="mt-10 font-bold">À lire aussi :</p>
-          <ul className="mt-1">{liens.map((l) => <li key={l.href}><Link href={l.href} className={`inline-block py-2 ${lien}`}>{l.label}</Link></li>)}</ul>
+          <ul className="mt-1">{[...liens, ...suites(page, liens)].map((l) => <li key={l.href}><Link href={l.href} className={`inline-block py-2 ${lien}`}>{l.label}</Link></li>)}</ul>
         </div>
       </section>
       <BandeauBas />

@@ -271,3 +271,20 @@ export const APPEL_NOUVEAU_DEPART = {
   texte: "Que vous changiez de région pour des raisons climatiques, économiques ou personnelles, MOVINDEM vous accompagne dans l'organisation de votre changement de domicile.",
   bouton: "Obtenir mon devis de déménagement",
 };
+
+const CLIMAT = ["demenager-pour-reduire-son-cout-de-vie", "demenager-apres-des-inondations", "demenager-pour-fuir-la-chaleur", "demenager-face-a-la-secheresse", "demenager-face-a-la-hausse-des-assurances"];
+const SUITES: Record<string, string[]> = {
+  ...Object.fromEntries(CLIMAT.map((c) => [c, CLIMAT.filter((x) => x !== c)])),
+  "quel-camion-pour-demenager": ["premier-demenagement", "mon-canape-va-t-il-passer"],
+  "preavis-et-etat-des-lieux": ["premier-demenagement", "demenager-avec-enfants"],
+  "trier-avant-de-demenager": ["mon-canape-va-t-il-passer", "demenager-avec-enfants"],
+  "erreurs-a-eviter": ["premier-demenagement", "mon-canape-va-t-il-passer"],
+  "apres-demenagement-demarches": ["demenager-avec-enfants", "demenager-face-a-la-hausse-des-assurances"],
+};
+/** Liens « À lire aussi » ajoutés à ceux de la page : même sujet, sans doublon. */
+export function suites(page: PageConseil, liens: { href: string; label: string }[]) {
+  const cibles = (SUITES[page.href.split("/").pop()!] ?? []).map((c) => `/conseils/${c}`);
+  return cibles
+    .filter((h) => !liens.some((l) => l.href === h))
+    .flatMap((h) => Object.values(PAGES_CONSEILS).filter((p) => p.href === h).map((p) => ({ href: h, label: p.titre })));
+}
