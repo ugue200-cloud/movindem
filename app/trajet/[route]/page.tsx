@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bloc, Liens, PageContenu } from "../../../components/PageContenu";
+import { PageTrajet } from "../../../components/PageTrajet";
+import { DOSSIERS } from "../../../lib/dossiers-trajets";
 import { TRAJETS, trajet, ville, villeHref } from "../../../lib/seo-data";
 
 type Props = { params: Promise<{ route: string }> };
@@ -18,6 +20,8 @@ export default async function RoutePage({ params }: Props) {
   const de = ville(t.de)!, vers = ville(t.vers)!;
   const nom = `${de.nom} – ${vers.nom}`;
   const autres = TRAJETS.filter((x) => x.slug !== t.slug && [x.de, x.vers].some((c) => c === t.vers || c === t.de)).slice(0, 5);
+  const dossier = DOSSIERS[t.slug];
+  if (dossier) return <PageTrajet t={t} d={dossier} autres={autres.map((x) => ({ href: `/trajet/${x.slug}`, label: `${ville(x.de)!.nom} – ${ville(x.vers)!.nom}` }))} />;
   return (
     <PageContenu surtitre="Déménagement longue distance" titre={`Déménagement ${nom}`} intro={t.texte} service="Déménagement longue distance" zone="France"
       fil={[{ nom: "Longue distance", href: "/services/longue-distance" }, { nom, href: `/trajet/${t.slug}` }]}>

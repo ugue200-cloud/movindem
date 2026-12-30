@@ -1,0 +1,128 @@
+import Link from "next/link";
+import { Newsreader } from "next/font/google";
+import { BandeauBas } from "./BandeauBas";
+import { EnTete } from "./EnTete";
+import { JsonLd } from "./JsonLd";
+import type { Dossier } from "../lib/dossiers-trajets";
+import { SITE_URL, ville, villeHref } from "../lib/seo-data";
+import type { Trajet } from "../lib/trajets";
+
+const serif = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-serif-trajet", display: "swap" });
+const titre = "font-medium tracking-[-0.015em] text-[#0A1F4D] [font-family:var(--font-serif-trajet),Georgia,serif]!";
+const titre2 = `${titre} text-[2.1rem] leading-[1.12] sm:text-[2.75rem]`;
+const lien = "underline decoration-[#FF5500] decoration-2 underline-offset-[6px] transition-colors hover:text-[#0038A8]";
+
+/** Présentation sobre des trajets, façon revue : une photo, des filets fins, aucune animation. */
+export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { href: string; label: string }[] }) {
+  const de = ville(t.de)!, vers = ville(t.vers)!;
+  const nom = `${de.nom} – ${vers.nom}`, url = `${SITE_URL}/trajet/${t.slug}`;
+  const photo = (l: number) => `/images/trajets/${d.photo.nom}-${l}.webp`;
+  const fil = [["Accueil", "/"], ["Longue distance", "/services/longue-distance"], [nom, `/trajet/${t.slug}`]];
+  const faits = [["Distance", `${t.km} km`], ["Route", t.route], ["En voiture, sans trafic", `${t.duree} environ`], [`Place à ${de.nom}`, de.delai.split(",")[0]], [`Place à ${vers.nom}`, vers.delai.split(",")[0]]];
+  return (
+    <main className={`${serif.variable} min-h-screen bg-white text-[1.0625rem] leading-[1.7] text-slate-700`}>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "BreadcrumbList", itemListElement: fil.map(([name, h], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${h}` })) },
+          { "@type": "Service", name: `Déménagement ${nom}`, serviceType: "Déménagement longue distance", provider: { "@id": `${SITE_URL}/#organization` }, areaServed: "France", url },
+          { "@type": "FAQPage", mainEntity: d.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.r } })) },
+        ],
+      }} />
+      <EnTete />
+
+      <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,1fr)_27.5rem] lg:gap-20 lg:py-10">
+        <div>
+          <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600"><Link href="/" className="hover:underline">Accueil</Link> › <Link href="/services/longue-distance" className="hover:underline">Longue distance</Link> › <span aria-current="page">{nom}</span></nav>
+          <h1 className={`${titre} mt-7 text-[clamp(2.6rem,12vw,3.4rem)] leading-[1.02] lg:mt-12 lg:text-[4.6rem]`}>Déménagement <span className="block whitespace-nowrap">{nom}</span></h1>
+          <div className="mt-6 max-w-[34rem] space-y-4 text-lg">{d.intro.map((x) => <p key={x}>{x}</p>)}</div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href="/#devis" className="bg-[#0A1F4D] px-7 py-4 font-bold text-white transition-colors hover:bg-[#0038A8]">Demander mon devis gratuit</Link>
+            <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
+          </div>
+        </div>
+        <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 440px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="h-auto w-full" />
+      </section>
+
+      <section aria-label="Le trajet en bref" className="mx-auto max-w-6xl px-4">
+        <dl className="grid grid-cols-2 border-y border-[#0A1F4D] lg:grid-cols-5 lg:divide-x lg:divide-slate-300">
+          {faits.map(([a, b], i) => <div key={a} className={`flex flex-col justify-between gap-1 py-5 pr-3 lg:px-5 lg:first:pl-0 ${i > 1 ? "border-t border-slate-300 lg:border-t-0" : ""}`}><dt className="text-sm leading-snug text-slate-600">{a}</dt><dd className={`${titre} text-2xl leading-tight`}>{b}</dd></div>)}
+        </dl>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-20 lg:py-24">
+        <h2 className={titre2}>Le calendrier, dans l&apos;ordre</h2>
+        <ol>
+          {d.etapes.map((e) => (
+            <li key={e.titre} className="grid gap-x-8 gap-y-1 border-t border-slate-300 py-6 first:border-t-0 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)] lg:first:pt-2">
+              <p className="text-base font-semibold text-[#B83D00]">{e.quand}</p>
+              <div><h3 className={`${titre} text-2xl leading-snug`}>{e.titre}</h3><p className="mt-1">{e.texte}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-[#F3F6FB] py-16 lg:py-24">
+        <div className="mx-auto grid max-w-6xl gap-16 px-4 lg:grid-cols-2 lg:gap-20">
+          {d.villes.map((v, i) => (
+            <div key={v.titre} className="flex flex-col">
+              <h2 className={titre2}>{v.titre}</h2>
+              <div className="mb-8 mt-5 space-y-4">{v.textes.map((x) => <p key={x}>{x}</p>)}</div>
+              <dl className="border-t border-[#0A1F4D] lg:mt-auto">
+                {v.faits.map(([a, b]) => <div key={a} className="grid gap-x-6 border-b border-slate-300 py-3 sm:grid-cols-2"><dt className="text-slate-600">{a}</dt><dd className="font-semibold text-[#0A1F4D]">{b}</dd></div>)}
+              </dl>
+              <p className="mt-4 text-sm">Source : <a href={v.source.url} className="underline underline-offset-4">{v.source.label}</a>. Vérifiez avant votre demande.</p>
+              <p className="mt-3"><Link href={villeHref(i ? vers : de)} className={`font-semibold text-[#0A1F4D] ${lien}`}>Déménager {(i ? vers : de).a}</Link></p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-20 lg:py-24">
+        <h2 className={titre2}>{d.duree.titre}</h2>
+        <div className="max-w-[42rem] space-y-4">
+          {d.duree.textes.map((x) => <p key={x}>{x}</p>)}
+          <p className="text-sm">Source : <a href={d.duree.source.url} className="underline underline-offset-4">{d.duree.source.label}</a>.</p>
+          <p className="pt-1"><Link href="/services/longue-distance" className={`font-semibold text-[#0A1F4D] ${lien}`}>Camion dédié ou groupage : comment choisir</Link></p>
+        </div>
+      </section>
+
+      <section className="bg-[#0A1F4D] py-16 text-[#D5DEF0] lg:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className={`${titre2} !text-white`}>{d.soin.titre}</h2>
+          <p className="mt-5 max-w-[42rem] text-lg">{d.soin.intro}</p>
+          <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
+            {d.soin.points.map((p) => <div key={p.titre} className="border-t border-white/40 pt-5"><h3 className={`${titre} text-2xl leading-snug !text-white`}>{p.titre}</h3><p className="mt-2">{p.texte}</p></div>)}
+          </div>
+          <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-semibold text-white">
+            <Link href="/pianos" className="py-1 underline decoration-[#FF8A3D] decoration-2 underline-offset-[6px]">Transport de piano</Link>
+            <Link href="/services/emballage" className="py-1 underline decoration-[#FF8A3D] decoration-2 underline-offset-[6px]">Emballage et formules</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-20 lg:py-24">
+        <h2 className={titre2}>Questions fréquentes</h2>
+        <div className="border-t border-[#0A1F4D]">
+          {d.faq.map((f) => (
+            <details key={f.q} className="group border-b border-slate-300">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-[#0A1F4D] [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" className="text-2xl font-normal leading-none text-[#B83D00] group-open:hidden">+</span><span aria-hidden="true" className="hidden text-2xl font-normal leading-none text-[#B83D00] group-open:inline">−</span></summary>
+              <p className="max-w-[42rem] pb-6">{f.r}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16 lg:pb-24">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-[#0A1F4D] pt-10">
+          <div className="max-w-[36rem]"><h2 className={titre2}>Parlons de votre départ</h2><p className="mt-3">Un conseiller regarde les deux adresses avec vous et prépare un devis gratuit, sans engagement.</p></div>
+          <Link href="/#devis" className="bg-[#0A1F4D] px-7 py-4 font-bold text-white transition-colors hover:bg-[#0038A8]">Demander mon devis gratuit</Link>
+        </div>
+        <p className="mt-12 font-semibold text-[#0A1F4D]">Autres trajets</p>
+        <ul className="mt-1 flex flex-wrap gap-x-8">{autres.map((a) => <li key={a.href}><Link href={a.href} className="inline-block py-2 underline underline-offset-4 hover:text-[#0038A8]">{a.label}</Link></li>)}</ul>
+        <p className="mt-6 text-sm text-slate-600">Distances et durées calculées avec OpenStreetMap. Mis à jour le <time dateTime={d.misAJour}>{new Date(`${d.misAJour}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</time>.</p>
+      </section>
+      <BandeauBas />
+    </main>
+  );
+}
