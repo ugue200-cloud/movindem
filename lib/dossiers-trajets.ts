@@ -4,7 +4,7 @@ export type Dossier = {
   misAJour: string;
   intro: string[];
   /** Touche de couleur et décor derrière la photo. Sans ambiance, la page reste blanche. */
-  ambiance?: "soleil" | "plage";
+  ambiance?: "soleil" | "plage" | "briques";
   photo: { nom: string; alt: string; largeur: number; hauteur: number };
   etapes: { quand: string; titre: string; texte: string }[];
   villes: { titre: string; textes: string[]; faits: [libelle: string, valeur: string][]; source: { label: string; url: string } }[];
@@ -18,13 +18,13 @@ export const DOSSIERS: Record<string, Dossier> = {
   "paris-lyon": {
     misAJour: "2026-12-30",
     intro: [
-      "Entre Paris et Lyon, la route n'est pas la partie la plus délicate. Tout se joue aux deux portes : un escalier haussmannien au départ, une rue en pente ou une cour étroite à l'arrivée.",
+      "Entre Paris et Lyon, la route n'est pas la partie la plus délicate. Tout se joue aux deux portes : un escalier haussmannien au départ, une rue en pente ou une cour étroite à l'arrivée.",
       "Nous étudions les deux adresses avec vous, en visio, avant de fixer un prix.",
     ],
     photo: { nom: "couple-cartons-movindem", alt: "Un couple souriant, assis devant un mur de cartons MOVINDEM dans un appartement vide", largeur: 1400, hauteur: 934 },
     etapes: [
       { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez les pièces, l'escalier, l'ascenseur et la rue. Le volume et les accès sont notés, puis le devis est établi." },
-      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. C'est le délai le plus long du trajet : il commande tout le calendrier." },
+      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. C'est le délai le plus long du trajet : il commande tout le calendrier." },
       { quand: "Une semaine avant, au minimum", titre: "La place à Lyon", texte: "La réservation et le paiement se font aussi en ligne. La Ville installe le panneau d'interdiction de stationner." },
       { quand: "Premier jour", titre: "Le chargement", texte: "Protection des parties communes, démontage, emballage des dernières pièces, puis départ par l'A6." },
       { quand: "Deuxième jour", titre: "La livraison", texte: "Chaque carton rejoint sa pièce. Vous vérifiez les meubles avec l'équipe avant de signer le bon de livraison." },
@@ -37,9 +37,9 @@ export const DOSSIERS: Record<string, Dossier> = {
           "Prévenez le gardien ou le syndic dès que la date est fixée. Certains règlements imposent des horaires et la protection de l'ascenseur ou du tapis d'escalier.",
         ],
         faits: [
-          ["Horaires autorisés", "De 7 h à 20 h"],
-          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
-          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
           ["Monte-meuble", "Interdit sans autorisation"],
         ],
         source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
@@ -51,8 +51,8 @@ export const DOSSIERS: Record<string, Dossier> = {
           "À la Part-Dieu, à Gerland ou à Confluence, l'accès est souvent plus simple. La place du camion reste à réserver.",
         ],
         faits: [
-          ["Tarif affiché", "69 € pour un ou deux jours"],
-          ["Longueur réservée", "20 mètres"],
+          ["Tarif affiché", "69 € pour un ou deux jours"],
+          ["Longueur réservée", "20 mètres"],
           ["Panneaux", "Posés par la Ville"],
           ["Le jour même", "Copie de l'arrêté derrière le pare-brise"],
         ],
@@ -60,16 +60,16 @@ export const DOSSIERS: Record<string, Dossier> = {
       },
     ],
     duree: {
-      titre: "Un jour ou deux ?",
+      titre: "Un jour ou deux ?",
       textes: [
-        "En voiture, comptez environ cinq heures sans trafic. Un camion roule moins vite. Au-dessus de 3,5 tonnes, son conducteur doit aussi s'arrêter 45 minutes après 4 h 30 de conduite, et ne pas dépasser en principe 9 heures de conduite par jour.",
+        "En voiture, comptez environ cinq heures sans trafic. Un camion roule moins vite. Au-dessus de 3,5 tonnes, son conducteur doit aussi s'arrêter 45 minutes après 4 h 30 de conduite, et ne pas dépasser en principe 9 heures de conduite par jour.",
         "Un studio aux accès faciles peut être livré le soir même. Pour un appartement familial, deux jours évitent de décharger dans la fatigue, à la nuit tombée.",
       ],
       source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
     },
     soin: {
       titre: "Livres, œuvres et instruments",
-      intro: "Une bibliothèque, un tableau ou un piano ne se transportent pas comme un meuble ordinaire. Signalez-les pendant la visio : l'emballage et le temps nécessaires seront prévus dans le devis.",
+      intro: "Une bibliothèque, un tableau ou un piano ne se transportent pas comme un meuble ordinaire. Signalez-les pendant la visio : l'emballage et le temps nécessaires seront prévus dans le devis.",
       points: [
         { titre: "Les livres", texte: "Rangez-les debout ou à plat, dans de petits cartons. Un grand carton de livres devient impossible à porter et finit par céder." },
         { titre: "Les œuvres et les objets de valeur", texte: "Photographiez chaque pièce et déclarez sa valeur à part avant de signer. Gardez les factures et les certificats avec vous." },
@@ -78,23 +78,23 @@ export const DOSSIERS: Record<string, Dossier> = {
     },
     liens: [["Transport de piano", "/pianos"], ["Emballage et formules", "/services/emballage"]],
     faq: [
-      { q: "Peut-on charger à Paris et livrer à Lyon le même jour ?", r: "Pour un petit volume et des accès faciles, c'est envisageable. Pour un appartement familial, mieux vaut compter deux jours." },
-      { q: "Combien coûte un déménagement de Paris à Lyon ?", r: "Le prix dépend du volume, des étages, de l'accès au camion, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
-      { q: "Quelle place réserver en premier ?", r: "Celle de Paris. La Ville demande au moins quinze jours, contre une semaine à Lyon." },
-      { q: "Le groupage convient-il à ce trajet ?", r: "Oui, si vous avez peu de meubles et des dates souples. Votre volume partage alors le camion avec d'autres clients, et la livraison se fait sur une période plutôt qu'à une date précise." },
-      { q: "Faut-il être présent aux deux adresses ?", r: "Oui, vous ou une personne de confiance. Il faut montrer les accès au départ, puis vérifier les meubles à l'arrivée et noter tout dégât sur le bon de livraison." },
+      { q: "Peut-on charger à Paris et livrer à Lyon le même jour ?", r: "Pour un petit volume et des accès faciles, c'est envisageable. Pour un appartement familial, mieux vaut compter deux jours." },
+      { q: "Combien coûte un déménagement de Paris à Lyon ?", r: "Le prix dépend du volume, des étages, de l'accès au camion, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Quelle place réserver en premier ?", r: "Celle de Paris. La Ville demande au moins quinze jours, contre une semaine à Lyon." },
+      { q: "Le groupage convient-il à ce trajet ?", r: "Oui, si vous avez peu de meubles et des dates souples. Votre volume partage alors le camion avec d'autres clients, et la livraison se fait sur une période plutôt qu'à une date précise." },
+      { q: "Faut-il être présent aux deux adresses ?", r: "Oui, vous ou une personne de confiance. Il faut montrer les accès au départ, puis vérifier les meubles à l'arrivée et noter tout dégât sur le bon de livraison." },
     ],
   },
   "paris-marseille": {
     misAJour: "2026-12-30",
     intro: [
       "La lumière du Sud et la mer toute proche font rêver en vacances. Vous, vous allez y vivre.",
-      "Il reste 775 km à organiser. Le camion charge à Paris et livre au plus tôt le lendemain. Avant de fixer un prix, nous regardons les deux adresses avec vous, en visio.",
+      "Il reste 775 km à organiser. Le camion charge à Paris et livre au plus tôt le lendemain. Avant de fixer un prix, nous regardons les deux adresses avec vous, en visio.",
     ],
     ambiance: "soleil",
     photo: { nom: "pause-cartons-movindem", alt: "Un couple souriant fait une pause et regarde un téléphone, entouré de cartons MOVINDEM", largeur: 1400, hauteur: 933 },
     etapes: [
-      { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez le logement de départ, puis l'accès à Marseille : pente, largeur de la rue, escalier, distance jusqu'à la porte." },
+      { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez le logement de départ, puis l'accès à Marseille : pente, largeur de la rue, escalier, distance jusqu'à la porte." },
       { quand: "Quinze jours avant, au minimum", titre: "Les deux demandes de stationnement", texte: "Paris et Marseille demandent le même délai. Ce sont deux villes, donc deux dossiers à envoyer en ligne." },
       { quand: "La veille de chaque intervention", titre: "La place réservée", texte: "À Marseille, l'autorisation et les panneaux doivent être en place au moins 24 heures avant. Leur pose revient au demandeur." },
       { quand: "Premier jour", titre: "Le chargement à Paris", texte: "Protection de l'immeuble, démontage, dernières pièces à emballer. Le camion prend ensuite l'A6, puis l'A7." },
@@ -105,11 +105,11 @@ export const DOSSIERS: Record<string, Dossier> = {
         titre: "Partir de Paris",
         textes: [
           "Pour un long trajet, un chargement qui prend du retard décale toute la suite. L'ascenseur, la cour et la distance jusqu'au camion doivent donc être connus avant le jour du départ.",
-          "Préparez la veille un sac à garder avec vous : papiers, clés, médicaments, chargeurs et vêtements pour deux jours.",
+          "Préparez la veille un sac à garder avec vous : papiers, clés, médicaments, chargeurs et vêtements pour deux jours.",
         ],
         faits: [
-          ["Horaires autorisés", "De 7 h à 20 h"],
-          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
           ["Sans autorisation", "Bande payante seulement, 6 heures au plus"],
           ["Monte-meuble", "Interdit sans autorisation"],
         ],
@@ -118,7 +118,7 @@ export const DOSSIERS: Record<string, Dossier> = {
       {
         titre: "Arriver à Marseille",
         textes: [
-          "Marseille est une ville de collines : la pente et la largeur de la rue comptent autant que l'étage. Au Panier, à la Plaine ou à Notre-Dame-du-Mont, le camion ne peut pas toujours s'arrêter devant la porte. Les immeubles « trois fenêtres » ont souvent un escalier étroit, sans ascenseur.",
+          "Marseille est une ville de collines : la pente et la largeur de la rue comptent autant que l'étage. Au Panier, à la Plaine ou à Notre-Dame-du-Mont, le camion ne peut pas toujours s'arrêter devant la porte. Les immeubles « trois fenêtres » ont souvent un escalier étroit, sans ascenseur.",
           "Dans les quartiers sud, ce sont les portails et les barrières de résidence qu'il faut mesurer. Si votre rue est piétonne, la démarche est différente.",
         ],
         faits: [
@@ -133,8 +133,8 @@ export const DOSSIERS: Record<string, Dossier> = {
     duree: {
       titre: "Pourquoi deux jours au moins",
       textes: [
-        "En voiture, le trajet prend environ huit heures sans trafic. Au-dessus de 3,5 tonnes, le conducteur du camion s'arrête 45 minutes après 4 h 30 de conduite et ne dépasse pas, en principe, 9 heures de conduite par jour. La route remplit donc une journée à elle seule.",
-        "Prévoyez où dormir entre les deux adresses. En été, l'A7 est très chargée le week-end : une date en milieu de semaine rend l'heure d'arrivée plus sûre.",
+        "En voiture, le trajet prend environ huit heures sans trafic. Au-dessus de 3,5 tonnes, le conducteur du camion s'arrête 45 minutes après 4 h 30 de conduite et ne dépasse pas, en principe, 9 heures de conduite par jour. La route remplit donc une journée à elle seule.",
+        "Prévoyez où dormir entre les deux adresses. En été, l'A7 est très chargée le week-end : une date en milieu de semaine rend l'heure d'arrivée plus sûre.",
       ],
       source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
     },
@@ -149,25 +149,25 @@ export const DOSSIERS: Record<string, Dossier> = {
     },
     liens: [["Emballage et formules", "/services/emballage"], ["Transport de piano", "/pianos"]],
     faq: [
-      { q: "Combien de temps dure un déménagement de Paris à Marseille ?", r: "Deux jours au moins : le chargement le premier, la livraison au plus tôt le deuxième. Un grand volume ou des accès difficiles peuvent demander un jour de plus." },
-      { q: "Combien coûte un déménagement de Paris à Marseille ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
-      { q: "Le stationnement du camion est-il payant à Marseille ?", r: "La Ville délivre ses autorisations gratuitement. La pose des panneaux et l'affichage restent à la charge du demandeur." },
-      { q: "Quelle période éviter pour ce trajet ?", r: "Les week-ends de juillet et d'août, quand la vallée du Rhône est saturée. Les fins de mois sont aussi plus demandées." },
-      { q: "Peut-on livrer dans une rue piétonne de Marseille ?", r: "Oui, avec une demande d'accès à part. La Ville étudie aussi le poids du véhicule, car certaines rues piétonnes ne supportent pas un camion lourd." },
+      { q: "Combien de temps dure un déménagement de Paris à Marseille ?", r: "Deux jours au moins : le chargement le premier, la livraison au plus tôt le deuxième. Un grand volume ou des accès difficiles peuvent demander un jour de plus." },
+      { q: "Combien coûte un déménagement de Paris à Marseille ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Le stationnement du camion est-il payant à Marseille ?", r: "La Ville délivre ses autorisations gratuitement. La pose des panneaux et l'affichage restent à la charge du demandeur." },
+      { q: "Quelle période éviter pour ce trajet ?", r: "Les week-ends de juillet et d'août, quand la vallée du Rhône est saturée. Les fins de mois sont aussi plus demandées." },
+      { q: "Peut-on livrer dans une rue piétonne de Marseille ?", r: "Oui, avec une demande d'accès à part. La Ville étudie aussi le poids du véhicule, car certaines rues piétonnes ne supportent pas un camion lourd." },
     ],
   },
   "paris-bordeaux": {
     misAJour: "2026-12-30",
     ambiance: "plage",
     intro: [
-      "La pierre blonde, les quais, l'océan tout près : Bordeaux donne envie de poser ses cartons. L'A10 y mène presque tout droit.",
+      "La pierre blonde, les quais, l'océan tout près : Bordeaux donne envie de poser ses cartons. L'A10 y mène presque tout droit.",
       "Reste à choisir le bon camion et à préparer la bonne rue. Nous regardons les deux adresses avec vous, en visio, avant de fixer un prix.",
     ],
     photo: { nom: "deux-demenageurs-movindem", alt: "Deux déménageurs portent des cartons MOVINDEM dans une pièce lumineuse aux fenêtres arrondies", largeur: 1247, hauteur: 832 },
     etapes: [
       { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez vos meubles et vos deux accès. C'est aussi le moment de choisir entre un camion pour vous seul et un transport partagé." },
-      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. Le camion peut ensuite charger entre 7 h et 20 h." },
-      { quand: "Onze jours avant, au minimum", titre: "La place à Bordeaux", texte: "La demande est gratuite. Précisez si la rue est piétonne ou longée par le tramway : la démarche change." },
+      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. Le camion peut ensuite charger entre 7 h et 20 h." },
+      { quand: "Onze jours avant, au minimum", titre: "La place à Bordeaux", texte: "La demande est gratuite. Précisez si la rue est piétonne ou longée par le tramway : la démarche change." },
       { quand: "Jour du départ", titre: "Le chargement", texte: "Protection des parties communes, démontage, derniers cartons, puis l'A10 par Orléans, Tours et Poitiers." },
       { quand: "Lendemain, le plus souvent", titre: "La livraison", texte: "Avec un camion dédié, la date est fixée avec vous. En groupage, elle se situe dans une période convenue d'avance." },
     ],
@@ -179,9 +179,9 @@ export const DOSSIERS: Record<string, Dossier> = {
           "Signalez aussi ce qui ne passe pas par l'escalier. Un monte-meuble se prévoit en même temps que la place du camion.",
         ],
         faits: [
-          ["Horaires autorisés", "De 7 h à 20 h"],
-          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
-          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
           ["Monte-meuble", "Interdit sans autorisation"],
         ],
         source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
@@ -189,7 +189,7 @@ export const DOSSIERS: Record<string, Dossier> = {
       {
         titre: "Poser ses cartons à Bordeaux",
         textes: [
-          "Dans le centre, les immeubles en pierre ont de beaux escaliers, mais rarement de grands ascenseurs. Dans une échoppe, tout se passe de plain-pied : c'est le couloir qu'il faut mesurer.",
+          "Dans le centre, les immeubles en pierre ont de beaux escaliers, mais rarement de grands ascenseurs. Dans une échoppe, tout se passe de plain-pied : c'est le couloir qu'il faut mesurer.",
           "En secteur piéton, il faut une carte d'accès, à retirer à la Cité municipale. Si le tramway passe dans votre rue, le réseau TBM doit aussi être prévenu.",
         ],
         faits: [
@@ -202,29 +202,100 @@ export const DOSSIERS: Record<string, Dossier> = {
       },
     ],
     duree: {
-      titre: "Camion dédié ou transport partagé ?",
+      titre: "Camion dédié ou transport partagé ?",
       textes: [
-        "Paris – Bordeaux se prête bien au groupage : vos meubles voyagent avec ceux d'autres clients, et vous ne payez que votre part du camion. C'est intéressant pour un studio ou quelques meubles, si vos dates sont souples.",
-        "Pour un logement entier ou une remise de clés à date fixe, choisissez un camion dédié. En voiture, la route prend environ six heures sans trafic. Un poids lourd met plus longtemps, avec une pause de 45 minutes après 4 h 30 de conduite.",
+        "Paris – Bordeaux se prête bien au groupage : vos meubles voyagent avec ceux d'autres clients, et vous ne payez que votre part du camion. C'est intéressant pour un studio ou quelques meubles, si vos dates sont souples.",
+        "Pour un logement entier ou une remise de clés à date fixe, choisissez un camion dédié. En voiture, la route prend environ six heures sans trafic. Un poids lourd met plus longtemps, avec une pause de 45 minutes après 4 h 30 de conduite.",
       ],
       source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
     },
     soin: {
       titre: "Vélos, jardin et bonnes bouteilles",
-      intro: "Une nouvelle vie près de l'océan amène souvent un jardin, des vélos ou des planches. Dites-le pendant la visio : ces objets prennent plus de place qu'un carton.",
+      intro: "Une nouvelle vie près de l'océan amène souvent un jardin, des vélos ou des planches. Dites-le pendant la visio : ces objets prennent plus de place qu'un carton.",
       points: [
         { titre: "Les vélos et les planches", texte: "Dégonflez un peu les pneus et tournez le guidon. Une planche voyage dans sa housse, à plat, sans rien posé dessus." },
         { titre: "Le mobilier de jardin", texte: "Nettoyez-le et démontez-le avant le départ. Videz les pots trop lourds, ou transportez-les à part." },
-        { titre: "La cave à vin", texte: "Comptez les bouteilles et signalez celles qui ont de la valeur. Le vin craint la chaleur et les secousses : évitez les jours de forte chaleur." },
+        { titre: "La cave à vin", texte: "Comptez les bouteilles et signalez celles qui ont de la valeur. Le vin craint la chaleur et les secousses : évitez les jours de forte chaleur." },
       ],
     },
     liens: [["Emballage et formules", "/services/emballage"], ["Transport de piano", "/pianos"]],
     faq: [
-      { q: "Le groupage est-il intéressant entre Paris et Bordeaux ?", r: "Oui, si vous avez peu de meubles et des dates souples. Votre volume partage alors le camion avec d'autres clients." },
-      { q: "Combien coûte un déménagement de Paris à Bordeaux ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et du choix entre camion dédié et groupage. Il est fixé dans un devis gratuit, après la visio." },
-      { q: "La place du camion est-elle payante à Bordeaux ?", r: "La demande est gratuite. Si la rue est payante, il faut tout de même régler le stationnement pendant l'opération." },
-      { q: "Peut-on livrer dans le secteur piéton de Bordeaux ?", r: "Oui. Il faut le signaler dans la demande, puis retirer une carte d'accès à la Cité municipale." },
-      { q: "Quand faut-il réserver ?", r: "Dès que votre date est connue, surtout pour l'été et les fins de mois. Gardez au moins quinze jours pour la demande à Paris et onze pour celle de Bordeaux." },
+      { q: "Le groupage est-il intéressant entre Paris et Bordeaux ?", r: "Oui, si vous avez peu de meubles et des dates souples. Votre volume partage alors le camion avec d'autres clients." },
+      { q: "Combien coûte un déménagement de Paris à Bordeaux ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et du choix entre camion dédié et groupage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "La place du camion est-elle payante à Bordeaux ?", r: "La demande est gratuite. Si la rue est payante, il faut tout de même régler le stationnement pendant l'opération." },
+      { q: "Peut-on livrer dans le secteur piéton de Bordeaux ?", r: "Oui. Il faut le signaler dans la demande, puis retirer une carte d'accès à la Cité municipale." },
+      { q: "Quand faut-il réserver ?", r: "Dès que votre date est connue, surtout pour l'été et les fins de mois. Gardez au moins quinze jours pour la demande à Paris et onze pour celle de Bordeaux." },
+    ],
+  },
+  "paris-toulouse": {
+    misAJour: "2026-12-30",
+    ambiance: "briques",
+    intro: [
+      "La brique rose, la Garonne, le Pont-Neuf au soleil couchant : Toulouse a sa lumière à elle. Vos meubles, eux, ont 680 km à faire.",
+      "Le point à régler en premier est la longueur du camion : plus de 9 mètres, il n'entre pas dans le centre. Nous regardons les deux adresses avec vous, en visio.",
+    ],
+    photo: { nom: "equipe-cartons-movindem", alt: "Deux déménageurs portent des cartons MOVINDEM dans une pièce au parquet clair", largeur: 1140, hauteur: 761 },
+    etapes: [
+      { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez le logement et l'adresse d'arrivée. Si elle est à l'intérieur des boulevards, le véhicule est choisi en conséquence dès Paris." },
+      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. C'est le délai le plus long des deux." },
+      { quand: "Cinq à dix jours ouvrés avant", titre: "La place à Toulouse", texte: "Comptez cinq jours ouvrés pour une place de stationnement, et jusqu'à dix si la circulation est gênée." },
+      { quand: "Premier jour", titre: "Le chargement", texte: "Protection des parties communes, démontage, derniers cartons. La route passe ensuite par Orléans, Limoges et Cahors." },
+      { quand: "Deuxième jour", titre: "La livraison", texte: "L'arrêté est placé derrière le pare-brise. Les meubles sont remontés, puis vous vérifiez tout avant de signer." },
+    ],
+    villes: [
+      {
+        titre: "Quitter Paris",
+        textes: [
+          "Le camion choisi pour Toulouse doit aussi convenir à votre rue parisienne. Un véhicule plus court se gare plus facilement, mais il contient moins : le volume doit être compté avec soin.",
+          "Listez ce qui se démonte : lit, armoire, bibliothèque, table. C'est souvent là que l'on gagne la place qui manque.",
+        ],
+        faits: [
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Monte-meuble", "Interdit sans autorisation"],
+        ],
+        source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
+      },
+      {
+        titre: "Emménager à Toulouse",
+        textes: [
+          "Dans le centre, les rues de brique sont étroites et la place est rare. Dans les faubourgs, les maisons toulousaines donnent directement sur la rue : la livraison est rapide si la place devant la porte est réservée.",
+          "Les panneaux sont à la charge du demandeur. Leur pose doit être déclarée à la police municipale, avec des photos. Sinon, la fourrière n'enlève pas les voitures gênantes.",
+        ],
+        faits: [
+          ["Centre, dans les boulevards", "Véhicules de 9 mètres au plus"],
+          ["Place en zone payante", "5 € par place et par jour"],
+          ["Panneaux", "Posés 24 heures avant, au minimum"],
+          ["Rue barrée", "De 9 h à 16 h, sauf exception"],
+        ],
+        source: { label: "Toulouse Métropole, page mise à jour le 9 décembre 2026", url: "https://metropole.toulouse.fr/demarches/demenagement-demander-un-arrete-de-circulation-ou-stationnement" },
+      },
+    ],
+    duree: {
+      titre: "Une journée de route entre les deux",
+      textes: [
+        "En voiture, comptez environ sept heures sans trafic. Un camion met plus longtemps. Au-dessus de 3,5 tonnes, son conducteur s'arrête 45 minutes après 4 h 30 de conduite et ne dépasse pas, en principe, 9 heures de conduite par jour.",
+        "Le chargement et la livraison se font donc sur deux jours. Si votre nouvelle rue doit être fermée, l'arrivée se cale sur le créneau de 9 h à 16 h imposé par la Ville.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "Un grand logement, un camion de 9 mètres",
+      intro: "Pour une adresse dans le centre de Toulouse, chaque mètre cube compte. Trois habitudes évitent une mauvaise surprise le jour du départ.",
+      points: [
+        { titre: "Mesurer les grands meubles", texte: "Notez la longueur du canapé, de la bibliothèque et du plus grand miroir. Ce sont eux qui décident du rangement dans le camion." },
+        { titre: "Démonter avant le jour du départ", texte: "Mettez les vis de chaque meuble dans un sachet à son nom, fixé au meuble. Le remontage ira beaucoup plus vite." },
+        { titre: "Vider la cave et le balcon", texte: "Ce sont les oublis les plus fréquents. Montrez-les pendant la visio, même si vous pensez ne rien garder." },
+      ],
+    },
+    liens: [["Emballage et formules", "/services/emballage"], ["Transport de piano", "/pianos"]],
+    faq: [
+      { q: "Quelle taille de camion peut entrer dans le centre de Toulouse ?", r: "À l'intérieur des boulevards, l'accès est interdit aux véhicules de plus de 9 mètres. Le camion doit donc être choisi avant le départ de Paris." },
+      { q: "Que faire si le volume ne tient pas dans un camion de 9 mètres ?", r: "On peut prévoir deux véhicules, ou transférer les meubles dans un petit camion à l'arrivée. La solution est choisie avant le devis." },
+      { q: "Combien coûte un déménagement de Paris à Toulouse ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la taille du véhicule. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Combien coûte la place du camion à Toulouse ?", r: "En zone payante, la Ville facture 5 € par place et par jour, hors dimanches et jours fériés. La location des panneaux est en plus." },
+      { q: "Peut-on charger et livrer le même jour ?", r: "Ce n'est pas réaliste sur 680 km. Prévoyez deux jours, et une nuit sur place ou chez des proches." },
     ],
   },
 };

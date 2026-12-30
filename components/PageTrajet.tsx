@@ -12,11 +12,23 @@ const titre = "font-medium tracking-[-0.015em] text-[#0A1F4D] [font-family:var(-
 const titre2 = `${titre} text-[2.1rem] leading-[1.12] sm:text-[2.75rem]`;
 const lien = "underline decoration-[#FF5500] decoration-2 underline-offset-[6px] transition-colors hover:text-[#0038A8]";
 
-const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" } };
+const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" } };
 
-/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique. */
+/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse. */
 function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
   if (ambiance === "soleil") return <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />;
+  if (ambiance === "briques") {
+    const arches = [16, 128, 240, 352, 464].map((x) => `M${x} 92V62a52 42 0 0 1 104 0v30`);
+    return (
+      <svg aria-hidden="true" viewBox="0 0 584 100" className="absolute inset-x-0 top-full block w-full">
+        <path d={`M0 0h584v92H0Z${arches.map((a) => `${a}Z`).join("")}`} fill="#C56A50" fillRule="evenodd" />
+        {arches.map((a) => <path key={a} d={a} fill="none" stroke="#F4DCCB" strokeWidth="4" />)}
+        {[124, 236, 348, 460].map((x) => <circle key={x} cx={x} cy="29" r="8" fill="#FBE9E2" stroke="#F4DCCB" strokeWidth="3" />)}
+        <path d="M0 0h584v9H0z" fill="#F4DCCB" />
+        <path d="M0 92h584v8H0z" fill="#A9CBDD" />
+      </svg>
+    );
+  }
   return (
     <svg aria-hidden="true" viewBox="0 0 240 300" className="absolute -right-3 -top-[4.6rem] w-36 rotate-[14deg] lg:-right-16 lg:-top-28 lg:w-64">
       <path d="M118 0h4v300h-4z" fill="#8A6A43" />
@@ -58,7 +70,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : ""}`}>
+        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : ""}`}>
         {d.ambiance && <Decor ambiance={d.ambiance} />}
         <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="relative h-auto w-full" />
         </div>
@@ -67,7 +79,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
 
       <section aria-label="Le trajet en bref" className="mx-auto max-w-6xl px-4">
         <dl className="grid grid-cols-2 border-y border-[#0A1F4D] lg:grid-cols-5 lg:divide-x lg:divide-slate-300">
-          {faits.map(([a, b], i) => <div key={a} className={`flex flex-col justify-between gap-1 py-5 pr-3 lg:px-5 lg:first:pl-0 ${i > 1 ? "border-t border-slate-300 lg:border-t-0" : ""}`}><dt className="text-sm leading-snug text-slate-600">{a}</dt><dd className={`${titre} text-2xl leading-tight`}>{b}</dd></div>)}
+          {faits.map(([a, b], i) => <div key={a} className={`flex flex-col gap-1 py-5 pr-3 lg:px-5 lg:first:pl-0 ${i > 1 ? "border-t border-slate-300 lg:border-t-0" : ""}`}><dt className="text-sm leading-snug text-slate-600">{a}</dt><dd className={`${titre} text-2xl leading-tight`}>{b}</dd></div>)}
         </dl>
       </section>
 
