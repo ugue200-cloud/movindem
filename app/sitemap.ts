@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/demenagement",
     ...CORE_SERVICES.map((s) => s.href),
     "/bourse",
+    "/qui-sommes-nous",
     "/conseils",
     ...CONSEILS.map((c) => c.href),
     ...Object.values(PAGES_CONSEILS).map((p) => p.href),
