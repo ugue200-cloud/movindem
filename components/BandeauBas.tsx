@@ -68,6 +68,7 @@ export function BandeauBas({ note }: { note?: string }) {
             <h2 className="text-base font-extrabold">Movindem</h2>
             <ul className="mt-2">
               <li><Link href="/qui-sommes-nous" prefetch={false} className="inline-block py-1.5 hover:underline">Qui sommes-nous</Link></li>
+              <li><Link href="/questions-frequentes" prefetch={false} className="inline-block py-1.5 hover:underline">Questions fréquentes</Link></li>
               <li><a href="https://pro.movindem.fr/devenir-partenaire" className="inline-block py-1.5 hover:underline">Espace Déménageurs</a></li>
               <li><a href={`mailto:${EMAIL}`} className="inline-block py-1.5 hover:underline">Nous écrire</a></li>
             </ul>
