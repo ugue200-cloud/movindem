@@ -12,9 +12,9 @@ const titre = "font-medium tracking-[-0.015em] text-[#0A1F4D] [font-family:var(-
 const titre2 = `${titre} text-[2.1rem] leading-[1.12] sm:text-[2.75rem]`;
 const lien = "underline decoration-[#FF5500] decoration-2 underline-offset-[6px] transition-colors hover:text-[#0038A8]";
 
-const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" }, port: { haut: "from-[#DDEFE8]", villes: "bg-[#F0F7F3]" }, pignons: { haut: "from-[#F5E6D3]", villes: "bg-[#FBF5EC]" }, cathedrale: { haut: "from-[#DFE5F3]", villes: "bg-[#F3F4FA]" } };
+const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" }, port: { haut: "from-[#DDEFE8]", villes: "bg-[#F0F7F3]" }, pignons: { haut: "from-[#F5E6D3]", villes: "bg-[#FBF5EC]" }, cathedrale: { haut: "from-[#DFE5F3]", villes: "bg-[#F3F4FA]" }, promenade: { haut: "from-[#C9E5FA]", villes: "bg-[#FFF5EC]" } };
 
-/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse, une grue de port pour Nantes, des pignons flamands pour Lille, la cathédrale pour Strasbourg. */
+/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse, une grue de port pour Nantes, des pignons flamands pour Lille, la cathédrale pour Strasbourg, la Promenade des Anglais pour Nice. */
 function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
   if (ambiance === "soleil") return <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />;
   if (ambiance === "pignons") {
@@ -57,6 +57,28 @@ function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
           );
         })}
       </svg>
+    );
+  }
+  if (ambiance === "promenade") {
+    const palmiers: [x: number, y: number, e: number][] = [[66, 46, 1], [150, 70, 0.7], [440, 66, 0.75], [522, 40, 1.05]];
+    const palmes = [[-58, 26], [-60, 2], [-42, -22], [-14, -34], [16, -34], [44, -20], [60, 4], [56, 28]];
+    return (
+      <>
+        <svg aria-hidden="true" viewBox="0 0 584 120" className="absolute inset-x-0 top-0 block w-full overflow-visible">
+          {palmiers.map(([x, y, e]) => (
+            <g key={x} transform={`translate(${x} ${y}) scale(${e})`}>
+              <path d="M-4 0Q2 50-2 130h11Q8 50 4 0Z" fill="#A9794F" />
+              {palmes.map(([dx, dy], i) => <path key={dx} d={`M0 0Q${dx * 0.45} ${dy - 20} ${dx} ${dy}Q${dx * 0.45} ${dy - 3} 0 0Z`} fill={i % 2 ? "#2F8F6B" : "#3DA77D"} />)}
+            </g>
+          ))}
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 584 60" className="absolute inset-x-0 bottom-0 block w-full">
+          <path d="M0 0h584v46H0z" fill="#8FCDEC" />
+          <path d="M20 18h48M224 24h50M300 12h70M400 26h50M484 14h70" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+          <path d="M0 40h584v20H0z" fill="#F7E3CB" />
+          {[92, 134, 176].map((x) => <path key={x} d={`M${x} 8l4 24h22M${x + 4} 32v20M${x + 26} 32v20M${x + 2} 20h22v12`} fill="none" stroke="#0B4FA3" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />)}
+        </svg>
+      </>
     );
   }
   if (ambiance === "port") {
@@ -130,7 +152,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : d.ambiance === "port" ? "pb-[7%]" : d.ambiance === "pignons" ? "pt-[19%]" : d.ambiance === "cathedrale" ? "pt-[27%]" : ""}`}>
+        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : d.ambiance === "port" ? "pb-[7%]" : d.ambiance === "pignons" ? "pt-[19%]" : d.ambiance === "cathedrale" ? "pt-[27%]" : d.ambiance === "promenade" ? "pb-[10%] pt-[16%]" : ""}`}>
         {d.ambiance && <Decor ambiance={d.ambiance} />}
         <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className={`relative h-auto ${d.ambiance === "port" ? "ml-auto w-[58%]" : "w-full"}`} />
         </div>

@@ -4,7 +4,7 @@ export type Dossier = {
   misAJour: string;
   intro: string[];
   /** Touche de couleur et décor derrière la photo. Sans ambiance, la page reste blanche. */
-  ambiance?: "soleil" | "plage" | "briques" | "port" | "pignons" | "cathedrale";
+  ambiance?: "soleil" | "plage" | "briques" | "port" | "pignons" | "cathedrale" | "promenade";
   photo: { nom: string; alt: string; largeur: number; hauteur: number };
   etapes: { quand: string; titre: string; texte: string }[];
   villes: { titre: string; textes: string[]; faits: [libelle: string, valeur: string][]; source: { label: string; url: string } }[];
@@ -509,6 +509,77 @@ export const DOSSIERS: Record<string, Dossier> = {
       { q: "Qui demande l'autorisation de stationnement à Strasbourg ?", r: "La société de déménagement, quand un professionnel intervient. La demande doit arriver au moins sept jours avant la date." },
       { q: "Peut-on modifier l'autorisation une fois reçue ?", r: "Non. Un véhicule ou un jour de plus demande une nouvelle demande. Mieux vaut prévoir large dès le départ." },
       { q: "Les règles sont-elles les mêmes à Schiltigheim ou à Illkirch ?", r: "Non. Cette procédure concerne la ville de Strasbourg. Chaque commune voisine a ses propres règles." },
+    ],
+  },
+  "paris-nice": {
+    misAJour: "2026-12-30",
+    ambiance: "promenade",
+    intro: [
+      "Les palmiers, les chaises bleues, la mer au bout de l'avenue : à Nice, la Promenade des Anglais devient votre trajet du matin.",
+      "Pour y arriver, il y a 930 km. Sur une telle distance, chaque mètre cube compte et chaque virage se prépare. Nous regardons les deux adresses avec vous, en visio.",
+    ],
+    photo: { nom: "famille-cartons-movindem", alt: "Une petite fille sourit, assise dans un carton MOVINDEM, pendant que ses parents déballent la vaisselle", largeur: 1400, hauteur: 1025 },
+    etapes: [
+      { quand: "Deux mois avant", titre: "La visite en visio", texte: "Vous montrez vos meubles et le chemin d'accès à Nice. C'est aussi le moment de décider ce qui ne fera pas le voyage." },
+      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. Le chargement est possible de 7 h à 20 h." },
+      { quand: "Cinq à sept jours ouvrés avant", titre: "La place à Nice", texte: "Cinq jours pour une vraie place de stationnement. Sept jours pour la chaussée, un trottoir ou une rue piétonne, car un contrôleur se déplace." },
+      { quand: "Premier jour", titre: "Le chargement", texte: "Protection de l'immeuble, démontage, derniers cartons. Le camion descend ensuite par l'A6, l'A7 et l'A8." },
+      { quand: "Le lendemain ou le surlendemain", titre: "La livraison", texte: "Une arrivée tôt le matin fait gagner beaucoup de temps, surtout en été. Vous vérifiez vos meubles avant de signer." },
+    ],
+    villes: [
+      {
+        titre: "Partir léger de Paris",
+        textes: [
+          "Sur 930 km, le transport pèse lourd dans le prix. Trier avant de partir est le moyen le plus simple de réduire la facture : vieux matelas, meubles abîmés, cartons jamais ouverts.",
+          "Pensez aussi à la vie au soleil. Certains rideaux, tapis ou manteaux ne serviront peut-être plus. Donnez-les ou vendez-les avant la visio.",
+        ],
+        faits: [
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Monte-meuble", "Interdit sans autorisation"],
+        ],
+        source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
+      },
+      {
+        titre: "Arriver à Nice",
+        textes: [
+          "Dans les ruelles du Vieux-Nice, le camion reste souvent à l'extérieur : la distance à pied doit figurer dans le devis. Dans une rue piétonne, on sonne à la borne avec l'autorisation pour faire baisser les plots.",
+          "Sur les collines, une épingle ou un portail bas peut bloquer un grand camion. Une courte vidéo du chemin suffit pour le savoir.",
+        ],
+        faits: [
+          ["Place de stationnement", "5 jours ouvrés avant"],
+          ["Chaussée, trottoir, rue piétonne", "7 jours ouvrés avant"],
+          ["Panneaux", "À louer, non fournis par la Ville"],
+          ["Camion trop lourd pour la rue", "Dérogation à demander"],
+        ],
+        source: { label: "Ville de Nice, relevé en décembre 2026", url: "https://www.nice.fr/demarches/demander-un-stationnement-pour-un-demenagement/" },
+      },
+    ],
+    duree: {
+      titre: "Deux à trois jours, sans se presser",
+      textes: [
+        "En voiture, le trajet prend environ dix heures sans trafic. Au-dessus de 3,5 tonnes, un conducteur ne dépasse pas, en principe, 9 heures de conduite par jour, avec une pause de 45 minutes après 4 h 30. Un seul conducteur ne fait donc pas cette route en une journée.",
+        "Prévoyez deux à trois jours entre le départ et la fin de la livraison. Si vos dates sont souples et votre volume réduit, le groupage permet de partager le camion et son coût.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "Déménager loin, en famille",
+      intro: "Quand la route dure plus d'une journée, la famille voyage souvent sans ses meubles. Un peu d'organisation rend l'attente plus douce.",
+      points: [
+        { titre: "Un sac par personne", texte: "Vêtements pour trois jours, médicaments, chargeurs et papiers. Ces sacs restent avec vous, jamais dans le camion." },
+        { titre: "Le carton des enfants", texte: "Doudous, livres et jeux préférés voyagent en voiture. Leur chambre peut ensuite être montée en premier." },
+        { titre: "La première nuit", texte: "Réservez un logement si le camion arrive le surlendemain. Gardez aussi un carton « ouvrir d'abord » avec draps, savon et vaisselle simple." },
+      ],
+    },
+    liens: [["Déménager avec des enfants", "/conseils/demenager-avec-enfants"], ["Trier avant de déménager", "/conseils/trier-avant-de-demenager"]],
+    faq: [
+      { q: "Combien de temps dure un déménagement de Paris à Nice ?", r: "Deux à trois jours : le chargement le premier, la livraison le lendemain ou le surlendemain, selon le volume et le planning." },
+      { q: "Combien coûte un déménagement de Paris à Nice ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la formule choisie. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Comment réduire le coût d'un Paris – Nice ?", r: "En réduisant le volume, en acceptant des dates souples pour le groupage et en évitant l'été et les fins de mois." },
+      { q: "Faut-il une autorisation pour le Vieux-Nice ?", r: "Oui, l'accès à une rue piétonne demande une autorisation. Le délai est de sept jours ouvrés au minimum, avec le passage d'un contrôleur." },
+      { q: "Un grand camion peut-il monter sur les collines de Nice ?", r: "Pas toujours. Les virages, les portails et les limites de poids se vérifient avant. Un véhicule plus petit peut finir le trajet." },
     ],
   },
 };
