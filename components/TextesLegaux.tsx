@@ -28,16 +28,18 @@ const MENTIONS: Rubrique[] = [
   ["Vos droits à la livraison", [
     "Vérifiez vos meubles avec l'équipe et écrivez tout dégât ou objet manquant sur le bon de livraison, avec précision.",
     "Si vous êtes un particulier, vous avez aussi 10 jours calendaires après la réception de vos biens pour envoyer une réclamation motivée par lettre recommandée, même sans réserve écrite à la livraison. Ce délai passe à trois mois si vous n'avez pas été informé de cette procédure (article L224-63 du Code de la consommation).",
-    "Une action en justice pour perte, dégât ou retard doit en principe être engagée dans l'année (article L133-6 du Code de commerce).",
+    "Après un an, une demande liée à une perte, un dégât ou un retard n'est en principe plus recevable (article L133-6 du Code de commerce).",
     "L'assurance, la valeur déclarée de vos biens et le montant maximum des indemnités sont écrits sur votre devis. Lisez-les avant de signer et déclarez à part vos objets de valeur.",
   ]],
   ["Annulation et rétractation", [
     "Le délai de rétractation de 14 jours ne s'applique pas à un transport de biens prévu à une date ou pendant une période déterminée (article L221-28, 12°, du Code de la consommation). Les conditions d'annulation et de report figurent sur votre devis.",
   ]],
   ["Une réclamation ou un désaccord", [
-    <>Écrivez d&apos;abord à MOVINDEM : {EMAIL}, ou par courrier : {COURRIER}. Indiquez votre nom, la date du déménagement et le numéro du devis, et joignez vos photos.</>,
-    <>Médiation de la consommation (articles L611-1 et suivants du Code de la consommation) : aucun médiateur n&apos;est désigné à ce jour. Vous pouvez vous adresser gratuitement à un conciliateur de justice (décret n° 78-381 du 20 mars 1978) sur <Lien href="https://www.conciliateurs.fr">conciliateurs.fr</Lien>.</>,
-    "Vous pouvez aussi saisir le tribunal. Un particulier peut choisir celui du lieu où il habitait au moment du contrat ou du dommage (article R631-3 du Code de la consommation).",
+    "Un problème ? Parlons-en d'abord. La plupart des désaccords se règlent par une simple discussion.",
+    <><strong>1. Par téléphone.</strong> Appelez le {PHONE_DISPLAY}. Un conseiller ou notre secrétariat vous écoute et cherche une solution avec vous.</>,
+    <><strong>2. Par e-mail.</strong> Écrivez à {EMAIL} avec votre nom, la date du déménagement, le numéro du devis et vos photos. Chacun garde ainsi une trace écrite des échanges.</>,
+    <><strong>3. Par courrier recommandé.</strong> Vous pouvez l&apos;envoyer à tout moment, même le week-end ou quand nous ne sommes pas joignables : {COURRIER}. Pour un dégât ou un objet manquant, respectez le délai indiqué à la rubrique 3, même si une discussion est en cours.</>,
+    <><strong>4. Avec un conciliateur de justice.</strong> Si aucune solution n&apos;est trouvée, cette personne neutre aide les deux parties à se mettre d&apos;accord. C&apos;est gratuit et ouvert à tous (décret n° 78-381 du 20 mars 1978) : <Lien href="https://www.conciliateurs.fr">conciliateurs.fr</Lien>. MOVINDEM n&apos;a pas désigné de médiateur de la consommation à ce jour.</>,
   ]],
   ["Appels téléphoniques", [
     "Nous appelons pour répondre à votre demande ou pour suivre votre déménagement. Laisser votre numéro pour un devis ne vaut pas accord pour recevoir d'autres offres commerciales par téléphone (article L223-1 du Code de la consommation).",
