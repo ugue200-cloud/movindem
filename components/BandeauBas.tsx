@@ -17,7 +17,7 @@ const MEDIAS = [
 
 // Uniquement des pages qui existent. Les autres rubriques attendent le propriétaire.
 const COLONNES: { titre: string; liens: [string, string][] }[] = [
-  { titre: "Nos services", liens: [["Longue distance", "/services/longue-distance"], ["Transfert de bureaux", "/services/transfert-administratif"], ["Transport de piano", "/pianos"], ["Monte-meubles", "/services/monte-meubles"], ["Emballage et formules", "/services/emballage"]] },
+  { titre: "Nos services", liens: [["Longue distance", "/services/longue-distance"], ["Transfert de bureaux", "/services/transfert-administratif"], ["Transport de piano", "/pianos"], ["Monte-meubles", "/services/monte-meubles"], ["Emballage et formules", "/services/emballage"], ["Services en plus", "/services-en-plus"]] },
   { titre: "Préparer son départ", liens: [["Demander un devis", "/#devis"], ["Calculer mon volume", "/calculateur-volume"], ["Prix d'un déménagement", "/conseils/prix-demenagement"], ["Liste du déménagement", "/conseils/liste-demenagement"], ["Tous nos conseils", "/conseils"]] },
   { titre: "Où nous intervenons", liens: [["Paris & Île-de-France", "/demenagement-paris-ile-de-france"], ["Paris – Lyon", "/trajet/paris-lyon"], ["Paris – Marseille", "/trajet/paris-marseille"], ["Paris – Bordeaux", "/trajet/paris-bordeaux"], ["Toutes les villes", "/demenagement"]] },
 ];

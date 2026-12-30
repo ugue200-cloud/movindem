@@ -74,6 +74,9 @@ const FORMULES = [
       "Récupération des encombrants à la demande.",
       "Enlèvement des cartons vides après installation.",
       "Évacuation et gestion des déchets en filière adaptée.",
+      "Nettoyage du logement, avec une entreprise partenaire.",
+      "Garde d'enfants le jour du départ, avec un partenaire.",
+      "Petits travaux : peinture, bricolage, plomberie.",
     ],
   },
 ];
@@ -166,6 +169,7 @@ export default function Home() {
                     {f.badge && <span className="rounded-full bg-[#FF5500] px-3 py-1 text-sm font-bold text-[#0A1F4D]">{f.badge}</span>}
                   </div>
                   <ul className={`mt-4 list-disc space-y-2 pl-5 leading-relaxed ${f.featured ? "text-white marker:text-[#FF8A4C]" : "text-slate-700 marker:text-[#FF5500]"}`}>{f.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                  {f.title === "Services supplémentaires" && <Link href="/services-en-plus" className="mt-4 inline-block py-2 font-bold text-[#0038A8] underline underline-offset-4">Voir les services en plus</Link>}
                 </div>
               </article>
             ))}
