@@ -28,7 +28,7 @@ function Logos({ titre, items, className }: { titre: string; items: { nom: strin
       <h2 className="text-center text-base font-extrabold">{titre}</h2>
       <ul className={`mt-3 grid gap-2 ${className}`}>
         {items.map((i) => (
-          <li key={i.nom} className="flex h-14 flex-col items-center justify-center gap-1 rounded-lg bg-white p-2">
+          <li key={i.nom} className="lueur flex h-14 flex-col items-center justify-center gap-1 rounded-lg bg-white p-2">
             {i.src
               ? <img src={i.src} alt={i.texte ? "" : i.nom} loading="lazy" className={i.texte ? "h-5 w-auto" : "max-h-8 min-h-0 max-w-full object-contain"} />
               : <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-none stroke-[#0038A8] stroke-2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18" /></svg>}
