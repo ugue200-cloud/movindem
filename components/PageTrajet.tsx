@@ -12,9 +12,9 @@ const titre = "font-medium tracking-[-0.015em] text-[#0A1F4D] [font-family:var(-
 const titre2 = `${titre} text-[2.1rem] leading-[1.12] sm:text-[2.75rem]`;
 const lien = "underline decoration-[#FF5500] decoration-2 underline-offset-[6px] transition-colors hover:text-[#0038A8]";
 
-const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" }, port: { haut: "from-[#DDEFE8]", villes: "bg-[#F0F7F3]" }, pignons: { haut: "from-[#F5E6D3]", villes: "bg-[#FBF5EC]" }, cathedrale: { haut: "from-[#DFE5F3]", villes: "bg-[#F3F4FA]" }, promenade: { haut: "from-[#C9E5FA]", villes: "bg-[#FFF5EC]" } };
+const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" }, port: { haut: "from-[#DDEFE8]", villes: "bg-[#F0F7F3]" }, pignons: { haut: "from-[#F5E6D3]", villes: "bg-[#FBF5EC]" }, cathedrale: { haut: "from-[#DFE5F3]", villes: "bg-[#F3F4FA]" }, promenade: { haut: "from-[#C9E5FA]", villes: "bg-[#FFF5EC]" }, collines: { haut: "from-[#E4DDF3]", villes: "bg-[#F8F5FC]" }, peniche: { haut: "from-[#E6EFD0]", villes: "bg-[#F7FAEE]" } };
 
-/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse, une grue de port pour Nantes, des pignons flamands pour Lille, la cathédrale pour Strasbourg, la Promenade des Anglais pour Nice. */
+/** Décor autour de la photo, propre à chaque trajet. Purement décoratif : ignoré par les lecteurs d'écran. */
 function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
   if (ambiance === "soleil") return <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />;
   if (ambiance === "pignons") {
@@ -81,6 +81,38 @@ function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
       </>
     );
   }
+  if (ambiance === "collines") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 584 134" className="absolute inset-x-0 top-0 block w-full overflow-visible">
+        <path d="M180 134C230 96 270 128 300 112s70-14 110 22Z" fill="#5AA6D0" />
+        <path d="M206 134c34-24 62 0 94-12s60-4 84 12" fill="none" stroke="#CFE9F6" strokeWidth="3" />
+        <path d="M74 66V30h72v36zM68 66V18h14v48zM138 66V18h14v48z" fill="#FBF3E6" />
+        <path d="M66 18v-7h4v4h3v-4h4v4h3v-4h4v7zM136 18v-7h4v4h3v-4h4v4h3v-4h4v7zM82 32l28-16 28 16z" fill="#E2CDAE" />
+        <path d="M92 66V48a5 5 0 0 1 10 0v18zM105 66V46a5 5 0 0 1 10 0v20zM118 66V48a5 5 0 0 1 10 0v18z" fill="#B99D77" />
+        <path d="M0 100Q110 20 244 134H0Z" fill="#7FA683" />
+        <path d="M444 72V42h66v30zM464 42V8h20v34z" fill="#FBF3E6" />
+        <path d="M444 48h66M444 57h66M464 15h20M464 24h20M464 33h20" stroke="#B4654C" strokeWidth="3" />
+        <path d="M470 8l2-16a2.500 2.500 0 1 1 4 0l2 16z" fill="#E9A91C" />
+        <path d="M340 134Q474 14 584 96v38Z" fill="#D8BE8C" />
+        <path d="M392 122q44-34 88-36M50 112q36-30 82-20" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="3" strokeDasharray="8 7" />
+      </svg>
+    );
+  }
+  if (ambiance === "peniche") {
+    const cartons = [[196, 26], [226, 26], [256, 26], [286, 26], [316, 26], [211, 4], [241, 4], [271, 4]];
+    return (
+      <svg aria-hidden="true" viewBox="0 -16 584 104" className="absolute inset-x-0 bottom-0 block w-full">
+        <path d="M0 62h584v26H0z" fill="#8DBFC4" />
+        <path d="M352 14h66v34h-66z" fill="#F1DFC4" />
+        <path d="M346 8h78v8h-78z" fill="#B4553D" />
+        <path d="M362 24h16v12h-16zM390 24h16v12h-16z" fill="#8FCDEC" />
+        {cartons.map(([x, y]) => <g key={`${x}-${y}`}><path d={`M${x} ${y}h28v22h-28z`} fill="#C99A66" /><path d={`M${x + 11} ${y}h6v22h-6z`} fill="#FF6A13" /></g>)}
+        <path d="M132 40l44 8h260l20-8-16 36H160Z" fill="#0A1F4D" />
+        <path d="M146 54h302" stroke="#FF6A13" strokeWidth="4" />
+        <path d="M0 74h110M20 82h70M480 74h104M500 82h60M180 82h220" stroke="#DCEFF0" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  }
   if (ambiance === "port") {
     const croix = Array.from({ length: 8 }, (_, i) => 136 + i * 48);
     return (
@@ -145,14 +177,14 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
       <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:py-12">
         <div>
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600"><Link href="/" className="hover:underline">Accueil</Link> › <Link href="/services/longue-distance" className="hover:underline">Longue distance</Link> › <span aria-current="page">{nom}</span></nav>
-          <h1 className={`${titre} mt-7 leading-[1.02] lg:mt-10 ${nom.length > 16 ? "text-[clamp(2rem,10.4vw,3.2rem)] lg:text-[clamp(2.9rem,4.2vw,3.8rem)]" : "text-[clamp(2.3rem,12vw,3.4rem)] lg:text-[clamp(3.4rem,5vw,4.5rem)]"}`}>Déménagement <span className="block whitespace-nowrap">{nom}</span></h1>
+          <h1 className={`${titre} mt-7 leading-[1.02] lg:mt-10 ${nom.length > 18 ? "text-[clamp(1.75rem,9.4vw,3rem)] lg:text-[clamp(2.6rem,3.7vw,3.35rem)]" : nom.length > 16 ? "text-[clamp(2rem,10.4vw,3.2rem)] lg:text-[clamp(2.9rem,4.2vw,3.8rem)]" : "text-[clamp(2.3rem,12vw,3.4rem)] lg:text-[clamp(3.4rem,5vw,4.5rem)]"}`}>Déménagement <span className="block whitespace-nowrap">{nom}</span></h1>
           <div className="mt-6 max-w-[34rem] space-y-4 text-lg">{d.intro.map((x) => <p key={x}>{x}</p>)}</div>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/#devis" className="bg-[#0A1F4D] px-7 py-4 font-bold text-white transition-colors hover:bg-[#0038A8]">Demander mon devis gratuit</Link>
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : d.ambiance === "port" ? "pb-[7%]" : d.ambiance === "pignons" ? "pt-[19%]" : d.ambiance === "cathedrale" ? "pt-[27%]" : d.ambiance === "promenade" ? "pb-[10%] pt-[16%]" : ""}`}>
+        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : d.ambiance === "port" ? "pb-[7%]" : d.ambiance === "pignons" ? "pt-[19%]" : d.ambiance === "cathedrale" ? "pt-[27%]" : d.ambiance === "promenade" ? "pb-[10%] pt-[16%]" : d.ambiance === "collines" ? "pt-[22.5%]" : d.ambiance === "peniche" ? "pb-[17.8%]" : ""}`}>
         {d.ambiance && <Decor ambiance={d.ambiance} />}
         <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className={`relative h-auto ${d.ambiance === "port" ? "ml-auto w-[58%]" : "w-full"}`} />
         </div>

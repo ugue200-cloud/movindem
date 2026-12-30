@@ -4,7 +4,7 @@ export type Dossier = {
   misAJour: string;
   intro: string[];
   /** Touche de couleur et décor derrière la photo. Sans ambiance, la page reste blanche. */
-  ambiance?: "soleil" | "plage" | "briques" | "port" | "pignons" | "cathedrale" | "promenade";
+  ambiance?: "soleil" | "plage" | "briques" | "port" | "pignons" | "cathedrale" | "promenade" | "collines" | "peniche";
   photo: { nom: string; alt: string; largeur: number; hauteur: number };
   etapes: { quand: string; titre: string; texte: string }[];
   villes: { titre: string; textes: string[]; faits: [libelle: string, valeur: string][]; source: { label: string; url: string } }[];
@@ -580,6 +580,148 @@ export const DOSSIERS: Record<string, Dossier> = {
       { q: "Comment réduire le coût d'un Paris – Nice ?", r: "En réduisant le volume, en acceptant des dates souples pour le groupage et en évitant l'été et les fins de mois." },
       { q: "Faut-il une autorisation pour le Vieux-Nice ?", r: "Oui, l'accès à une rue piétonne demande une autorisation. Le délai est de sept jours ouvrés au minimum, avec le passage d'un contrôleur." },
       { q: "Un grand camion peut-il monter sur les collines de Nice ?", r: "Pas toujours. Les virages, les portails et les limites de poids se vérifient avant. Un véhicule plus petit peut finir le trajet." },
+    ],
+  },
+  "lyon-marseille": {
+    misAJour: "2026-12-30",
+    ambiance: "collines",
+    intro: [
+      "De Fourvière à la Bonne Mère, deux villes de collines que le Rhône rapproche. Entre elles, 315 km d'autoroute A7, et un vrai changement de lumière.",
+      "La route est simple. Les pentes, elles, se préparent aux deux bouts. Nous regardons les deux adresses avec vous, en visio, avant de fixer un prix.",
+    ],
+    photo: { nom: "entre-les-cartons-movindem", alt: "Une jeune femme debout au milieu de hautes piles de cartons MOVINDEM, certaines prêtes à tomber", largeur: 1240, hauteur: 827 },
+    etapes: [
+      { quand: "Un mois avant", titre: "La visite en visio", texte: "Vous montrez les deux rues autant que les deux logements : pente, largeur, marches et distance jusqu'à la porte." },
+      { quand: "Quinze jours avant, au minimum", titre: "La place à Marseille", texte: "C'est la démarche la plus longue du trajet. Elle est gratuite, mais les panneaux restent à la charge du demandeur." },
+      { quand: "Une semaine avant, au minimum", titre: "La place à Lyon", texte: "La réservation et le paiement se font en ligne. La Ville installe elle-même le panneau d'interdiction de stationner." },
+      { quand: "Le matin", titre: "Le chargement à Lyon", texte: "Protection de l'immeuble, démontage des mezzanines et des grands meubles, puis départ par l'A7." },
+      { quand: "Le soir même ou le lendemain", titre: "La livraison à Marseille", texte: "Pour un volume moyen et hors été, la fin de journée est souvent possible. Pour une maison, prévoyez deux jours." },
+    ],
+    villes: [
+      {
+        titre: "Descendre de Lyon",
+        textes: [
+          "À la Croix-Rousse, les anciens ateliers ont de hauts plafonds et souvent une mezzanine. Démonter un lit en hauteur prend du temps : il doit figurer dans le devis.",
+          "Dans le Vieux-Lyon, la rue est parfois trop étroite pour le camion. Un véhicule plus petit ou un portage depuis la rue voisine se décide à l'avance.",
+        ],
+        faits: [
+          ["Tarif affiché", "69 € pour un ou deux jours"],
+          ["Longueur réservée", "20 mètres"],
+          ["Panneaux", "Posés par la Ville"],
+          ["Le jour même", "Copie de l'arrêté derrière le pare-brise"],
+        ],
+        source: { label: "Ville de Lyon, relevé en décembre 2026", url: "https://www.lyon.fr/demarche/stationnement/reserver-un-emplacement-pour-le-stationnement-temporaire-de-vehicules" },
+      },
+      {
+        titre: "Monter à Marseille",
+        textes: [
+          "Du Panier à Notre-Dame-du-Mont, les rues montent et se resserrent. La Ville demande que le camion soit bien calé quand la chaussée est en forte pente.",
+          "Les immeubles « trois fenêtres » ont souvent un escalier étroit. Un monte-meuble aide, sauf les jours de fort mistral, où il peut devoir rester à l'arrêt.",
+        ],
+        faits: [
+          ["Autorisation de la Ville", "Gratuite"],
+          ["Panneaux et affichage", "24 heures avant, à votre charge"],
+          ["Monte-meuble", "Autorisation préalable obligatoire"],
+          ["Rue piétonne", "Demande à part"],
+        ],
+        source: { label: "Ville de Marseille, relevé en décembre 2026", url: "https://formulaires.mes-demarches.marseille.fr/autorisation-sur-la-voie-publique/demenagement/" },
+      },
+    ],
+    duree: {
+      titre: "Le bon jour pour prendre l'A7",
+      textes: [
+        "En voiture, comptez environ 3 h 30 sans trafic. Mais l'A7 change de visage les jours de grands départs : en été, le week-end, le trajet peut durer plusieurs heures de plus.",
+        "Choisissez un mardi, un mercredi ou un jeudi, et chargez tôt. Le conducteur d'un poids lourd doit aussi respecter ses pauses : 45 minutes après 4 h 30 de conduite, bouchons compris.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "Des cartons qui tiennent debout",
+      intro: "Une pile trop haute finit toujours par pencher, surtout dans une rue en pente. Quelques règles simples protègent vos affaires et votre dos.",
+      points: [
+        { titre: "Le plus lourd au sol", texte: "Faites des piles de cartons de même taille, les plus lourds en bas. Arrêtez-vous à hauteur d'épaule." },
+        { titre: "Un passage libre", texte: "Laissez un couloir jusqu'à la porte. L'équipe charge plus vite et personne ne trébuche sur un carton ouvert." },
+        { titre: "Un fond bien fermé", texte: "Collez le dessous avec deux bandes croisées. Un fond simplement replié s'ouvre au premier escalier." },
+      ],
+    },
+    liens: [["Les erreurs à éviter", "/conseils/erreurs-a-eviter"], ["Emballage et formules", "/services/emballage"]],
+    faq: [
+      { q: "Peut-on déménager de Lyon à Marseille en une journée ?", r: "Souvent, pour un petit ou moyen volume et avec des places réservées aux deux adresses. Pour une maison, prévoyez deux jours." },
+      { q: "Combien coûte un déménagement de Lyon à Marseille ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Quelle place réserver en premier ?", r: "Celle de Marseille. La Ville demande quinze jours, contre une semaine à Lyon." },
+      { q: "Le mistral peut-il gêner le déménagement ?", r: "Oui, surtout si un monte-meuble est prévu. Par vent fort, il peut devoir rester à l'arrêt. Gardez un peu de souplesse sur la date." },
+      { q: "Que faire si la rue est trop étroite pour le camion ?", r: "On peut choisir un véhicule plus petit, ou porter les meubles depuis une rue voisine. La distance est alors indiquée dans le devis." },
+    ],
+  },
+  "bordeaux-toulouse": {
+    misAJour: "2026-12-30",
+    ambiance: "peniche",
+    intro: [
+      "La même Garonne coule dans les deux villes. De la pierre blonde à la brique rose, il n'y a que 245 km par l'A62, via Agen et Montauban.",
+      "Le trajet tient souvent dans la journée. Les règles, elles, changent d'une ville à l'autre. Nous regardons les deux adresses avec vous, en visio, avant de fixer un prix.",
+    ],
+    photo: { nom: "jeune-couple-cartons-movindem", alt: "Un jeune couple souriant ouvre un carton MOVINDEM, assis sur un tapis au pied du canapé", largeur: 1240, hauteur: 827 },
+    etapes: [
+      { quand: "Un mois avant", titre: "La visite en visio", texte: "Vous montrez vos meubles et l'adresse de Toulouse. Si elle est dans les boulevards, le camion ne doit pas dépasser 9 mètres." },
+      { quand: "Onze jours avant, au minimum", titre: "La place à Bordeaux", texte: "La demande est gratuite. Signalez une rue piétonne ou une ligne de tramway dès le départ." },
+      { quand: "Cinq à dix jours ouvrés avant", titre: "La place à Toulouse", texte: "Cinq jours ouvrés pour une place, jusqu'à dix si la circulation est gênée. Les panneaux sont posés 24 heures avant." },
+      { quand: "Le matin", titre: "Le chargement à Bordeaux", texte: "Protection de l'entrée et du couloir, démontage, derniers cartons, puis départ par l'A62." },
+      { quand: "L'après-midi", titre: "La livraison à Toulouse", texte: "Les meubles sont remontés et placés. Vous vérifiez leur état avec l'équipe avant de signer." },
+    ],
+    villes: [
+      {
+        titre: "Partir de Bordeaux",
+        textes: [
+          "Dans une échoppe, tout sort de plain-pied, mais le couloir est souvent le point le plus étroit. Dans un immeuble en pierre du centre, c'est l'escalier qu'il faut regarder.",
+          "En secteur piéton, une carte d'accès est à retirer à la Cité municipale avant le jour du départ.",
+        ],
+        faits: [
+          ["Demande de stationnement", "Gratuite"],
+          ["Rue payante", "Le stationnement reste dû"],
+          ["Panneaux", "Installés 24 à 48 heures avant"],
+          ["Secteur piéton", "Carte d'accès obligatoire"],
+        ],
+        source: { label: "Ville de Bordeaux, relevé en décembre 2026", url: "https://www.bordeaux.fr/le-stationnement-pour-un-demenagement-a-bordeaux" },
+      },
+      {
+        titre: "Arriver à Toulouse",
+        textes: [
+          "Ici, les panneaux sont à la charge du demandeur, et leur pose doit être déclarée à la police municipale avec des photos. Sans cela, la fourrière n'enlève pas les voitures gênantes.",
+          "Dans les faubourgs, les maisons toulousaines donnent directement sur la rue : la livraison est rapide quand la place devant la porte est libre.",
+        ],
+        faits: [
+          ["Centre, dans les boulevards", "Véhicules de 9 mètres au plus"],
+          ["Place en zone payante", "5 € par place et par jour"],
+          ["Panneaux", "Posés 24 heures avant, au minimum"],
+          ["Rue barrée", "De 9 h à 16 h, sauf exception"],
+        ],
+        source: { label: "Toulouse Métropole, page mise à jour le 9 décembre 2026", url: "https://metropole.toulouse.fr/demarches/demenagement-demander-un-arrete-de-circulation-ou-stationnement" },
+      },
+    ],
+    duree: {
+      titre: "Le matin ici, le soir là-bas",
+      textes: [
+        "En voiture, la route prend environ 2 h 40 sans trafic. Un appartement chargé le matin à Bordeaux peut donc être livré l'après-midi à Toulouse.",
+        "Attention si votre rue toulousaine doit être fermée : le créneau s'arrête à 16 h. Dans ce cas, ou pour une grande maison, livrer le lendemain matin est plus sûr. Le conducteur d'un poids lourd doit aussi garder du temps pour ses pauses.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "Le premier soir dans le nouveau logement",
+      intro: "Quand tout se fait en un jour, on arrive fatigué, au milieu des cartons. Quelques affaires bien rangées changent la soirée.",
+      points: [
+        { titre: "Le carton « ouvrir d'abord »", texte: "Draps, serviettes, savon, chargeurs, café et deux assiettes. Écrivez-le en gros et chargez-le en dernier." },
+        { titre: "Le lit en premier", texte: "Demandez à l'équipe de remonter le lit avant le reste. Gardez les vis dans un sachet fixé au sommier." },
+        { titre: "Les compteurs", texte: "Relevez l'eau, l'électricité et le gaz dans les deux logements, avec une photo. C'est vite fait et cela évite bien des discussions." },
+      ],
+    },
+    liens: [["Les démarches après l'arrivée", "/conseils/apres-demenagement-demarches"], ["Emballage et formules", "/services/emballage"]],
+    faq: [
+      { q: "Peut-on déménager de Bordeaux à Toulouse en une journée ?", r: "Le plus souvent, oui, pour un appartement avec des places réservées aux deux adresses. Pour une grande maison, prévoyez deux jours." },
+      { q: "Combien coûte un déménagement de Bordeaux à Toulouse ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la taille du véhicule. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Quelle démarche faire en premier ?", r: "Celle de Bordeaux, dont le délai est de 11 jours. Toulouse demande 5 jours ouvrés, ou 10 jours si la circulation est gênée." },
+      { q: "Un grand camion peut-il entrer dans le centre de Toulouse ?", r: "Non, au-delà de 9 mètres, l'accès est interdit à l'intérieur des boulevards. Le véhicule est donc choisi avant le départ de Bordeaux." },
+      { q: "Qui s'occupe des panneaux de stationnement ?", r: "À Toulouse, c'est au demandeur de les poser et de les déclarer. Demandez dans votre devis si cette démarche est comprise." },
     ],
   },
 };
