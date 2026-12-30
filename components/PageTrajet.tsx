@@ -18,7 +18,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
   const nom = `${de.nom} – ${vers.nom}`, url = `${SITE_URL}/trajet/${t.slug}`;
   const photo = (l: number) => `/images/trajets/${d.photo.nom}-${l}.webp`;
   const fil = [["Accueil", "/"], ["Longue distance", "/services/longue-distance"], [nom, `/trajet/${t.slug}`]];
-  const faits = [["Distance", `${t.km} km`], ["Route", t.route], ["En voiture, sans trafic", `${t.duree} environ`], [`Place à ${de.nom}`, de.delai.split(",")[0]], [`Place à ${vers.nom}`, vers.delai.split(",")[0]]];
+  const faits = [["Distance", `${t.km} km`], ["Route", t.route], ["En voiture, sans trafic", `${t.duree} environ`], [`Place à ${de.nom}`, d.delais?.[0] ?? de.delai.split(",")[0]], [`Place à ${vers.nom}`, d.delais?.[1] ?? vers.delai.split(",")[0]]];
   return (
     <main className={`${serif.variable} min-h-screen bg-white text-[1.0625rem] leading-[1.7] text-slate-700`}>
       <JsonLd data={{
@@ -31,6 +31,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
       }} />
       <EnTete />
 
+      <div className={d.soleil ? "overflow-hidden bg-gradient-to-b from-[#FFF3DA] to-white" : undefined}>
       <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:py-12">
         <div>
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600"><Link href="/" className="hover:underline">Accueil</Link> › <Link href="/services/longue-distance" className="hover:underline">Longue distance</Link> › <span aria-current="page">{nom}</span></nav>
@@ -41,8 +42,12 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="h-auto w-full" />
+        <div className="relative">
+        {d.soleil && <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />}
+        <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="relative h-auto w-full" />
+        </div>
       </section>
+      </div>
 
       <section aria-label="Le trajet en bref" className="mx-auto max-w-6xl px-4">
         <dl className="grid grid-cols-2 border-y border-[#0A1F4D] lg:grid-cols-5 lg:divide-x lg:divide-slate-300">
@@ -62,7 +67,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
         </ol>
       </section>
 
-      <section className="bg-[#F3F6FB] py-16 lg:py-24">
+      <section className={`${d.soleil ? "bg-[#FFF7E8]" : "bg-[#F3F6FB]"} py-16 lg:py-24`}>
         <div className="mx-auto grid max-w-6xl gap-16 px-4 lg:grid-cols-2 lg:gap-20">
           {d.villes.map((v, i) => (
             <div key={v.titre} className="flex flex-col">
@@ -95,8 +100,7 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
             {d.soin.points.map((p) => <div key={p.titre} className="border-t border-white/40 pt-5"><h3 className={`${titre} text-2xl leading-snug !text-white`}>{p.titre}</h3><p className="mt-2">{p.texte}</p></div>)}
           </div>
           <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-semibold text-white">
-            <Link href="/pianos" className="py-1 underline decoration-[#FF8A3D] decoration-2 underline-offset-[6px]">Transport de piano</Link>
-            <Link href="/services/emballage" className="py-1 underline decoration-[#FF8A3D] decoration-2 underline-offset-[6px]">Emballage et formules</Link>
+            {d.liens.map(([label, href]) => <Link key={href} href={href} className="py-1 underline decoration-[#FF8A3D] decoration-2 underline-offset-[6px]">{label}</Link>)}
           </p>
         </div>
       </section>
