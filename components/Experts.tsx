@@ -8,10 +8,10 @@ const EXPERTS = [
   { nom: "Marc", role: "Responsable Relation Pros (Déménageurs)", lien: "https://pro.movindem.fr/devenir-partenaire" },
   { nom: "Camille", role: "Secrétaire généraliste", lien: ecrire("Question générale") },
   { nom: "Thomas", role: "Commercial Île-de-France & Paris", lien: "#devis" },
+  { nom: "Inès", role: "Qualité, Devis & Relances", lien: ecrire("Suivi de mon devis") },
   { nom: "David", role: "Informaticien / Web & SEO", lien: ecrire("Question sur le site internet") },
   { nom: "Lucas", role: "Commercial National", lien: "#devis" },
   { nom: "Antoine", role: "Exploitation & Affrètement", lien: ecrire("Exploitation et affrètement") },
-  { nom: "Inès", role: "Qualité, Devis & Relances", lien: ecrire("Suivi de mon devis") },
 ];
 
 /** Vignettes créées par scripts/photos-experts.mjs. */

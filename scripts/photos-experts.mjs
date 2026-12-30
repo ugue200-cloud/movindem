@@ -1,10 +1,10 @@
 // Vignettes des experts de l'accueil : node scripts/photos-experts.mjs [dossier des photos]
-// Photos entières, sans recadrage, 240 px de large, WebP sans métadonnées, 25 Ko au plus.
+// Portraits sur fond bleu clair, choisi par le propriétaire le 30/12/2026, 240 px de large, WebP sans métadonnées, 25 Ko au plus.
 import { mkdir, readdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const source = process.argv[2] ?? path.join(process.env.USERPROFILE ?? "", "Documents", "Photos-Movindem");
+const source = process.argv[2] ?? path.join(process.env.USERPROFILE ?? "", "Documents", "Photos-Movindem", "Experts-fond-bleu");
 const sortie = path.join("public", "images", "experts");
 
 await mkdir(sortie, { recursive: true });
