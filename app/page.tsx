@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BandeauBas } from "../components/BandeauBas";
 import { BoutonTelephone } from "../components/BoutonTelephone";
 import { EnTete } from "../components/EnTete";
+import { Experts } from "../components/Experts";
 import { FormulaireDevis } from "../components/FormulaireDevis";
 import { JsonLd } from "../components/JsonLd";
 import { SeoQuickLinks } from "../components/SeoQuickLinks";
@@ -192,10 +193,7 @@ export default function Home() {
 
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <strong className="text-5xl font-extrabold text-[#0038A8]">7 experts</strong>
-            <span className="max-w-sm text-lg text-slate-700">dédiés au déménagement et aux transferts administratifs</span>
-          </p>
+          <Experts />
           <h2 className="mt-10 border-t border-slate-200 pt-10 text-3xl font-extrabold text-[#0A1F4D]">Avis clients</h2>
           <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {REVIEWS.map((r) => (
