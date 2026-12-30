@@ -4,7 +4,7 @@ export type Dossier = {
   misAJour: string;
   intro: string[];
   /** Touche de couleur et décor derrière la photo. Sans ambiance, la page reste blanche. */
-  ambiance?: "soleil" | "plage" | "briques" | "port" | "pignons";
+  ambiance?: "soleil" | "plage" | "briques" | "port" | "pignons" | "cathedrale";
   photo: { nom: string; alt: string; largeur: number; hauteur: number };
   etapes: { quand: string; titre: string; texte: string }[];
   villes: { titre: string; textes: string[]; faits: [libelle: string, valeur: string][]; source: { label: string; url: string } }[];
@@ -438,6 +438,77 @@ export const DOSSIERS: Record<string, Dossier> = {
       { q: "Qui demande l'autorisation de stationnement à Lille ?", r: "La Ville précise que toute société qui réalise un déménagement doit faire elle-même la demande." },
       { q: "Peut-on passer les meubles par la fenêtre ?", r: "Souvent, oui, avec un monte-meuble, si la façade et le trottoir le permettent. Cela se vérifie pendant la visio." },
       { q: "Quand réserver pour une rentrée étudiante ?", r: "Dès que le logement est trouvé. La fin de l'été est très demandée, et il faut de toute façon deux semaines pour les autorisations." },
+    ],
+  },
+  "paris-strasbourg": {
+    misAJour: "2026-12-30",
+    ambiance: "cathedrale",
+    intro: [
+      "Une flèche de grès rose, des maisons à colombages, les vastes immeubles de la Neustadt : à Strasbourg, on habite l'architecture.",
+      "Ces beaux quartiers ont leurs règles, et surtout leurs horaires. Nous regardons les deux adresses avec vous, en visio, avant de fixer un prix.",
+    ],
+    photo: { nom: "danse-cartons-movindem", alt: "Un couple danse joyeusement au milieu de cartons MOVINDEM dans un appartement blanc", largeur: 1400, hauteur: 933 },
+    etapes: [
+      { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez le volume, les étages et la rue d'arrivée. Une adresse en zone piétonne change toute l'organisation." },
+      { quand: "Quinze jours avant, au minimum", titre: "La place à Paris", texte: "La demande se fait en ligne auprès de la Ville. Demandez Strasbourg en même temps : une autorisation délivrée ne se modifie plus." },
+      { quand: "Sept jours avant, au minimum", titre: "La place à Strasbourg", texte: "Ce sont sept jours calendaires. Quand un professionnel intervient, c'est lui qui remplit la demande." },
+      { quand: "Premier jour", titre: "Le chargement", texte: "Protection de l'immeuble, démontage, derniers cartons, puis l'A4 par Reims et Metz." },
+      { quand: "Deuxième jour, le matin", titre: "La livraison", texte: "Un camion arrivé la veille peut livrer dès l'ouverture des rues piétonnes. Vous vérifiez vos meubles avant de signer." },
+    ],
+    villes: [
+      {
+        titre: "Quitter Paris",
+        textes: [
+          "Pour livrer tôt le lendemain, le camion doit partir de Paris dans l'après-midi. Le chargement commence donc le matin, avec des cartons fermés et des meubles déjà vidés.",
+          "Séparez ce qui est fragile ou précieux : miroirs, tableaux, lustres, vaisselle ancienne. L'équipe les emballe en premier et les charge en dernier.",
+        ],
+        faits: [
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Monte-meuble", "Interdit sans autorisation"],
+        ],
+        source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
+      },
+      {
+        titre: "Habiter Strasbourg",
+        textes: [
+          "Sur la Grande-Île, l'accès aux rues piétonnes est limité à la matinée. Un gros volume peut demander deux matinées, ou un portage plus long.",
+          "À la Neustadt, les pièces sont grandes et hautes de plafond. Les bibliothèques et les armoires y trouvent leur place, mais l'escalier et les étages doivent être vus avant.",
+        ],
+        faits: [
+          ["Rues piétonnes de la Grande-Île", "De 6 h à 11 h"],
+          ["Panneaux", "72 heures avant, au plus tard"],
+          ["Contrôle", "Par la police municipale"],
+          ["Monte-meuble ou rue bloquée", "Demande à part"],
+        ],
+        source: { label: "Ville de Strasbourg, relevé en décembre 2026", url: "https://www.strasbourg.eu/demenagement-autorisation-stationnement" },
+      },
+    ],
+    duree: {
+      titre: "Pourquoi livrer le matin",
+      textes: [
+        "En voiture, le trajet prend environ cinq heures sans trafic. Un poids lourd met plus longtemps, avec une pause de 45 minutes après 4 h 30 de conduite. Arriver le soir n'aiderait pas : les rues piétonnes du centre sont déjà fermées aux camions.",
+        "Le plus simple est de charger le premier jour, de rouler dans l'après-midi et de livrer le lendemain à l'ouverture. Hors zone piétonne, l'horaire est plus libre.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "De beaux meubles pour de beaux volumes",
+      intro: "Un meuble ancien, un lustre ou un grand miroir demandent du temps et le bon emballage. Dites-le pendant la visio : rien ne doit être improvisé le jour du départ.",
+      points: [
+        { titre: "Les meubles anciens", texte: "Videz-les, retirez les clés et les étagères, puis photographiez-les sous tous les angles. Signalez un pied fragile ou un placage qui se décolle." },
+        { titre: "Les miroirs et les tableaux", texte: "Ils voyagent debout, protégés sur les deux faces et aux quatre coins. Un très grand format peut demander une caisse sur mesure." },
+        { titre: "Les lustres", texte: "Faites couper et débrancher le lustre par une personne compétente avant l'arrivée de l'équipe. Les pampilles s'emballent à part." },
+      ],
+    },
+    liens: [["Emballage et formules", "/services/emballage"], ["Transport de piano", "/pianos"]],
+    faq: [
+      { q: "À quelle heure peut-on livrer dans le centre de Strasbourg ?", r: "Dans les rues piétonnes de la Grande-Île, l'accès est limité à la tranche de 6 h à 11 h. Ailleurs, l'horaire est plus libre." },
+      { q: "Combien coûte un déménagement de Paris à Strasbourg ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Qui demande l'autorisation de stationnement à Strasbourg ?", r: "La société de déménagement, quand un professionnel intervient. La demande doit arriver au moins sept jours avant la date." },
+      { q: "Peut-on modifier l'autorisation une fois reçue ?", r: "Non. Un véhicule ou un jour de plus demande une nouvelle demande. Mieux vaut prévoir large dès le départ." },
+      { q: "Les règles sont-elles les mêmes à Schiltigheim ou à Illkirch ?", r: "Non. Cette procédure concerne la ville de Strasbourg. Chaque commune voisine a ses propres règles." },
     ],
   },
 };

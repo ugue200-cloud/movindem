@@ -12,9 +12,9 @@ const titre = "font-medium tracking-[-0.015em] text-[#0A1F4D] [font-family:var(-
 const titre2 = `${titre} text-[2.1rem] leading-[1.12] sm:text-[2.75rem]`;
 const lien = "underline decoration-[#FF5500] decoration-2 underline-offset-[6px] transition-colors hover:text-[#0038A8]";
 
-const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" }, port: { haut: "from-[#DDEFE8]", villes: "bg-[#F0F7F3]" }, pignons: { haut: "from-[#F5E6D3]", villes: "bg-[#FBF5EC]" } };
+const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" }, port: { haut: "from-[#DDEFE8]", villes: "bg-[#F0F7F3]" }, pignons: { haut: "from-[#F5E6D3]", villes: "bg-[#FBF5EC]" }, cathedrale: { haut: "from-[#DFE5F3]", villes: "bg-[#F3F4FA]" } };
 
-/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse, une grue de port pour Nantes, des pignons flamands pour Lille. */
+/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse, une grue de port pour Nantes, des pignons flamands pour Lille, la cathédrale pour Strasbourg. */
 function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
   if (ambiance === "soleil") return <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />;
   if (ambiance === "pignons") {
@@ -28,6 +28,31 @@ function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
               <path d={`M${x} 112V${h + 30}h${m}v-10h${m}v-10h${m}v-10h${2 * m}v10h${m}v10h${m}v10h${m}V112Z`} fill={mur} />
               <path d={`M${x + 1.6 * m} ${h + 42}h${1.8 * m}v22h-${1.8 * m}zM${x + 4.6 * m} ${h + 42}h${1.8 * m}v22h-${1.8 * m}z`} fill="#FFF8EC" />
               <circle cx={x + l / 2} cy={h + 22} r="5" fill="#FFF8EC" />
+            </g>
+          );
+        })}
+      </svg>
+    );
+  }
+  if (ambiance === "cathedrale") {
+    const maisons: [x: number, largeur: number, faite: number, mur: string, toit: string][] = [[4, 88, 44, "#FFF6E3", "#8C4A36"], [96, 78, 62, "#F3D9A8", "#6F3B2E"], [178, 86, 36, "#F7E7DC", "#8C4A36"], [360, 78, 50, "#F3D9A8", "#6F3B2E"], [442, 64, 66, "#FFF6E3", "#8C4A36"], [510, 70, 42, "#F7E7DC", "#6F3B2E"]];
+    return (
+      <svg aria-hidden="true" viewBox="0 0 584 158" className="absolute inset-x-0 top-0 block w-full">
+        <g fill="#C08468">
+          <path d="M288 0l3 20 8 34h7v104h-37V54h8l8-34z" />
+          <path d="M306 84h46v74h-46z" />
+        </g>
+        <path d="M288 14v36M281 40h14M276 62v44M288 62v44M299 62v44M318 92v14M330 92v14M342 92v14M269 112h83" stroke="#9A6149" strokeWidth="2.5" fill="none" />
+        <circle cx="310" cy="130" r="12" fill="#F6DFCF" stroke="#9A6149" strokeWidth="2.5" />
+        <path d="M310 118v24M298 130h24M302 122l16 16M318 122l-16 16" stroke="#9A6149" strokeWidth="1.5" />
+        {maisons.map(([x, l, f, mur, toit]) => {
+          const m = f + 52;
+          return (
+            <g key={x}>
+              <path d={`M${x} ${m}h${l}V158H${x}Z`} fill={mur} />
+              <path d={`M${x + 2} ${m + 2}h${l - 4}M${x + 2} 136h${l - 4}M${x + 2} ${m}V158M${x + l - 2} ${m}V158M${x + l / 3} ${m}V158M${x + (2 * l) / 3} ${m}V158M${x + 2} 136L${x + l / 3} ${m + 2}M${x + l - 2} 136L${x + (2 * l) / 3} ${m + 2}`} fill="none" stroke="#6B4432" strokeWidth="3" />
+              <path d={`M${x - 4} ${m + 2}L${x + l / 2} ${f}L${x + l + 4} ${m + 2}Z`} fill={toit} />
+              <path d={`M${x + l / 2 - 5} ${f + 28}h10v12h-10z`} fill="#FFF1D2" />
             </g>
           );
         })}
@@ -98,14 +123,14 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
       <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:py-12">
         <div>
           <nav aria-label="Fil d'Ariane" className="text-sm text-slate-600"><Link href="/" className="hover:underline">Accueil</Link> › <Link href="/services/longue-distance" className="hover:underline">Longue distance</Link> › <span aria-current="page">{nom}</span></nav>
-          <h1 className={`${titre} mt-7 text-[clamp(2.6rem,12vw,3.4rem)] leading-[1.02] lg:mt-10 lg:text-[clamp(3.4rem,5vw,4.5rem)]`}>Déménagement <span className="block whitespace-nowrap">{nom}</span></h1>
+          <h1 className={`${titre} mt-7 leading-[1.02] lg:mt-10 ${nom.length > 16 ? "text-[clamp(2rem,10.4vw,3.2rem)] lg:text-[clamp(2.9rem,4.2vw,3.8rem)]" : "text-[clamp(2.3rem,12vw,3.4rem)] lg:text-[clamp(3.4rem,5vw,4.5rem)]"}`}>Déménagement <span className="block whitespace-nowrap">{nom}</span></h1>
           <div className="mt-6 max-w-[34rem] space-y-4 text-lg">{d.intro.map((x) => <p key={x}>{x}</p>)}</div>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/#devis" className="bg-[#0A1F4D] px-7 py-4 font-bold text-white transition-colors hover:bg-[#0038A8]">Demander mon devis gratuit</Link>
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : d.ambiance === "port" ? "pb-[7%]" : d.ambiance === "pignons" ? "pt-[19%]" : ""}`}>
+        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : d.ambiance === "port" ? "pb-[7%]" : d.ambiance === "pignons" ? "pt-[19%]" : d.ambiance === "cathedrale" ? "pt-[27%]" : ""}`}>
         {d.ambiance && <Decor ambiance={d.ambiance} />}
         <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className={`relative h-auto ${d.ambiance === "port" ? "ml-auto w-[58%]" : "w-full"}`} />
         </div>
