@@ -4,7 +4,7 @@ export type Dossier = {
   misAJour: string;
   intro: string[];
   /** Touche de couleur et décor derrière la photo. Sans ambiance, la page reste blanche. */
-  ambiance?: "soleil" | "plage" | "briques";
+  ambiance?: "soleil" | "plage" | "briques" | "port";
   photo: { nom: string; alt: string; largeur: number; hauteur: number };
   etapes: { quand: string; titre: string; texte: string }[];
   villes: { titre: string; textes: string[]; faits: [libelle: string, valeur: string][]; source: { label: string; url: string } }[];
@@ -296,6 +296,77 @@ export const DOSSIERS: Record<string, Dossier> = {
       { q: "Combien coûte un déménagement de Paris à Toulouse ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la taille du véhicule. Il est fixé dans un devis gratuit, après la visio." },
       { q: "Combien coûte la place du camion à Toulouse ?", r: "En zone payante, la Ville facture 5 € par place et par jour, hors dimanches et jours fériés. La location des panneaux est en plus." },
       { q: "Peut-on charger et livrer le même jour ?", r: "Ce n'est pas réaliste sur 680 km. Prévoyez deux jours, et une nuit sur place ou chez des proches." },
+    ],
+  },
+  "paris-nantes": {
+    misAJour: "2026-12-30",
+    ambiance: "port",
+    intro: [
+      "La Loire, les anciens chantiers navals, l'océan à portée de week-end : Nantes a gardé son âme de port. Et Paris n'est qu'à 380 km.",
+      "La route est courte, mais les démarches demandent de l'avance : deux semaines dans chaque ville. Nous regardons les deux adresses avec vous, en visio, avant de fixer un prix.",
+    ],
+    photo: { nom: "dans-les-cartons-movindem", alt: "Une personne plonge la tête dans un grand carton, au milieu de piles de cartons MOVINDEM", largeur: 832, hauteur: 1247 },
+    etapes: [
+      { quand: "Six semaines avant", titre: "La visite en visio", texte: "Vous montrez les pièces, les étages et la rue. Le volume dit tout de suite si une livraison le soir même peut s'étudier." },
+      { quand: "Trois semaines avant", titre: "La date définitive", texte: "Fixez-la maintenant. Paris demande quinze jours et Nantes quatorze, sans délai raccourci possible." },
+      { quand: "Deux jours avant", titre: "Les panneaux à Nantes", texte: "Ils sont en place au moins 48 heures avant, sans compter le dimanche ni les jours fériés. L'attestation de pose part ensuite à la police municipale." },
+      { quand: "Jour du départ", titre: "Le chargement", texte: "Protection de l'immeuble, démontage, derniers cartons, puis l'A10 et l'A11." },
+      { quand: "Le soir même ou le lendemain", titre: "La livraison", texte: "Cela dépend du volume et des accès. L'autorisation reste visible derrière le pare-brise pendant toute l'opération." },
+    ],
+    villes: [
+      {
+        titre: "Boucler Paris",
+        textes: [
+          "Pour livrer le soir même, tout se joue le matin. Les cartons doivent être fermés, l'ascenseur réservé et la place du camion libre dès l'ouverture du créneau.",
+          "Gardez les clés, les papiers et le nécessaire pour une nuit avec vous. Si la livraison glisse au lendemain, vous serez tranquille.",
+        ],
+        faits: [
+          ["Horaires autorisés", "De 7 h à 20 h"],
+          ["Véhicule léger, hors bande payante", "25 € la demi-journée, 40 € la journée"],
+          ["Poids lourd, hors bande payante", "50 € la demi-journée, 90 € la journée"],
+          ["Monte-meuble", "Interdit sans autorisation"],
+        ],
+        source: { label: "Ville de Paris, page mise à jour le 3 décembre 2026", url: "https://www.paris.fr/pages/faq-demenagements-4404" },
+      },
+      {
+        titre: "Jeter l'ancre à Nantes",
+        textes: [
+          "Les immeubles anciens du centre et de l'île Feydeau, les maisons de Chantenay et les résidences de l'île de Nantes n'ont pas les mêmes accès. Un tour en visio évite les mauvaises surprises.",
+          "Dans une rue piétonne, les panneaux ne sont pas nécessaires. Le chauffeur appelle l'agent à la borne d'entrée et donne le numéro de l'autorisation.",
+        ],
+        faits: [
+          ["Délai de la demande", "14 jours, au minimum"],
+          ["Prix de la place", "Selon la rue, la surface et la durée"],
+          ["Panneaux", "Posés 48 heures avant, au minimum"],
+          ["Plaque du camion", "À enregistrer le jour même"],
+        ],
+        source: { label: "Nantes Métropole, page mise à jour le 20 août 2026", url: "https://metropole.nantes.fr/stationnement-demenagement" },
+      },
+    ],
+    duree: {
+      titre: "Livré le soir même ?",
+      textes: [
+        "C'est l'un des trajets longue distance les plus courts : environ quatre heures en voiture sans trafic. Pour un studio chargé tôt le matin, avec des accès faciles aux deux adresses, une livraison le soir même peut s'étudier.",
+        "Pour un logement familial, deux jours restent plus sûrs. Un poids lourd roule moins vite, et son conducteur doit s'arrêter 45 minutes après 4 h 30 de conduite.",
+      ],
+      source: { label: "Ministère de la Transition écologique, temps de conduite", url: "https://www.ecologie.gouv.fr/politiques-publiques/temps-travail-conducteurs-routiers-transport-marchandises" },
+    },
+    soin: {
+      titre: "Des cartons bien remplis",
+      intro: "Un bon carton se ferme à plat, se porte sans effort et se retrouve facilement. C'est ce qui fait gagner le plus de temps le jour du départ.",
+      points: [
+        { titre: "Lourd en bas, léger en haut", texte: "Les livres et la vaisselle vont dans de petits cartons. Les grands sont pour le linge, les coussins et les abat-jour." },
+        { titre: "Aucun vide", texte: "Comblez les espaces avec du papier ou des serviettes. Un carton à moitié vide s'écrase sous les autres." },
+        { titre: "La pièce écrite sur le côté", texte: "Notez la pièce d'arrivée sur deux côtés, pas sur le dessus. On doit pouvoir la lire quand les cartons sont empilés." },
+      ],
+    },
+    liens: [["Emballage et formules", "/services/emballage"], ["Trier avant de déménager", "/conseils/trier-avant-de-demenager"]],
+    faq: [
+      { q: "Peut-on charger à Paris et livrer à Nantes le même jour ?", r: "Pour un petit volume, un départ tôt et des accès faciles, cela peut s'étudier. Pour un logement familial, prévoyez deux jours." },
+      { q: "Combien coûte un déménagement de Paris à Nantes ?", r: "Le prix dépend du volume, des étages, de l'accès aux deux adresses, de la date et de la formule d'emballage. Il est fixé dans un devis gratuit, après la visio." },
+      { q: "Peut-on réserver une place à Nantes en moins de deux semaines ?", r: "Non, la métropole indique que le délai de 14 jours ne peut pas être raccourci. Une cour ou un parking privé peut alors dépanner." },
+      { q: "Que faire si je déménage un lundi ?", r: "Le dimanche ne compte pas dans les 48 heures : les panneaux doivent être posés dès le vendredi." },
+      { q: "Comment entrer dans une rue piétonne à Nantes ?", r: "Avec l'autorisation. À la borne, le chauffeur appelle l'agent et donne le numéro inscrit en haut du document." },
     ],
   },
 };

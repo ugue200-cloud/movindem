@@ -12,11 +12,29 @@ const titre = "font-medium tracking-[-0.015em] text-[#0A1F4D] [font-family:var(-
 const titre2 = `${titre} text-[2.1rem] leading-[1.12] sm:text-[2.75rem]`;
 const lien = "underline decoration-[#FF5500] decoration-2 underline-offset-[6px] transition-colors hover:text-[#0038A8]";
 
-const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" } };
+const AMBIANCES = { soleil: { haut: "from-[#FFF3DA]", villes: "bg-[#FFF7E8]" }, plage: { haut: "from-[#DDF0FA]", villes: "bg-[#FFF9E3]" }, briques: { haut: "from-[#FBE3DC]", villes: "bg-[#FDF1EC]" }, port: { haut: "from-[#DDEFE8]", villes: "bg-[#F0F7F3]" } };
 
-/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse. */
+/** Décor derrière la photo : un soleil pour le Sud, un parasol pour l'Atlantique, un pont de brique pour Toulouse, une grue de port pour Nantes. */
 function Decor({ ambiance }: { ambiance: keyof typeof AMBIANCES }) {
   if (ambiance === "soleil") return <span aria-hidden="true" className="absolute -right-10 -top-12 size-44 rounded-full bg-[#FFC44D] lg:-right-20 lg:-top-24 lg:size-72" />;
+  if (ambiance === "port") {
+    const croix = Array.from({ length: 8 }, (_, i) => 136 + i * 48);
+    return (
+      <svg aria-hidden="true" viewBox="0 0 590 556" className="absolute inset-x-0 top-0 block w-full">
+        <g fill="none" stroke="#E9A91C" strokeWidth="7" strokeLinejoin="round">
+          <path d="M150 520V112M206 520V112M8 84h300M8 112h300M178 34 8 84M178 34l130 50M178 34v50" />
+          <path d={croix.map((y) => `M150 ${y}l56 48M206 ${y}l-56 48`).join("")} strokeWidth="4" />
+          <path d={Array.from({ length: 10 }, (_, i) => `M${8 + i * 30} 112l15-28 15 28`).join("")} strokeWidth="4" />
+        </g>
+        <path d="M62 112v176M62 288 22 326M62 288l40 38" fill="none" stroke="#0A1F4D" strokeWidth="3" />
+        <path d="M18 326h88v72H18z" fill="#C99A66" />
+        <path d="M18 326h88v14H18z" fill="#B98852" />
+        <path d="M54 326h16v72H54z" fill="#FF6A13" />
+        <path d="M0 512q18-14 37 0t37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 35 0v44H0Z" fill="#6FB0A2" />
+        <path d="M0 532q18-12 37 0t37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 37 0 35 0v24H0Z" fill="#4C9486" />
+      </svg>
+    );
+  }
   if (ambiance === "briques") {
     const arches = [16, 128, 240, 352, 464].map((x) => `M${x} 92V62a52 42 0 0 1 104 0v30`);
     return (
@@ -70,9 +88,9 @@ export function PageTrajet({ t, d, autres }: { t: Trajet; d: Dossier; autres: { 
             <Link href="/calculateur-volume" className={`py-2 font-semibold text-[#0A1F4D] ${lien}`}>Estimer mon volume</Link>
           </div>
         </div>
-        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : ""}`}>
+        <div className={`relative ${d.ambiance === "plage" ? "mt-8 lg:mt-12" : d.ambiance === "briques" ? "mb-[17%]" : d.ambiance === "port" ? "pb-[7%]" : ""}`}>
         {d.ambiance && <Decor ambiance={d.ambiance} />}
-        <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className="relative h-auto w-full" />
+        <img src={photo(d.photo.largeur)} srcSet={`${photo(720)} 720w, ${photo(d.photo.largeur)} ${d.photo.largeur}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 590px" width={d.photo.largeur} height={d.photo.hauteur} alt={d.photo.alt} fetchPriority="high" className={`relative h-auto ${d.ambiance === "port" ? "ml-auto w-[58%]" : "w-full"}`} />
         </div>
       </section>
       </div>
