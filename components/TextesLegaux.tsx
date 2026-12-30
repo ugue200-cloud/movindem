@@ -108,6 +108,27 @@ const CONFIDENTIALITE: Rubrique[] = [
   ]],
 ];
 
+/** Texte voulu par le propriétaire. Une ambition, pas une promesse : rester au futur ou à « nous voulons ». */
+function Ambition() {
+  return (
+    <section className="rounded-2xl bg-[#0A1F4D] p-5 text-white">
+      <h3 className="text-lg font-bold">Notre ambition</h3>
+      <p className="mt-2">MOVINDEM veut devenir un acteur majeur du déménagement et mettre les technologies les plus avancées au service de chaque départ.</p>
+      <p className="mt-2">Le monde change : hausse des prix, réchauffement climatique, inondations, sécheresse, nouveaux métiers. Pour beaucoup de personnes, déménager n&apos;est plus seulement une envie, cela devient une nécessité.</p>
+      <p className="mt-2">Nous voulons faciliter ce changement pour tous, du plus jeune au plus âgé :</p>
+      <ul className="mt-1 list-disc space-y-1 pl-5 marker:text-[#FF8A3D]">
+        <li>les étudiants et les jeunes qui prennent leur premier logement ;</li>
+        <li>les couples, les familles et les parents seuls avec leurs enfants ;</li>
+        <li>les personnes qui changent de travail, de ville ou de région ;</li>
+        <li>les seniors et les personnes en situation de handicap ;</li>
+        <li>les personnes touchées par une inondation, la chaleur ou la hausse du coût de la vie ;</li>
+        <li>les artisans, les associations et les entreprises.</li>
+      </ul>
+      <p className="mt-2">Nous cherchons chaque jour des solutions simples, concrètes et adaptées à chacun. Notre vision : que demain, changer de vie soit plus facile que de faire ses cartons.</p>
+    </section>
+  );
+}
+
 export default function TextesLegaux({ sujet }: { sujet: "mentions" | "confidentialite" }) {
-  return <Rubriques items={sujet === "mentions" ? MENTIONS : CONFIDENTIALITE} />;
+  return sujet === "mentions" ? <><Rubriques items={MENTIONS} /><Ambition /></> : <Rubriques items={CONFIDENTIALITE} />;
 }
