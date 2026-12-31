@@ -64,6 +64,7 @@ export function FormulaireDevis() {
   const [etape, setEtape] = useState(0);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [chargement, setChargement] = useState("");
   const form = useRef<HTMLFormElement>(null);
   const garde = useSyncExternalStore(sansSuivi, lireVolume, () => null);
   const calcul: { volume: number; liste: string } | null = garde ? JSON.parse(garde) : null;
@@ -127,7 +128,9 @@ export function FormulaireDevis() {
 
       <fieldset {...cadre(2)}>
         <legend className="sr-only">Date et volume</legend>
-        <Champ label="Date souhaitée" name="date_souhaitee" type="date" />
+        <Champ label="Date souhaitée" name="date_souhaitee" type="date" onChange={(e) => setChargement(e.target.value)} />
+        <Champ label="Date de livraison souhaitée" name="date_livraison_souhaitee" type="date" min={chargement || undefined} />
+        <Choix label="Formule souhaitée (facultatif)" name="formule_souhaitee" options={["Je ne sais pas encore", "Économique", "Standard", "Luxe"].map((f) => [f, f])} />
         <Champ key={garde} label="Volume estimé en m³" name="volume_estime_m3" type="number" min={1} defaultValue={calcul?.volume} />
         {calcul && <input type="hidden" name="inventaire" value={calcul.liste} />}
         <p className="text-sm text-slate-600">{calcul ? "Volume repris du calculateur. Votre liste de meubles sera jointe à la demande." : "Vous ne connaissez pas le volume ? Passez à la suite : un conseiller le calcule avec vous en visio."}</p>

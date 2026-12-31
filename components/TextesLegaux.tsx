@@ -70,7 +70,7 @@ const CONFIDENTIALITE: Rubrique[] = [
     <>MOVINDEM, éditeur de ce site. Pour toute question : {EMAIL}. Ces règles suivent le Règlement général sur la protection des données (RGPD, règlement UE 2016/679) et la loi Informatique et Libertés n° 78-17 du 6 janvier 1978.</>,
   ]],
   ["Les informations demandées", [
-    "Devis de déménagement : nom, prénom, téléphone, e-mail, adresses de départ et d'arrivée, logement, accès, date souhaitée, volume et liste de meubles si vous utilisez le calculateur.",
+    "Devis de déménagement : nom, prénom, téléphone, e-mail, adresses de départ et d'arrivée, logement, accès, dates de chargement et de livraison souhaitées, formule souhaitée, volume et liste de meubles si vous utilisez le calculateur.",
     "Devis de piano : coordonnées, adresses, accès, type et modèle du piano, date et précisions.",
     "Déménageur partenaire : nom, prénom, entreprise, SIRET, adresse, téléphone et e-mail.",
     "Les champs marqués « facultatif » peuvent rester vides. Sans les autres, nous ne pouvons pas traiter la demande.",
