@@ -38,7 +38,7 @@ export function VilleAnimee({ v, vitrine, animee, liens }: { v: Ville; vitrine: 
           {vitrine.chiffres.map(([n, t], i) => <div key={t} className={`monte flex flex-col-reverse justify-end rounded-[2rem] p-8 ${["bg-[#FF6200]", "bg-[#0038A8] text-white", "bg-[#FFE3CF]"][i % 3]}`}><dt className="mt-3 text-lg font-medium">{t}</dt><dd className="text-4xl font-extrabold tracking-tight">{n}</dd></div>)}
         </dl>
         <ul className="mt-10 grid gap-x-10 md:grid-cols-2">{v.regles.map((r) => <li key={r} className="border-t-2 border-[#DCE7FF] py-4 text-lg leading-relaxed">{r}</li>)}</ul>
-        <p className="mt-4">Source : <a href={v.source.url} className="font-bold underline underline-offset-4">{v.source.label}</a>, consultée en décembre 2026. Vérifiez les règles avant votre demande, car elles peuvent changer.</p>
+        <p className="mt-4">Source{v.sources && "s"} : <a href={v.source.url} className="font-bold underline underline-offset-4">{v.source.label}</a>{v.sources?.map((s) => <span key={s.url}>, <a href={s.url} className="font-bold underline underline-offset-4">{s.label}</a></span>)}, {v.sources ? "consultées en janvier 2027" : "consultée en décembre 2026"}. Vérifiez les règles avant votre demande, car elles peuvent changer.</p>
       </section>
       <section className="bg-[#06183F] py-20 text-white">
         <div className="mx-auto max-w-6xl px-4">

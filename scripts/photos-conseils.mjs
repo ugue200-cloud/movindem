@@ -1,6 +1,6 @@
 // Prépare les photos des pages conseils : deux tailles, WebP, netteté légère. Les originaux ne sont pas modifiés.
 import sharp from "sharp";
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 const SOURCE = process.argv[2], SEULE = process.argv[3];
 const PHOTOS = {
   "devis-demenagement-en-ligne": "Pause déménagement parmi les cartons MOVINDEM.png",
@@ -8,6 +8,7 @@ const PHOTOS = {
   "demenagement-puteaux": "Danse parmi les cartons Movindem.png",
   "demenagement-rueil-malmaison": "monte-meubles-logo-corrige.jpg",
   "demenagement-clichy": "../movindem-reparation/public/web/step-loading.webp",
+  "demenagement-clermont-ferrand": "movindem preparation.jpeg",
   "demenager-avec-enfants": "Déménagement familial avec Movindem.png",
   "trier-avant-de-demenager": "movindem livraisen de cartons.png",
   "erreurs-a-eviter": "movindem embalage.png",
@@ -27,6 +28,8 @@ const PHOTOS = {
 const GRANDE = { "demenagement-clichy": 900, "trier-avant-de-demenager": 832, "mon-canape-va-t-il-passer": 1200, "demenagement-saint-germain-en-laye": 863 };
 /** Retouches sur la copie seulement : plaque rendue illisible, phrase publicitaire non prouvée retirée du mur. */
 const RETOUCHES = {
+  // Médaillon dessiné, posé sur le sol vide : le Puy de Dôme et la cathédrale. Ce n'est pas le blason officiel de la Ville.
+  "demenagement-clermont-ferrand": (f) => sharp(f).composite([{ input: Buffer.from(readFileSync("scripts/emblemes/clermont-ferrand.svg")), left: 62, top: 560 }]).png().toBuffer(),
   // La terre seule, sans les jambes de la personne qui photographie.
   "movindem-demenagement-secheresse-france": (f) => sharp(f).rotate().extract({ left: 0, top: 200, width: 6048, height: 4838 }).resize(2480).png().toBuffer(),
   "movindem-demenagement-assurance-climatique": (f) => sharp(f).rotate().extract({ left: 0, top: 660, width: 3072, height: 2458 }).png().toBuffer(),

@@ -59,7 +59,7 @@ export function PageVille({ v, vitrine }: { v: Ville; vitrine: NonNullable<Ville
           ))}
         </dl>
         <ul className="mt-8 grid list-disc gap-x-10 gap-y-3 pl-5 text-lg leading-relaxed marker:text-[#FF6200] md:grid-cols-2">{v.regles.map((r) => <li key={r}>{r}</li>)}</ul>
-        <p className="mt-6">Source : <a href={v.source.url} className="font-bold underline underline-offset-4">{v.source.label}</a>, consultée en décembre 2026. Vérifiez les règles avant votre demande, car elles peuvent changer.</p>
+        <p className="mt-6">Source{v.sources && "s"} : <a href={v.source.url} className="font-bold underline underline-offset-4">{v.source.label}</a>{v.sources?.map((s) => <span key={s.url}>, <a href={s.url} className="font-bold underline underline-offset-4">{s.label}</a></span>)}, {v.sources ? "consultées en janvier 2027" : "consultée en décembre 2026"}. Vérifiez les règles avant votre demande, car elles peuvent changer.</p>
       </section>
       <section className="bg-[#FFF1E8] py-14">
         <div className="mx-auto max-w-6xl px-4">
