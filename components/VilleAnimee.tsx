@@ -2,6 +2,7 @@ import { Montserrat } from "next/font/google";
 import Link from "next/link";
 import type { Ville } from "../lib/villes";
 import { DatesUtiles } from "./DatesUtiles";
+import { Medaillons } from "./Medaillons";
 import { QuestionAnimee } from "./QuestionAnimee";
 import { Relief } from "./Relief";
 
@@ -27,7 +28,7 @@ export function VilleAnimee({ v, vitrine, animee, liens }: { v: Ville; vitrine: 
               {v.intro.map((t) => <p key={t} className="mt-5 text-lg leading-relaxed">{t}</p>)}
               <Link href="/#devis" className="mt-8 inline-block rounded-xl px-6 py-3.5 text-lg font-extrabold transition hover:brightness-110" style={{ background: c.bouton, color: c.boutonTexte }}>Demander mon devis gratuit</Link>
             </div>
-            <Relief className={vitrine.photo.hauteur > l ? "mx-auto w-full max-w-[24rem]" : ""}><img src={photo(l)} srcSet={`${photo(720)} 720w, ${photo(l)} ${l}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 548px" width={l} height={vitrine.photo.hauteur} alt={vitrine.photo.alt} fetchPriority="high" className="h-auto w-full rounded-[2.5rem] shadow-[0_50px_90px_-30px_rgba(6,24,63,.8)]" /></Relief>
+            <Relief className={vitrine.photo.hauteur > l ? "mx-auto w-full max-w-[24rem]" : ""}><div className="relative"><img src={photo(l)} srcSet={`${photo(720)} 720w, ${photo(l)} ${l}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 548px" width={l} height={vitrine.photo.hauteur} alt={vitrine.photo.alt} fetchPriority="high" className="h-auto w-full rounded-[2.5rem] shadow-[0_50px_90px_-30px_rgba(6,24,63,.8)]" /><Medaillons noms={vitrine.photo.emblemes} /></div></Relief>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { BandeauBas } from "./BandeauBas";
 import { DateLimite } from "./DateLimite";
 import { EnTete } from "./EnTete";
 import { JsonLd } from "./JsonLd";
+import { Medaillons } from "./Medaillons";
 import { VilleAnimee } from "./VilleAnimee";
 import { CORE_SERVICES, SITE_URL, TRAJETS, ville, villeHref } from "../lib/seo-data";
 import type { Ville } from "../lib/villes";
@@ -46,6 +47,7 @@ export function PageVille({ v, vitrine }: { v: Ville; vitrine: NonNullable<Ville
             <div className="relative">
               <div aria-hidden="true" className="absolute -right-8 -top-5 bottom-1/3 left-1/3 rounded-[2.5rem]" style={{ background: c.bloc }} />
               <img src={photo(l)} srcSet={`${photo(720)} 720w, ${photo(l)} ${l}w`} sizes="(max-width: 1023px) calc(100vw - 32px), 552px" width={l} height={vitrine.photo.hauteur} alt={vitrine.photo.alt} fetchPriority="high" className="relative h-auto w-full rounded-[2rem]" />
+              <Medaillons noms={vitrine.photo.emblemes} />
             </div>
           </div>
         </div>

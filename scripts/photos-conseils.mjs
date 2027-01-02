@@ -9,6 +9,10 @@ const PHOTOS = {
   "demenagement-rueil-malmaison": "monte-meubles-logo-corrige.jpg",
   "demenagement-clichy": "../movindem-reparation/public/web/step-loading.webp",
   "demenagement-clermont-ferrand": "movindem preparation.jpeg",
+  "demenagement-nimes": "movindem couple.jpeg",
+  "demenagement-tourcoing": "movindem prepa.jpeg",
+  "demenagement-dijon": "movindem solident.jpeg",
+  "demenagement-rennes": "movindem studio.jpeg",
   "demenager-avec-enfants": "Déménagement familial avec Movindem.png",
   "trier-avant-de-demenager": "movindem livraisen de cartons.png",
   "erreurs-a-eviter": "movindem embalage.png",
@@ -25,9 +29,28 @@ const PHOTOS = {
   "movindem-demenagement-assurance-climatique": "pexels-merve-aktas-yalman-2160736635-37574734.jpg",
 };
 // Largeur de la photo d'origine quand elle est plus petite : on n'agrandit jamais.
-const GRANDE = { "demenagement-clichy": 900, "trier-avant-de-demenager": 832, "mon-canape-va-t-il-passer": 1200, "demenagement-saint-germain-en-laye": 863 };
+const GRANDE = { "demenagement-tourcoing": 832, "demenagement-dijon": 832, "demenagement-rennes": 832, "demenagement-clichy": 900, "trier-avant-de-demenager": 832, "mon-canape-va-t-il-passer": 1200, "demenagement-saint-germain-en-laye": 863 };
 /** Retouches sur la copie seulement : plaque rendue illisible, phrase publicitaire non prouvée retirée du mur. */
 const RETOUCHES = {
+  // Petite apostrophe effacée sur un carton : la marque s'écrit MOVINDEM.
+  "demenagement-nimes": (f) => sharp(f).composite([{ input: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="5" height="9"><ellipse cx="2.5" cy="4.5" rx="1.8" ry="4" fill="#c9a08a"/></svg>'), left: 461, top: 465 }]).png().toBuffer(),
+  "demenagement-dijon": (f) => sharp(f).extract({ left: 0, top: 110, width: 832, height: 1000 }).png().toBuffer(),
+  "demenagement-rennes": (f) => sharp(f).modulate({ brightness: 1.08 }).png().toBuffer(),
+  // La marque s'écrit sans apostrophe : le grand logo du mur est effacé, et l'apostrophe des cartons recouverte.
+  "demenagement-tourcoing": async (f) => {
+    const { data, info } = await sharp(f).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { width: L, channels: C } = info, [x0, x1, y0, y1] = [384, 812, 66, 352];
+    const moyenne = (x, y, c) => { let t = 0, n = 0; for (let k = -6; k <= 6; k++) for (let j = 0; j < 4; j++) { t += data[((y + j) * L + Math.min(x + k, L - 1)) * C + c]; n++; } return t / n; };
+    const bords = []; for (let x = x0; x < x1; x++) bords.push([0, 1, 2].map((c) => [moyenne(x, y0 - 5, c), moyenne(x, y1 + 1, c)]));
+    for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) { const g = (Math.random() - 0.5) * 3; for (let c = 0; c < 3; c++) { const [a, b] = bords[x - x0][c]; data[(y * L + x) * C + c] = Math.round(a + ((b - a) * (y - y0)) / (y1 - y0) + g); } }
+    // Centre de chaque apostrophe, et point du carton voisin dont on reprend la couleur.
+    const taches = [[302, 486, 300, 474], [418, 477, 421, 464], [464.6, 668.5, 462, 654], [614, 611.5, 611, 598], [299, 484.5, 300, 474, 1.7, 4], [415.3, 472.5, 421, 464, 1.9, 4.5], [462, 664.5, 462, 654, 2, 4], [465.5, 662.5, 462, 654, 2, 3], [610.3, 607.5, 611, 598, 1.9, 4]].map(([x, y, sx, sy, rx = 3.3, ry = 9]) => {
+      const p = (Math.round(sy) * L + Math.round(sx)) * C;
+      return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(20 ${x} ${y})" fill="rgb(${data[p]},${data[p + 1]},${data[p + 2]})"/>`;
+    }).join("");
+    const net = await sharp(data, { raw: info }).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${info.height}">${taches}</svg>`) }]).png().toBuffer();
+    return sharp(net).extract({ left: 0, top: 150, width: 832, height: 950 }).png().toBuffer();
+  },
   // Médaillon dessiné, posé sur le sol vide : le Puy de Dôme et la cathédrale. Ce n'est pas le blason officiel de la Ville.
   "demenagement-clermont-ferrand": (f) => sharp(f).composite([{ input: Buffer.from(readFileSync("scripts/emblemes/clermont-ferrand.svg")), left: 62, top: 560 }]).png().toBuffer(),
   // La terre seule, sans les jambes de la personne qui photographie.
